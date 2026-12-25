@@ -57,6 +57,7 @@
 /* 精确映射网页版 200x200 SVG transform-origin */
 .pine-whole { transform-origin: 48.5% 84%; }
 .pine-crown { transform-origin: 48.5% 64%; }
+.pine-face-group { transform-origin: 48% 30%; }
 .pine-foot-l { transform-origin: 42.5% 73%; }
 .pine-foot-r { transform-origin: 55.5% 73%; }
 .pine-arm-l { transform-origin: 26% 50%; }
@@ -271,13 +272,14 @@
   100% { transform: translate(12rpx, -22rpx) scale(1.1); opacity: 0; }
 }
 
-/* --- 状态 5~10：休息 6 主题（隐藏小树伙伴） --- */
+/* --- 状态 5~11：休息 7 主题（隐藏小树伙伴） --- */
 .state-rest-stretch .pine-baby,
 .state-rest-water .pine-baby,
 .state-rest-far .pine-baby,
 .state-rest-shoulder .pine-baby,
 .state-rest-eye .pine-baby,
-.state-rest-walk .pine-baby {
+.state-rest-walk .pine-baby,
+.state-rest-squat .pine-baby {
   opacity: 0;
   transform: translateX(6%) scale(0.85);
 }
@@ -326,18 +328,15 @@
   42%, 58% { transform: translateY(-1.4%); }
 }
 
-/* 5b. 喝口水（下雨啦，松松大笑微微跳跃 + 52% 落地同频溅起小水花） */
+/* 5b. 喝口水（下雨啦，无树枝手，松松大笑微微跳跃 + 52% 落地同频溅起小水花） */
 .state-rest-water .pine-eyes-open { opacity: 1; }
 .state-rest-water .pine-mouth-smile { opacity: 0; }
 .state-rest-water .pine-mouth-laugh { opacity: 1; }
-.state-rest-water .pine-arm { opacity: 1; }
 .state-rest-water .crown-sparks { opacity: 1; animation: crownSparkPop 1.45s ease-out infinite; }
 .state-rest-water .pine-prop-rain { opacity: 1; }
 .state-rest-water .rain-ground-splash { opacity: 1; }
 .state-rest-water .pine-whole { animation: rainJoyHop 1.45s ease-in-out infinite; }
 .state-rest-water .pine-shadow { animation: rainShadowHop 1.45s ease-in-out infinite; }
-.state-rest-water .pine-arm-l { animation: rainArmJoyL 1.45s ease-in-out infinite; }
-.state-rest-water .pine-arm-r { animation: rainArmJoyR 1.45s ease-in-out infinite; }
 .state-rest-water .rain-cloud { animation: rainCloudBob 3.2s ease-in-out infinite; }
 .state-rest-water .splash-ripple { animation: rainLandingRipple 1.45s ease-out infinite; }
 .state-rest-water .splash-l1 { animation: splashArcL1 1.45s ease-out infinite; }
@@ -464,15 +463,20 @@
   50% { transform: translateX(5%); }
 }
 
-/* 5d. 转转肩颈 */
+/* 5d. 转转肩颈（无树枝手，松松 2.5D 轻柔左转头、右转头舒展颈部） */
 .state-rest-shoulder .pine-eyes-open { opacity: 0; }
 .state-rest-shoulder .pine-eyes-happy { opacity: 1; }
-.state-rest-shoulder .pine-arm { opacity: 1; }
-.state-rest-shoulder .pine-crown { animation: shoulderRoll 4.8s ease-in-out infinite; }
+.state-rest-shoulder .pine-face-group { animation: neckTurnFace 4.6s ease-in-out infinite; }
+.state-rest-shoulder .pine-crown { animation: shoulderRoll 4.6s ease-in-out infinite; }
+@keyframes neckTurnFace {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  22%, 30% { transform: translateX(-5.5%) rotate(-4deg); }
+  70%, 78% { transform: translateX(5.5%) rotate(4deg); }
+}
 @keyframes shoulderRoll {
   0%, 100% { transform: rotate(0deg) translateX(0); }
-  25% { transform: rotate(-7deg) translateX(-1.5%); }
-  75% { transform: rotate(7deg) translateX(1.5%); }
+  22%, 30% { transform: rotate(-4.5deg) translateX(-1.5%); }
+  70%, 78% { transform: rotate(4.5deg) translateX(1.5%); }
 }
 
 /* 5e. 闭眼养神 */
@@ -513,4 +517,31 @@
 @keyframes walkFootR {
   0%, 100% { transform: rotate(-14deg) translateY(-2%); }
   50% { transform: rotate(12deg) translateY(0); }
+}
+
+/* 5g. 做几个深蹲（无树枝手，高松树稳稳蹲缩成圆墩墩矮松树再站起） */
+.state-rest-squat .pine-eyes-open { opacity: 0; }
+.state-rest-squat .pine-eyes-happy { opacity: 1; }
+.state-rest-squat .pine-whole {
+  transform-origin: 48.5% 84%;
+  animation: pineSquatBody 2.6s ease-in-out infinite;
+}
+.state-rest-squat .pine-crown {
+  animation: pineSquatCrown 2.6s ease-in-out infinite;
+}
+.state-rest-squat .pine-shadow {
+  animation: pineSquatShadow 2.6s ease-in-out infinite;
+}
+@keyframes pineSquatBody {
+  0%, 100% { transform: scale(0.95, 1.07); }
+  38%, 52% { transform: scale(1.16, 0.7); }
+  82% { transform: scale(0.94, 1.08); }
+}
+@keyframes pineSquatCrown {
+  0%, 100% { transform: translateY(-1%); }
+  38%, 52% { transform: translateY(3.5%); }
+}
+@keyframes pineSquatShadow {
+  0%, 100% { transform: scale(0.94); }
+  38%, 52% { transform: scale(1.18); }
 }

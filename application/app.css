@@ -953,7 +953,11 @@ body.is-mini .mini-capsule {
 }
 
 .pine-crown {
-  transform-origin: 100px 128px;
+  transform-origin: 96px 128px;
+}
+
+.pine-face-group {
+  transform-origin: 96px 60px;
 }
 
 .pine-arm-l {
@@ -1200,14 +1204,12 @@ body.is-mini .mini-capsule {
   42%, 58% { transform: translateY(-2.5px); }
 }
 
-/* 5b. 喝口水（下雨啦，松松张臂开心大笑微微跳跃，落地时溅起晶莹小水花） */
+/* 5b. 喝口水（下雨啦，无树枝手，松松开心大笑微微跳跃，落地时溅起晶莹小水花） */
 .pine-emoji[data-state="rest-water"] .pine-eyes-open { opacity: 1; }
 .pine-emoji[data-state="rest-water"] .pine-mouth-smile { opacity: 0; }
 .pine-emoji[data-state="rest-water"] .pine-mouth-laugh { opacity: 1; }
 .pine-emoji[data-state="rest-water"] .pine-crown-water { opacity: 1; }
 .pine-emoji[data-state="rest-water"] .rain-ground-splash { opacity: 1; }
-.pine-emoji[data-state="rest-water"] .pine-arm-l,
-.pine-emoji[data-state="rest-water"] .pine-arm-r { opacity: 1; }
 .pine-emoji[data-state="rest-water"] .pine-prop-rain { opacity: 1; }
 
 /* 主体微微跳跃 + 地面影子 + 落地水花：全部严格锁定 1.45s 同频周期 */
@@ -1216,12 +1218,6 @@ body.is-mini .mini-capsule {
 }
 .pine-emoji[data-state="rest-water"] .pine-shadow {
   animation: rainShadowHop 1.45s ease-in-out infinite;
-}
-.pine-emoji[data-state="rest-water"] .pine-arm-l {
-  animation: rainArmJoyL 1.45s ease-in-out infinite;
-}
-.pine-emoji[data-state="rest-water"] .pine-arm-r {
-  animation: rainArmJoyR 1.45s ease-in-out infinite;
 }
 .pine-emoji[data-state="rest-water"] .crown-sparks {
   animation: crownSparkPop 1.45s ease-out infinite;
@@ -1396,19 +1392,26 @@ body.is-mini .mini-capsule {
   50% { transform: translateX(10px); }
 }
 
-/* 5d. 转转肩颈 */
+/* 5d. 转转肩颈（无树枝手，松松 2.5D 轻柔左转头、右转头舒展颈部） */
 .pine-emoji[data-state="rest-shoulder"] .pine-eyes-open { opacity: 0; }
 .pine-emoji[data-state="rest-shoulder"] .pine-eyes-happy { opacity: 1; }
-.pine-emoji[data-state="rest-shoulder"] .pine-arm-l,
-.pine-emoji[data-state="rest-shoulder"] .pine-arm-r { opacity: 1; }
+.pine-emoji[data-state="rest-shoulder"] .pine-face-group {
+  animation: neckTurnFace 4.6s ease-in-out infinite;
+}
 .pine-emoji[data-state="rest-shoulder"] .pine-crown {
-  animation: shoulderRoll 4.8s ease-in-out infinite;
+  animation: shoulderRoll 4.6s ease-in-out infinite;
+}
+
+@keyframes neckTurnFace {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  22%, 30% { transform: translateX(-11px) rotate(-4deg); }
+  70%, 78% { transform: translateX(11px) rotate(4deg); }
 }
 
 @keyframes shoulderRoll {
   0%, 100% { transform: rotate(0deg) translateX(0); }
-  25% { transform: rotate(-7deg) translateX(-3px); }
-  75% { transform: rotate(7deg) translateX(3px); }
+  22%, 30% { transform: rotate(-4.5deg) translateX(-3px); }
+  70%, 78% { transform: rotate(4.5deg) translateX(3px); }
 }
 
 /* 5e. 闭眼养神（由 JS 与 4-2-6 呼吸波形 100% 同帧驱动，不再用独立 CSS 周期） */
@@ -1450,6 +1453,34 @@ body.is-mini .mini-capsule {
 @keyframes walkFootR {
   0%, 100% { transform: rotate(-14deg) translateY(-4px); }
   50% { transform: rotate(12deg) translateY(0); }
+}
+
+/* 5g. 做几个深蹲（无树枝手，高松树稳稳蹲缩成圆墩墩矮松树再站起） */
+.pine-emoji[data-state="rest-squat"] .pine-eyes-open { opacity: 0; }
+.pine-emoji[data-state="rest-squat"] .pine-eyes-happy { opacity: 1; }
+.pine-emoji[data-state="rest-squat"] .pine-whole {
+  transform-origin: 97px 168px;
+  animation: pineSquatBody 2.6s ease-in-out infinite;
+}
+.pine-emoji[data-state="rest-squat"] .pine-crown {
+  animation: pineSquatCrown 2.6s ease-in-out infinite;
+}
+.pine-emoji[data-state="rest-squat"] .pine-shadow {
+  animation: pineSquatShadow 2.6s ease-in-out infinite;
+}
+
+@keyframes pineSquatBody {
+  0%, 100% { transform: scale(0.95, 1.07); }
+  38%, 52% { transform: scale(1.16, 0.7); }
+  82% { transform: scale(0.94, 1.08); }
+}
+@keyframes pineSquatCrown {
+  0%, 100% { transform: translateY(-2px); }
+  38%, 52% { transform: translateY(7px); }
+}
+@keyframes pineSquatShadow {
+  0%, 100% { transform: scale(0.94); }
+  38%, 52% { transform: scale(1.18); }
 }
 
 /* 戳一戳果冻弹跳 */
@@ -2470,30 +2501,6 @@ body.is-mini .mini-capsule {
 .toast.is-show {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
-}
-
-/* ---------- 角落极简署名 ---------- */
-.author-corner {
-  position: fixed;
-  right: 22px;
-  bottom: 16px;
-  z-index: 10;
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--muted);
-  opacity: 0.78;
-  letter-spacing: 0.03em;
-  user-select: none;
-  pointer-events: none;
-}
-
-@media (max-width: 540px) {
-  .author-corner {
-    position: static;
-    margin-top: 14px;
-    text-align: center;
-    font-size: 12.5px;
-  }
 }
 
 /* ---------- 移动端 / 窄屏 / 微信内置浏览器完整适配（320px 起绝不重叠、不折行） ---------- */

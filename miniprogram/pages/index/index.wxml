@@ -86,7 +86,6 @@
       </view>
       <text>{{todayLabel}}</text>
     </view>
-    <text class="author-line">作者：熊杰</text>
   </view>
 </view>
 
@@ -96,7 +95,7 @@
     <view class="dialog-head">
       <view class="dialog-kicker">
         <text>放青松 · 该歇一下啦</text>
-        <text wx:if="{{previewMode}}" class="preview-badge">预览</text>
+        <text wx:if="{{previewMode}}" class="preview-badge">预览模式</text>
       </view>
       <view class="close-btn" bindtap="onAlertClose">×</view>
     </view>
@@ -105,12 +104,12 @@
       <pine-mascot state="rest-{{theme.id}}" size="alert" />
       <view class="alert-title">{{theme.name}}</view>
       <view class="alert-cue">{{theme.cue}}</view>
-      <view class="alert-swap-tip">点一下松松可换一个休息动作</view>
+      <view class="alert-swap-tip">点一下松松可以换个动作</view>
     </view>
 
     <view wx:if="{{!previewMode && snoozeCount >= 2}}" class="snooze-nudge">
-      <text>正在开会或赶方案？</text>
-      <view class="mini-link" bindtap="onNudgeMeeting">改为开会静音 30 分钟</view>
+      <text>正在开会或赶方案吗？</text>
+      <view class="mini-link" bindtap="onNudgeMeeting">直接开会暂停 30 分钟</view>
     </view>
 
     <view class="alert-actions">

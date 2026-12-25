@@ -183,7 +183,7 @@ button.btn.ghost:not([size='mini']) {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 32rpx;
+  padding: 23rpx;
   box-sizing: border-box;
 }
 
@@ -192,8 +192,8 @@ button.btn.ghost:not([size='mini']) {
   max-width: 660rpx;
   background: var(--glass-strong);
   border: 1rpx solid var(--glass-border);
-  border-radius: 52rpx;
-  padding: 40rpx 38rpx 44rpx;
+  border-radius: 50rpx;
+  padding: 38rpx 31rpx 42rpx;
   box-sizing: border-box;
   box-shadow: 0 40rpx 90rpx -24rpx rgba(20, 38, 27, 0.28);
 }

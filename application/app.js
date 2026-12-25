@@ -74,6 +74,17 @@
         '顺路看看窗外天色，再神清气爽地回来',
       ],
     },
+    {
+      id: 'squat',
+      name: '做几个深蹲',
+      cue: '离开椅子慢慢蹲下再站起，唤醒久坐沉睡的下半身',
+      doneLine: '腿脚热乎起来了，全身血液都畅快循环啦',
+      steps: [
+        '双脚分开与肩同宽，脚尖自然朝外踩稳地面',
+        '像身后有把隐形椅子，臀部向后慢慢蹲下再稳稳站起',
+        '按自己的节奏轻轻做 8～10 个，不用追求蹲太深',
+      ],
+    },
   ];
 
   const POKE_LINES = {
@@ -200,53 +211,56 @@
               fill="url(#pineGrad)"
             />
 
-            <!-- 腮红（位于饱满上树冠内，与原画神态一致） -->
-            <ellipse cx="78" cy="63" rx="7.6" ry="4.8" fill="var(--pine-blush)" opacity="0.72" />
-            <ellipse cx="114" cy="64" rx="7.6" ry="4.8" fill="var(--pine-blush)" opacity="0.72" />
+            <!-- 五官表情组（转转肩颈时支持 2.5D 左右转头视差动效） -->
+            <g class="pine-face-group">
+              <!-- 腮红（位于饱满上树冠内，与原画神态一致） -->
+              <ellipse cx="78" cy="63" rx="7.6" ry="4.8" fill="var(--pine-blush)" opacity="0.72" />
+              <ellipse cx="114" cy="64" rx="7.6" ry="4.8" fill="var(--pine-blush)" opacity="0.72" />
 
-            <!-- 表情 A：清澈圆豆眼（支持眨眼与远眺） -->
-            <g class="pine-eyes-open">
-              <circle cx="85" cy="56" r="3.2" fill="var(--pine-face)" />
-              <circle cx="107" cy="57" r="3.2" fill="var(--pine-face)" />
-              <circle cx="84" cy="54.8" r="1" fill="#ffffff" opacity="0.82" />
-              <circle cx="106" cy="55.8" r="1" fill="#ffffff" opacity="0.82" />
-            </g>
-
-            <!-- 表情 B：开心月牙眼 -->
-            <g class="pine-eyes-happy">
-              <path d="M79 58 Q85 51 91 58" stroke="var(--pine-face)" stroke-width="3.2" stroke-linecap="round" fill="none" />
-              <path d="M101 59 Q107 52 113 59" stroke="var(--pine-face)" stroke-width="3.2" stroke-linecap="round" fill="none" />
-            </g>
-
-            <!-- 表情 C：安静闭眼 / 会议打盹 -->
-            <g class="pine-eyes-sleep">
-              <path d="M79 57 Q85 62.5 91 57" stroke="var(--pine-face)" stroke-width="3" stroke-linecap="round" fill="none" />
-              <path d="M101 58 Q107 63.5 113 58" stroke="var(--pine-face)" stroke-width="3" stroke-linecap="round" fill="none" />
-            </g>
-
-            <!-- 表情 D：伸懒腰打呵欠眯眼+挑眉 -->
-            <g class="pine-eyes-yawn">
-              <g class="yawn-brows">
-                <path d="M77 46 Q84 39 91 45" stroke="var(--pine-face)" stroke-width="3.5" stroke-linecap="round" fill="none" />
-                <path d="M101 45 Q108 39 115 46" stroke="var(--pine-face)" stroke-width="3.5" stroke-linecap="round" fill="none" />
+              <!-- 表情 A：清澈圆豆眼（支持眨眼与远眺） -->
+              <g class="pine-eyes-open">
+                <circle cx="85" cy="56" r="3.2" fill="var(--pine-face)" />
+                <circle cx="107" cy="57" r="3.2" fill="var(--pine-face)" />
+                <circle cx="84" cy="54.8" r="1" fill="#ffffff" opacity="0.82" />
+                <circle cx="106" cy="55.8" r="1" fill="#ffffff" opacity="0.82" />
               </g>
-              <path d="M77 57.5 L91 54.5" stroke="var(--pine-face)" stroke-width="3.1" stroke-linecap="round" fill="none" />
-              <path d="M101 54.5 L115 57.5" stroke="var(--pine-face)" stroke-width="3.1" stroke-linecap="round" fill="none" />
-            </g>
 
-            <!-- 温柔小微笑（原画同款精致 U 型弧线） -->
-            <path class="pine-mouth-smile" d="M90.5 63.5 Q96 70.5 101.5 64" stroke="var(--pine-face)" stroke-width="2.9" stroke-linecap="round" fill="none" />
+              <!-- 表情 B：开心月牙眼 -->
+              <g class="pine-eyes-happy">
+                <path d="M79 58 Q85 51 91 58" stroke="var(--pine-face)" stroke-width="3.2" stroke-linecap="round" fill="none" />
+                <path d="M101 59 Q107 52 113 59" stroke="var(--pine-face)" stroke-width="3.2" stroke-linecap="round" fill="none" />
+              </g>
 
-            <!-- 开心张嘴大笑（喝口水淋雨专属） -->
-            <g class="pine-mouth-laugh">
-              <path d="M87 62 Q96 65 105 62 C106 72.5 101.5 77 96 77 C90.5 77 86 72.5 87 62 Z" fill="#d94545" />
-              <ellipse cx="96" cy="73.8" rx="5.6" ry="2.8" fill="#ff8484" />
-            </g>
+              <!-- 表情 C：安静闭眼 / 会议打盹 -->
+              <g class="pine-eyes-sleep">
+                <path d="M79 57 Q85 62.5 91 57" stroke="var(--pine-face)" stroke-width="3" stroke-linecap="round" fill="none" />
+                <path d="M101 58 Q107 63.5 113 58" stroke="var(--pine-face)" stroke-width="3" stroke-linecap="round" fill="none" />
+              </g>
 
-            <!-- 伸懒腰打呵欠大张嘴（4.2s 呼吸感张合动态） -->
-            <g class="pine-mouth-yawn">
-              <ellipse cx="96" cy="74" rx="10.5" ry="14" fill="#9e3434" />
-              <path d="M87.2 79.5 Q96 72 104.8 79.5 C103.5 85.5 100.2 88 96 88 C91.8 88 88.5 85.5 87.2 79.5 Z" fill="#ec7070" />
+              <!-- 表情 D：伸懒腰打呵欠眯眼+挑眉 -->
+              <g class="pine-eyes-yawn">
+                <g class="yawn-brows">
+                  <path d="M77 46 Q84 39 91 45" stroke="var(--pine-face)" stroke-width="3.5" stroke-linecap="round" fill="none" />
+                  <path d="M101 45 Q108 39 115 46" stroke="var(--pine-face)" stroke-width="3.5" stroke-linecap="round" fill="none" />
+                </g>
+                <path d="M77 57.5 L91 54.5" stroke="var(--pine-face)" stroke-width="3.1" stroke-linecap="round" fill="none" />
+                <path d="M101 54.5 L115 57.5" stroke="var(--pine-face)" stroke-width="3.1" stroke-linecap="round" fill="none" />
+              </g>
+
+              <!-- 温柔小微笑（原画同款精致 U 型弧线） -->
+              <path class="pine-mouth-smile" d="M90.5 63.5 Q96 70.5 101.5 64" stroke="var(--pine-face)" stroke-width="2.9" stroke-linecap="round" fill="none" />
+
+              <!-- 开心张嘴大笑（喝口水淋雨专属） -->
+              <g class="pine-mouth-laugh">
+                <path d="M87 62 Q96 65 105 62 C106 72.5 101.5 77 96 77 C90.5 77 86 72.5 87 62 Z" fill="#d94545" />
+                <ellipse cx="96" cy="73.8" rx="5.6" ry="2.8" fill="#ff8484" />
+              </g>
+
+              <!-- 伸懒腰打呵欠大张嘴（4.2s 呼吸感张合动态） -->
+              <g class="pine-mouth-yawn">
+                <ellipse cx="96" cy="74" rx="10.5" ry="14" fill="#9e3434" />
+                <path d="M87.2 79.5 Q96 72 104.8 79.5 C103.5 85.5 100.2 88 96 88 C91.8 88 88.5 85.5 87.2 79.5 Z" fill="#ec7070" />
+              </g>
             </g>
 
             <!-- 头顶微溅水花星点（随松松一起跳跃） -->
@@ -456,8 +470,8 @@
   function smartInitialThemeIndex() {
     const h = new Date().getHours();
     if (h < 12) return Math.random() < 0.5 ? 1 : 2; // 上午：喝口水 / 看远处
-    if (h < 17) return Math.random() < 0.5 ? 0 : 3; // 下午：伸懒腰 / 转肩颈
-    return Math.random() < 0.5 ? 4 : 5; // 傍晚：闭眼养神 / 走两步
+    if (h < 17) return [0, 3, 6][Math.floor(Math.random() * 3)]; // 下午：伸懒腰 / 转肩颈 / 做几个深蹲
+    return [4, 5, 6][Math.floor(Math.random() * 3)]; // 傍晚：闭眼养神 / 走两步 / 做几个深蹲
   }
   let themeIndex = smartInitialThemeIndex();
 

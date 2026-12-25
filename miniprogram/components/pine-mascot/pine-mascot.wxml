@@ -36,19 +36,24 @@
     <view class="svg-layer pine-crown">
       <image class="svg-layer" src="{{svgs.crownBody}}" />
 
-      <!-- 4 套眼睛表情 -->
-      <image class="svg-layer pine-eyes-open" src="{{svgs.eyesOpen}}" />
-      <image class="svg-layer pine-eyes-happy" src="{{svgs.eyesHappy}}" />
-      <image class="svg-layer pine-eyes-sleep" src="{{svgs.eyesSleep}}" />
-      <view class="svg-layer pine-eyes-yawn">
-        <image class="svg-layer yawn-brows" src="{{svgs.yawnBrows}}" />
-        <image class="svg-layer" src="{{svgs.yawnLids}}" />
-      </view>
+      <!-- 五官表情组（转转肩颈时整体左右 2.5D 转头） -->
+      <view class="svg-layer pine-face-group">
+        <image class="svg-layer" src="{{svgs.blush}}" />
 
-      <!-- 3 套嘴巴表情 -->
-      <image class="svg-layer pine-mouth-smile" src="{{svgs.mouthSmile}}" />
-      <image class="svg-layer pine-mouth-laugh" src="{{svgs.mouthLaugh}}" />
-      <image class="svg-layer pine-mouth-yawn" src="{{svgs.mouthYawn}}" />
+        <!-- 4 套眼睛表情 -->
+        <image class="svg-layer pine-eyes-open" src="{{svgs.eyesOpen}}" />
+        <image class="svg-layer pine-eyes-happy" src="{{svgs.eyesHappy}}" />
+        <image class="svg-layer pine-eyes-sleep" src="{{svgs.eyesSleep}}" />
+        <view class="svg-layer pine-eyes-yawn">
+          <image class="svg-layer yawn-brows" src="{{svgs.yawnBrows}}" />
+          <image class="svg-layer" src="{{svgs.yawnLids}}" />
+        </view>
+
+        <!-- 3 套嘴巴表情 -->
+        <image class="svg-layer pine-mouth-smile" src="{{svgs.mouthSmile}}" />
+        <image class="svg-layer pine-mouth-laugh" src="{{svgs.mouthLaugh}}" />
+        <image class="svg-layer pine-mouth-yawn" src="{{svgs.mouthYawn}}" />
+      </view>
 
       <!-- 头顶嫩芽 & 微溅水花星点 -->
       <image class="svg-layer pine-prop-sprout" src="{{svgs.sprout}}" />

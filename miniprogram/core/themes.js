@@ -74,6 +74,17 @@ const THEMES = [
       '顺路看看窗外天色，再神清气爽地回来',
     ],
   },
+  {
+    id: 'squat',
+    name: '做几个深蹲',
+    cue: '离开椅子慢慢蹲下再站起，唤醒久坐沉睡的下半身',
+    doneLine: '腿脚热乎起来了，全身血液都畅快循环啦',
+    steps: [
+      '双脚分开与肩同宽，脚尖自然朝外踩稳地面',
+      '像身后有把隐形椅子，臀部向后慢慢蹲下再稳稳站起',
+      '按自己的节奏轻轻做 8～10 个，不用追求蹲太深',
+    ],
+  },
 ];
 
 const POKE_LINES = {
@@ -87,8 +98,8 @@ const POKE_LINES = {
 function smartInitialThemeIndex() {
   const hour = new Date().getHours();
   if (hour < 12) return Math.random() < 0.5 ? 1 : 2;
-  if (hour < 17) return Math.random() < 0.5 ? 0 : 3;
-  return Math.random() < 0.5 ? 4 : 5;
+  if (hour < 17) return [0, 3, 6][Math.floor(Math.random() * 3)];
+  return [4, 5, 6][Math.floor(Math.random() * 3)];
 }
 
 module.exports = { THEMES, POKE_LINES, smartInitialThemeIndex };

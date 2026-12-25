@@ -101,10 +101,3 @@
   font-size: 25rpx;
   color: var(--muted);
 }
-
-.author-line {
-  margin-top: 32rpx;
-  text-align: center;
-  font-size: 23rpx;
-  color: var(--muted-soft);
-}
