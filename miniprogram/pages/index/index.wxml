@@ -1,4 +1,4 @@
-<image class="scene-bg" src="/assets/scene.webp" mode="aspectFill" />
+<image class="scene-bg" src="/assets/scene.png" mode="aspectFill" />
 
 <view class="page-shell">
   <!-- 主舞台卡片 -->
@@ -14,7 +14,7 @@
       <view class="dial-ring" style="background: {{ringGradient}};">
         <view class="dial-inner">
           <image class="dial-pine {{phase === 'working' ? 'is-bob' : ''}} {{phase === 'meeting' ? 'is-sleep' : ''}}"
-            src="/assets/songs.webp" mode="aspectFit" />
+            src="/assets/songs.png" mode="aspectFit" />
         </view>
       </view>
     </view>
@@ -129,7 +129,7 @@
 <view wx:if="{{showComplete}}" class="overlay rest-overlay" catchtouchmove="noop">
   <view class="rest-stage complete-stage">
     <view class="complete-halo"></view>
-    <image class="complete-art" src="/assets/songs.webp" mode="aspectFit" />
+    <image class="complete-art" src="/assets/songs.png" mode="aspectFit" />
     <view class="complete-kicker">充电完成</view>
     <view class="complete-title">今天第 {{todayCount}} 次放青松完成</view>
     <view class="complete-sub">{{completeLine}}</view>

@@ -1,4 +1,4 @@
-<image class="scene-bg" src="/assets/scene.webp" mode="aspectFill" />
+<image class="scene-bg" src="/assets/scene.png" mode="aspectFill" />
 
 <view class="page-shell">
   <view class="glass-card set-card">

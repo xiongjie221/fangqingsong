@@ -1,4 +1,4 @@
-<image class="scene-bg" src="/assets/scene.webp" mode="aspectFill" />
+<image class="scene-bg" src="/assets/scene.png" mode="aspectFill" />
 
 <view class="page-shell">
   <view class="glass-card grove-card">
@@ -21,7 +21,7 @@
   </view>
 
   <view class="glass-card grove-hero">
-    <image class="grove-chill" src="/assets/chill.webp" mode="aspectFit" />
+    <image class="grove-chill" src="/assets/chill.png" mode="aspectFit" />
     <view class="grove-hero-text">歇一歇，不耽误赶路 🌲</view>
   </view>
 

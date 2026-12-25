@@ -5,7 +5,7 @@ const THEMES = [
     name: '伸个懒腰',
     cue: '放下手机，站起来把双臂高高举过头顶',
     doneLine: '背脊舒展开了，僵硬的肩膀轻轻松松',
-    image: '/assets/theme-stretch.webp',
+    image: '/assets/theme-stretch.png',
     steps: [
       '双脚踩稳地面，慢慢站起来',
       '十指交叉举过头顶，像刚醒来一样舒展背部',
@@ -17,7 +17,7 @@ const THEMES = [
     name: '喝口水',
     cue: '起身接杯温水，小口慢慢喝润润喉咙',
     doneLine: '补足了水分，整个人都清爽起来啦',
-    image: '/assets/theme-water.webp',
+    image: '/assets/theme-water.png',
     steps: [
       '拿起身边的杯子，没有水就起身去接一杯',
       '小口慢慢喝两口温水，感受喉咙放松下来',
@@ -29,7 +29,7 @@ const THEMES = [
     name: '看远处',
     cue: '望向窗外最远的地方，给眼睛 20 秒彻底松绑',
     doneLine: '眼睛脱离屏幕歇了一会儿，看字更清亮啦',
-    image: '/assets/theme-far.webp',
+    image: '/assets/theme-far.png',
     hasEyeTimer: true,
     steps: [
       '把视线从屏幕移开，望向窗外最远的建筑或树梢',
@@ -42,7 +42,7 @@ const THEMES = [
     name: '转转肩颈',
     cue: '双肩慢慢向后画大圈，脖子轻柔左右舒展',
     doneLine: '肩颈松软了不少，把紧绷都甩掉啦',
-    image: '/assets/theme-shoulder.webp',
+    image: '/assets/theme-shoulder.png',
     steps: [
       '双肩向上轻轻耸起，再慢慢向后画圆沉下去',
       '下巴微收，头轻轻倒向左侧，感受右颈拉伸',
@@ -54,7 +54,7 @@ const THEMES = [
     name: '闭眼养神',
     cue: '轻轻闭上眼，跟着呼吸光环把紧绷吐出去',
     doneLine: '呼吸慢下来了，眼睛和大脑都轻盈了不少',
-    image: '/assets/theme-eye.webp',
+    image: '/assets/theme-eye.png',
     hasBreath: true,
     steps: [
       '把掌心搓热，轻轻虚盖在闭上的眼睛上',
@@ -67,7 +67,7 @@ const THEMES = [
     name: '走两步',
     cue: '离开座位慢走一小圈，让久坐的腰背透透气',
     doneLine: '活动开筋骨，血气通畅精神满格',
-    image: '/assets/theme-walk.webp',
+    image: '/assets/theme-walk.png',
     steps: [
       '离开椅子，在屋里或走廊慢悠悠走上一小圈',
       '走的时候顺手甩甩手腕，别一直低头哦',
