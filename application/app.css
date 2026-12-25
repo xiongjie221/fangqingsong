@@ -968,6 +968,18 @@ body.is-mini .mini-capsule {
   transition: opacity 0.25s ease;
 }
 
+.pine-arm-stretch-l {
+  transform-origin: 58px 104px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.pine-arm-stretch-r {
+  transform-origin: 142px 104px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
 .pine-foot-l {
   transform-origin: 86px 146px;
 }
@@ -984,7 +996,9 @@ body.is-mini .mini-capsule {
 .pine-eyes-open,
 .pine-eyes-happy,
 .pine-eyes-sleep,
+.pine-eyes-yawn,
 .pine-mouth-laugh,
+.pine-mouth-yawn,
 .pine-crown-water,
 .rain-ground-splash,
 .pine-prop-zzz,
@@ -1125,32 +1139,57 @@ body.is-mini .mini-capsule {
   transform: translateX(12px) scale(0.85);
 }
 
-/* 5a. 伸个懒腰 */
+/* 5a. 伸个懒腰（眯眼挑眉大打呵欠 + 双拳高举向上舒展，4.2s 同频律动） */
 .pine-emoji[data-state="rest-stretch"] .pine-eyes-open { opacity: 0; }
-.pine-emoji[data-state="rest-stretch"] .pine-eyes-happy { opacity: 1; }
-.pine-emoji[data-state="rest-stretch"] .pine-arm-l,
-.pine-emoji[data-state="rest-stretch"] .pine-arm-r { opacity: 1; }
+.pine-emoji[data-state="rest-stretch"] .pine-eyes-yawn { opacity: 1; }
+.pine-emoji[data-state="rest-stretch"] .pine-mouth-smile { opacity: 0; }
+.pine-emoji[data-state="rest-stretch"] .pine-mouth-yawn {
+  opacity: 1;
+  transform-origin: 100px 95px;
+  animation: restYawnMouth 4.2s ease-in-out infinite;
+}
+.pine-emoji[data-state="rest-stretch"] .yawn-brows {
+  transform-origin: 100px 64px;
+  animation: restYawnBrows 4.2s ease-in-out infinite;
+}
+.pine-emoji[data-state="rest-stretch"] .pine-arm-stretch-l,
+.pine-emoji[data-state="rest-stretch"] .pine-arm-stretch-r { opacity: 1; }
 .pine-emoji[data-state="rest-stretch"] .pine-whole {
   animation: restStretchBody 4.2s ease-in-out infinite;
 }
-.pine-emoji[data-state="rest-stretch"] .pine-arm-l {
+.pine-emoji[data-state="rest-stretch"] .pine-arm-stretch-l {
   animation: restStretchArmL 4.2s ease-in-out infinite;
 }
-.pine-emoji[data-state="rest-stretch"] .pine-arm-r {
+.pine-emoji[data-state="rest-stretch"] .pine-arm-stretch-r {
   animation: restStretchArmR 4.2s ease-in-out infinite;
 }
 
 @keyframes restStretchBody {
-  0%, 100% { transform: scale(1, 1); }
-  45%, 60% { transform: scale(0.93, 1.09) translateY(-4px); }
+  0%, 100% { transform: scale(1.02, 0.98) translateY(1px); }
+  18% { transform: scale(0.98, 1.03) translateY(-1px); }
+  42%, 58% { transform: scale(0.92, 1.1) translateY(-6px); }
+  80% { transform: scale(1.03, 0.97) translateY(1px); }
 }
 @keyframes restStretchArmL {
-  0%, 100% { transform: rotate(8deg); }
-  45%, 60% { transform: rotate(-36deg); }
+  0%, 100% { transform: rotate(-18deg) translateY(3px); }
+  42%, 58% { transform: rotate(28deg) translateY(-4px); }
+  78% { transform: rotate(-10deg) translateY(1px); }
 }
 @keyframes restStretchArmR {
-  0%, 100% { transform: rotate(-8deg); }
-  45%, 60% { transform: rotate(36deg); }
+  0%, 100% { transform: rotate(18deg) translateY(3px); }
+  42%, 58% { transform: rotate(-28deg) translateY(-4px); }
+  78% { transform: rotate(10deg) translateY(1px); }
+}
+@keyframes restYawnMouth {
+  0%, 10%, 92%, 100% { transform: scale(0.36, 0.18); }
+  34% { transform: scale(0.98, 1.04); }
+  48% { transform: scale(1.08, 1.16); }
+  60% { transform: scale(1.02, 1.1); }
+  78% { transform: scale(0.48, 0.3); }
+}
+@keyframes restYawnBrows {
+  0%, 12%, 90%, 100% { transform: translateY(1.5px); }
+  42%, 58% { transform: translateY(-2.5px); }
 }
 
 /* 5b. 喝口水（下雨啦，松松张臂开心大笑微微跳跃，落地时溅起晶莹小水花） */

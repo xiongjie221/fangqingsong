@@ -153,6 +153,24 @@
             <path d="M178 76 L185 72 M178 76 L180 67 M178 76 L172 70" stroke="var(--pine-trunk)" stroke-width="3.6" stroke-linecap="round" />
           </g>
 
+          <!-- 左右伸懒腰小拳头手臂（伸个懒腰专属） -->
+          <g class="pine-arm-stretch-l">
+            <path d="M58 104 C42 98 30 88 23 73" stroke="var(--pine-trunk)" stroke-width="6.2" stroke-linecap="round" fill="none" />
+            <g transform="translate(20 68) rotate(-26)">
+              <rect x="-8" y="-7" width="15" height="13" rx="6" fill="var(--pine-trunk)" />
+              <path d="M-4 -6 V-1 M0 -6.5 V-1 M4 -6 V-1" stroke="var(--pine-trunk-dark)" stroke-width="1.4" stroke-linecap="round" />
+              <circle cx="5.5" cy="1.5" r="3.4" fill="var(--pine-trunk)" stroke="var(--pine-trunk-dark)" stroke-width="1.1" />
+            </g>
+          </g>
+          <g class="pine-arm-stretch-r">
+            <path d="M142 104 C158 98 170 88 177 73" stroke="var(--pine-trunk)" stroke-width="6.2" stroke-linecap="round" fill="none" />
+            <g transform="translate(180 68) rotate(26) scale(-1 1)">
+              <rect x="-8" y="-7" width="15" height="13" rx="6" fill="var(--pine-trunk)" />
+              <path d="M-4 -6 V-1 M0 -6.5 V-1 M4 -6 V-1" stroke="var(--pine-trunk-dark)" stroke-width="1.4" stroke-linecap="round" />
+              <circle cx="5.5" cy="1.5" r="3.4" fill="var(--pine-trunk)" stroke="var(--pine-trunk-dark)" stroke-width="1.1" />
+            </g>
+          </g>
+
           <!-- 蓬松三层云朵松树冠 -->
           <g class="pine-crown">
             <path
@@ -192,6 +210,16 @@
               <path d="M107 77 Q114 83 121 77" stroke="var(--pine-face)" stroke-width="3.2" stroke-linecap="round" fill="none" />
             </g>
 
+            <!-- 表情 D：伸懒腰打呵欠眯眼+挑眉 -->
+            <g class="pine-eyes-yawn">
+              <g class="yawn-brows">
+                <path d="M77 65 Q85 57 93 64" stroke="var(--pine-face)" stroke-width="3.8" stroke-linecap="round" fill="none" />
+                <path d="M107 64 Q115 57 123 65" stroke="var(--pine-face)" stroke-width="3.8" stroke-linecap="round" fill="none" />
+              </g>
+              <path d="M76 77 L93 73.5" stroke="var(--pine-face)" stroke-width="3.3" stroke-linecap="round" fill="none" />
+              <path d="M107 73.5 L124 77" stroke="var(--pine-face)" stroke-width="3.3" stroke-linecap="round" fill="none" />
+            </g>
+
             <!-- 温柔微笑 -->
             <path class="pine-mouth-smile" d="M92 86 Q100 94 108 86" stroke="var(--pine-face)" stroke-width="3.2" stroke-linecap="round" fill="none" />
 
@@ -199,6 +227,12 @@
             <g class="pine-mouth-laugh">
               <path d="M90 83 Q100 86.5 110 83 C111 94.5 106 99.5 100 99.5 C94 99.5 89 94.5 90 83 Z" fill="#d94545" />
               <ellipse cx="100" cy="95.8" rx="6.2" ry="3.1" fill="#ff8484" />
+            </g>
+
+            <!-- 伸懒腰打呵欠大张嘴（4.2s 呼吸感张合动态） -->
+            <g class="pine-mouth-yawn">
+              <ellipse cx="100" cy="96" rx="11.5" ry="15" fill="#9e3434" />
+              <path d="M90.5 102 Q100 94 109.5 102 C108 108.5 104.5 111 100 111 C95.5 111 92 108.5 90.5 102 Z" fill="#ec7070" />
             </g>
 
             <!-- 头顶微溅水花星点（随松松一起跳跃） -->
