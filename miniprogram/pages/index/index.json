@@ -1,4 +1,6 @@
 {
   "navigationBarTitleText": "放青松",
-  "enablePullDownRefresh": false
+  "usingComponents": {
+    "pine-mascot": "/components/pine-mascot/pine-mascot"
+  }
 }

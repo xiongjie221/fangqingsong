@@ -1,6 +1,17 @@
 <image class="scene-bg" src="/assets/scene.png" mode="aspectFill" />
 
 <view class="page-shell">
+  <!-- 顶部轻工具栏 -->
+  <view class="topbar">
+    <view class="brand">
+      <text class="brand-emoji">🌲</text>
+      <text class="brand-name">放青松</text>
+    </view>
+    <view class="sound-chip {{audioState.playing ? 'is-on' : ''}}" bindtap="onToggleSound">
+      <text>{{audioState.icon}} {{audioState.label}}{{audioState.playing ? ' · 播放中' : ''}}</text>
+    </view>
+  </view>
+
   <!-- 主舞台卡片 -->
   <view class="glass-card stage-card">
     <view class="status-pill {{phase}}">
@@ -8,13 +19,12 @@
       <text>{{statusText}}</text>
     </view>
 
-    <!-- 进度环 + 松松 -->
+    <!-- 进度环 + 动态松松 -->
     <view class="dial-stage" bindtap="onPoke">
       <view class="poke-bubble {{pokeLine ? 'is-show' : ''}}">{{pokeLine}}</view>
       <view class="dial-ring" style="background: {{ringGradient}};">
         <view class="dial-inner">
-          <image class="dial-pine {{phase === 'working' ? 'is-bob' : ''}} {{phase === 'meeting' ? 'is-sleep' : ''}}"
-            src="/assets/songs.png" mode="aspectFit" />
+          <pine-mascot state="{{mainPineState}}" size="normal" />
         </view>
       </view>
     </view>
@@ -30,7 +40,7 @@
 
     <!-- 核心操作 -->
     <view class="actions">
-      <button class="btn primary" bindtap="onPrimary">{{primaryLabel}}</button>
+      <button class="btn {{phase === 'working' ? 'meeting-btn' : 'primary'}}" bindtap="onPrimary">{{primaryLabel}}</button>
       <button wx:if="{{secondaryLabel}}" class="btn soft" bindtap="onSecondary">{{secondaryLabel}}</button>
       <button wx:if="{{phase === 'working' || phase === 'meeting'}}" class="btn ghost reset-btn" bindtap="onReset">重置本轮</button>
     </view>
@@ -51,7 +61,7 @@
       </view>
     </view>
 
-    <!-- 下一站微预告：不用选，想换才点一下 -->
+    <!-- 下一站微预告 -->
     <view class="next-cue-bar">
       <view class="next-cue-left">
         <text class="next-cue-word">下一站</text>
@@ -76,10 +86,10 @@
   <view class="dialog-card">
     <view class="dialog-kicker">放青松 · 该歇一下啦</view>
     <view class="alert-hero" bindtap="onSwapTheme">
-      <image class="alert-art" src="{{theme.image}}" mode="aspectFit" />
+      <pine-mascot state="rest-{{theme.id}}" size="compact" />
       <view class="alert-title">{{theme.name}}</view>
       <view class="alert-cue">{{theme.cue}}</view>
-      <view class="alert-swap-tip">点一下插画可以换个动作</view>
+      <view class="alert-swap-tip">点一下松松可以换个动作</view>
     </view>
     <view wx:if="{{snoozeCount >= 2}}" class="snooze-nudge">
       <text>正在开会或赶事情吗？</text>
@@ -93,51 +103,87 @@
   </view>
 </view>
 
-<!-- 弹层 2：休息沉浸剧场 -->
-<view wx:if="{{showRest}}" class="overlay rest-overlay" catchtouchmove="noop">
-  <view class="rest-stage">
-    <view class="rest-badge">放青松 · 休息时间</view>
-    <view class="rest-art-wrap" bindtap="onSwapTheme">
-      <view wx:if="{{theme.hasBreath}}" class="breath-halo {{breathSeg}}"></view>
-      <image class="rest-art" src="{{theme.image}}" mode="aspectFit" />
+<!-- 弹层 2：深林沉浸休息剧场（Apple HIG 三段式布局：顶栏 / 视觉主角 / 底部交互坞） -->
+<view wx:if="{{showRest}}" class="sanctuary {{theme.hasBreath ? 'has-breath' : ''}}" catchtouchmove="noop">
+  <!-- 顶部栏 -->
+  <view class="sanctuary-top">
+    <view class="sanctuary-pill {{audioState.playing ? 'is-on' : ''}}" bindtap="onToggleSound">
+      {{audioState.icon}} {{audioState.label}}：{{audioState.playing ? '开' : '关'}}
     </view>
-    <view class="rest-title">{{theme.name}}</view>
-    <view class="rest-step">{{restStep}}</view>
+    <view class="sanctuary-pill" bindtap="onSwapTheme">↻ 换个动作</view>
+  </view>
 
+  <!-- 中部视觉主角区 -->
+  <view class="sanctuary-hero">
+    <view class="breath-stage" bindtap="onSwapTheme">
+      <view class="breath-halo {{theme.hasBreath ? breathSeg : ''}}"></view>
+      <pine-mascot state="rest-{{theme.id}}" size="{{theme.hasBreath ? 'compact' : 'hero'}}" breathSeg="{{theme.hasBreath ? breathSeg : ''}}" />
+    </view>
+
+    <view class="sanctuary-title">{{theme.name}}</view>
+    <view class="sanctuary-step">{{restStep}}</view>
+
+    <!-- 闭眼养神：三色同频 4-2-6 呼吸训练波形图 -->
     <view wx:if="{{theme.hasBreath}}" class="breath-guide">
       <view class="breath-label {{breathSeg}}">{{breathLabel}}</view>
+      <canvas type="2d" id="breathCanvas" class="breath-canvas" />
       <view class="breath-tempo">
-        <text class="tempo-seg {{breathSeg === 'inhale' ? 'is-on' : ''}}">吸气 4s</text>
-        <text class="tempo-seg {{breathSeg === 'hold' ? 'is-on' : ''}}">屏息 2s</text>
-        <text class="tempo-seg {{breathSeg === 'exhale' ? 'is-on' : ''}}">呼气 6s</text>
+        <view class="tempo-seg seg-inhale {{breathSeg === 'inhale' ? 'is-on' : ''}}">
+          <view class="seg-dot dot-inhale"></view>
+          <text>吸气 4s</text>
+        </view>
+        <view class="tempo-seg seg-hold {{breathSeg === 'hold' ? 'is-on' : ''}}">
+          <view class="seg-dot dot-hold"></view>
+          <text>屏息 2s</text>
+        </view>
+        <view class="tempo-seg seg-exhale {{breathSeg === 'exhale' ? 'is-on' : ''}}">
+          <view class="seg-dot dot-exhale"></view>
+          <text>呼气 6s</text>
+        </view>
       </view>
     </view>
+
+    <!-- 看远处：20 秒护眼倒数 -->
     <view wx:elif="{{theme.hasEyeTimer}}" class="eye-guide">
       <view class="eye-label">{{eyeLabel}}</view>
       <view class="eye-track"><view class="eye-fill" style="width: {{eyePercent}}%;"></view></view>
     </view>
+  </view>
 
-    <view class="rest-clock">{{restClock}}</view>
-    <view class="rest-actions">
-      <button class="btn primary" bindtap="onRestDone">歇好了，继续工作</button>
-      <button class="btn ghost" bindtap="onRestMinimize">收起画面</button>
+  <!-- 底部居中对称操作坞 -->
+  <view class="sanctuary-dock">
+    <view class="sanctuary-clock">{{restClock}}</view>
+    <view class="sanctuary-actions">
+      <button class="btn sanctuary-primary" bindtap="onRestDone">歇好了，继续工作</button>
+      <button class="btn sanctuary-ghost" bindtap="onRestMinimize">收起画面</button>
     </view>
   </view>
 </view>
 
-<!-- 弹层 3：休息完成庆祝 -->
-<view wx:if="{{showComplete}}" class="overlay rest-overlay" catchtouchmove="noop">
-  <view class="rest-stage complete-stage">
-    <view class="complete-halo"></view>
-    <image class="complete-art" src="/assets/songs.png" mode="aspectFit" />
+<!-- 弹层 3：休息完成温暖庆祝画面 -->
+<view wx:if="{{showComplete}}" class="sanctuary" catchtouchmove="noop">
+  <view class="sanctuary-top">
+    <view class="sanctuary-pill {{audioState.playing ? 'is-on' : ''}}" bindtap="onToggleSound">
+      {{audioState.icon}} {{audioState.label}}：{{audioState.playing ? '开' : '关'}}
+    </view>
+  </view>
+
+  <view class="sanctuary-hero">
+    <view class="breath-stage">
+      <view class="complete-halo"></view>
+      <pine-mascot state="complete" size="hero" />
+    </view>
     <view class="complete-kicker">充电完成</view>
-    <view class="complete-title">今天第 {{todayCount}} 次放青松完成</view>
-    <view class="complete-sub">{{completeLine}}</view>
+    <view class="sanctuary-title">今天第 {{todayCount}} 次放青松完成</view>
+    <view class="sanctuary-step">{{completeLine}}</view>
     <view class="complete-cones">{{coneDots}}</view>
+  </view>
+
+  <view class="sanctuary-dock">
     <view class="complete-auto">{{completeCountdown}} 秒后自动开启下一轮 {{settings.work}} 分钟守护</view>
-    <view class="rest-actions">
-      <button class="btn primary" bindtap="onCompleteNext">立刻开启下一轮</button>
-      <button class="btn ghost" bindtap="onCompletePause">先歇会儿</button>
+    <view class="sanctuary-actions">
+      <button class="btn sanctuary-primary" bindtap="onCompleteNext">立刻开启下一轮</button>
+      <button class="btn sanctuary-ghost" bindtap="onCompletePause">先歇会儿</button>
     </view>
   </view>
 </view>

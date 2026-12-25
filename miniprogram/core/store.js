@@ -1,10 +1,12 @@
-// 放青松 · 本地存储封装（数据仅存本机，零登录零上传）
-const KEY = 'fangqingsong.mp.v1';
+// 放青松 2.0 · 本地存储封装（数据仅存本机，零登录零上传）
+const KEY = 'fangqingsong.mp.v2';
 const DEFAULT_SETTINGS = {
   work: 25,
   rest: 5,
   vibrate: true,
   keepScreenOn: false,
+  soundScene: 'birds',
+  ambientVol: 60,
 };
 
 function clampInt(value, min, max, fallback) {
@@ -28,7 +30,7 @@ function todayKey() {
 
 function load() {
   try {
-    const data = wx.getStorageSync(KEY);
+    const data = wx.getStorageSync(KEY) || wx.getStorageSync('fangqingsong.mp.v1');
     if (data && typeof data === 'object') return data;
   } catch (err) {}
   return null;
@@ -46,6 +48,8 @@ function normalizeSettings(raw) {
   settings.rest = clampInt(settings.rest, 1, 30, 5);
   settings.vibrate = Boolean(settings.vibrate);
   settings.keepScreenOn = Boolean(settings.keepScreenOn);
+  if (!['birds', 'insects', 'rain'].includes(settings.soundScene)) settings.soundScene = 'birds';
+  settings.ambientVol = clampInt(settings.ambientVol, 10, 100, 60);
   return settings;
 }
 

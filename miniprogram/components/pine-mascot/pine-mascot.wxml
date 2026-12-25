@@ -1,0 +1,150 @@
+<view class="pine-box size-{{size}} state-{{state}} {{breathSeg ? 'seg-' + breathSeg : ''}}">
+  <!-- 地面柔影 -->
+  <view class="pine-shadow"></view>
+
+  <!-- 落地小水花（喝口水淋雨跳跃落地同步溅起） -->
+  <view class="rain-ground-splash">
+    <view class="splash-ripple"></view>
+    <view class="splash-drop splash-l1"></view>
+    <view class="splash-drop splash-l2"></view>
+    <view class="splash-dot splash-l3"></view>
+    <view class="splash-drop splash-r1"></view>
+    <view class="splash-drop splash-r2"></view>
+    <view class="splash-dot splash-r3"></view>
+  </view>
+
+  <!-- 小红帽小树伙伴（待机/工作/开会陪伴） -->
+  <view class="pine-baby">
+    <view class="baby-trunk"></view>
+    <view class="baby-body"></view>
+    <view class="baby-hat"></view>
+    <view class="baby-eye baby-eye-l"></view>
+    <view class="baby-eye baby-eye-r"></view>
+    <view class="baby-blush baby-blush-l"></view>
+    <view class="baby-blush baby-blush-r"></view>
+    <view class="baby-smile"></view>
+  </view>
+
+  <!-- 主角松松 -->
+  <view class="pine-whole">
+    <!-- 左右小脚 -->
+    <view class="pine-foot pine-foot-l"></view>
+    <view class="pine-foot pine-foot-r"></view>
+
+    <!-- 常规小树枝手臂 -->
+    <view class="pine-arm pine-arm-l">
+      <view class="arm-twig arm-twig-a"></view>
+      <view class="arm-twig arm-twig-b"></view>
+    </view>
+    <view class="pine-arm pine-arm-r">
+      <view class="arm-twig arm-twig-a"></view>
+      <view class="arm-twig arm-twig-b"></view>
+    </view>
+
+    <!-- 伸懒腰专属弯曲握拳手臂 -->
+    <view class="pine-stretch-arm pine-stretch-l">
+      <view class="stretch-fist"></view>
+    </view>
+    <view class="pine-stretch-arm pine-stretch-r">
+      <view class="stretch-fist"></view>
+    </view>
+
+    <!-- 蓬松三层云朵松树冠 -->
+    <view class="pine-crown">
+      <view class="crown-tier crown-top"></view>
+      <view class="crown-tier crown-mid"></view>
+      <view class="crown-tier crown-bot"></view>
+
+      <!-- 腮红 -->
+      <view class="pine-blush blush-l"></view>
+      <view class="pine-blush blush-r"></view>
+
+      <!-- 表情 A：清澈睁眼 -->
+      <view class="pine-eyes-open">
+        <view class="eye-dot eye-l"><view class="eye-shine"></view></view>
+        <view class="eye-dot eye-r"><view class="eye-shine"></view></view>
+      </view>
+
+      <!-- 表情 B：开心月牙眼 -->
+      <view class="pine-eyes-happy">
+        <view class="eye-arc eye-arc-l"></view>
+        <view class="eye-arc eye-arc-r"></view>
+      </view>
+
+      <!-- 表情 C：安静闭眼 / 打盹 -->
+      <view class="pine-eyes-sleep">
+        <view class="eye-sleep eye-sleep-l"></view>
+        <view class="eye-sleep eye-sleep-r"></view>
+      </view>
+
+      <!-- 表情 D：伸懒腰打呵欠眯眼+挑眉 -->
+      <view class="pine-eyes-yawn">
+        <view class="yawn-brows">
+          <view class="yawn-brow brow-l"></view>
+          <view class="yawn-brow brow-r"></view>
+        </view>
+        <view class="yawn-lid lid-l"></view>
+        <view class="yawn-lid lid-r"></view>
+      </view>
+
+      <!-- 嘴巴 A：温柔微笑 -->
+      <view class="pine-mouth-smile"></view>
+
+      <!-- 嘴巴 B：开心张嘴大笑（喝口水淋雨） -->
+      <view class="pine-mouth-laugh">
+        <view class="laugh-tongue"></view>
+      </view>
+
+      <!-- 嘴巴 C：打呵欠大张嘴（伸个懒腰动态张合） -->
+      <view class="pine-mouth-yawn">
+        <view class="yawn-tongue"></view>
+      </view>
+
+      <!-- 头顶小嫩芽（临近提醒） -->
+      <view class="pine-prop-sprout">
+        <view class="sprout-leaf sprout-l"></view>
+        <view class="sprout-leaf sprout-r"></view>
+      </view>
+
+      <!-- 头顶微溅星点（喝口水淋雨） -->
+      <view class="crown-sparks">
+        <view class="spark sp-1"></view>
+        <view class="spark sp-2"></view>
+        <view class="spark sp-3"></view>
+        <view class="spark sp-4"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 道具：喝口水的小雨云与斜落雨滴 -->
+  <view class="pine-prop-rain">
+    <view class="rain-cloud">
+      <view class="rc-puff rc-p1"></view>
+      <view class="rc-puff rc-p2"></view>
+      <view class="rc-puff rc-p3"></view>
+      <view class="rc-base"></view>
+    </view>
+    <view class="rain-drop rd-1"></view>
+    <view class="rain-drop rd-2"></view>
+    <view class="rain-drop rd-3"></view>
+    <view class="rain-drop rd-4"></view>
+    <view class="rain-drop rd-5"></view>
+    <view class="rain-drop rd-6"></view>
+    <view class="rain-drop rd-7"></view>
+    <view class="rain-drop rd-8"></view>
+    <view class="rain-drop rd-9"></view>
+  </view>
+
+  <!-- 道具：看远处小白云 -->
+  <view class="pine-prop-cloud">
+    <view class="fc-puff fc-p1"></view>
+    <view class="fc-puff fc-p2"></view>
+    <view class="fc-base"></view>
+  </view>
+
+  <!-- 道具：开会打盹 zzz -->
+  <view class="pine-prop-zzz">
+    <text class="zzz zzz-1">z</text>
+    <text class="zzz zzz-2">Z</text>
+  </view>
+</view>

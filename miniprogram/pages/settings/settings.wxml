@@ -1,6 +1,39 @@
 <image class="scene-bg" src="/assets/scene.png" mode="aspectFill" />
 
 <view class="page-shell">
+  <!-- 大自然冥想背景音 -->
+  <view class="glass-card set-card">
+    <view class="set-title">大自然冥想背景音</view>
+    <view class="scene-row">
+      <view class="scene-btn {{audioState.scene === 'birds' ? 'is-on' : ''}} {{audioState.scene === 'birds' && audioState.playing ? 'is-playing' : ''}}"
+        data-scene="birds" bindtap="onSelectScene">
+        <text class="scene-name">🌲 晨林鸟鸣</text>
+        <text class="scene-sub">清晨清脆鸟啼</text>
+      </view>
+      <view class="scene-btn {{audioState.scene === 'insects' ? 'is-on' : ''}} {{audioState.scene === 'insects' && audioState.playing ? 'is-playing' : ''}}"
+        data-scene="insects" bindtap="onSelectScene">
+        <text class="scene-name">🌙 夏夜虫鸣</text>
+        <text class="scene-sub">草丛夏夜蟋蟀</text>
+      </view>
+      <view class="scene-btn {{audioState.scene === 'rain' ? 'is-on' : ''}} {{audioState.scene === 'rain' && audioState.playing ? 'is-playing' : ''}}"
+        data-scene="rain" bindtap="onSelectScene">
+        <text class="scene-name">🌧️ 松林细雨</text>
+        <text class="scene-sub">雨落松叶沙沙</text>
+      </view>
+    </view>
+
+    <view class="sound-controls">
+      <button class="btn {{audioState.playing ? 'primary' : 'soft'}} sound-toggle" bindtap="onToggleSound">
+        {{audioState.playing ? '关闭' + audioState.label : '开启' + audioState.label}}
+      </button>
+      <view class="vol-row">
+        <text class="vol-label">音量 {{settings.ambientVol}}%</text>
+        <slider class="vol-slider" min="10" max="100" value="{{settings.ambientVol}}" activeColor="#316f4c" block-size="20" bindchange="onVolumeChange" bindchanging="onVolumeChange" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 守护节奏 -->
   <view class="glass-card set-card">
     <view class="set-title">守护节奏</view>
 
@@ -46,12 +79,6 @@
   </view>
 
   <view class="glass-card set-card">
-    <view class="set-title">关于提醒</view>
-    <view class="about-text">小程序切到后台或锁屏后会被微信暂停，无法像桌面版那样在系统层弹通知。回到小程序时，松松会按真实时间自动补上进度：该提醒的立刻提醒，该恢复的自动恢复。</view>
-    <view class="about-text">建议把小程序「添加到我的小程序」或浮窗，开会回来顺手点开即可。</view>
-  </view>
-
-  <view class="glass-card set-card">
     <view class="set-title">数据与隐私</view>
     <view class="about-text">无需登录，所有数据只保存在这台手机本地，不上传任何服务器。我们只记录你好好休息的次数，不考核工作时长。</view>
     <button class="btn soft danger-btn" bindtap="onClear">{{clearArmed ? '再点一次确认清空' : '清空松林小记'}}</button>
@@ -59,7 +86,7 @@
 
   <view class="glass-card set-card about-card">
     <image class="about-icon" src="/assets/app-icon.png" mode="aspectFit" />
-    <view class="about-name">放青松</view>
+    <view class="about-name">放青松 2.0</view>
     <view class="about-slogan">专注的节奏，从学会停下来开始</view>
     <view class="author-line">作者：熊杰</view>
   </view>

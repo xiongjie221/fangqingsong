@@ -1,19 +1,51 @@
 const guard = require('../../core/engine');
 const store = require('../../core/store');
+const audio = require('../../core/audio');
 
 Page({
   data: {
-    settings: { work: 25, rest: 5, vibrate: true, keepScreenOn: false },
+    settings: { work: 25, rest: 5, vibrate: true, keepScreenOn: false, soundScene: 'birds', ambientVol: 60 },
+    audioState: audio.getState(),
     clearArmed: false,
   },
 
+  onLoad() {
+    this.unsubAudio = audio.on((audioState) => {
+      this.setData({ audioState });
+    });
+  },
+
   onShow() {
-    this.setData({ settings: Object.assign({}, guard.engine.settings), clearArmed: false });
+    const s = Object.assign({}, guard.engine.settings);
+    audio.init(s.soundScene, s.ambientVol);
+    this.setData({ settings: s, audioState: audio.getState(), clearArmed: false });
   },
 
   onHide() {
     if (this.armTimer) clearTimeout(this.armTimer);
     this.setData({ clearArmed: false });
+  },
+
+  onUnload() {
+    if (this.unsubAudio) this.unsubAudio();
+  },
+
+  onSelectScene(event) {
+    const scene = event.currentTarget.dataset.scene;
+    if (!scene) return;
+    guard.applySettings({ soundScene: scene });
+    audio.switchScene(scene);
+    this.setData({ settings: Object.assign({}, guard.engine.settings) });
+  },
+
+  onToggleSound() {
+    audio.toggle();
+  },
+
+  onVolumeChange(event) {
+    const vol = audio.setVolume(event.detail.value);
+    guard.applySettings({ ambientVol: vol });
+    this.setData({ settings: Object.assign({}, guard.engine.settings) });
   },
 
   onStep(event) {

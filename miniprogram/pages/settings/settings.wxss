@@ -10,7 +10,74 @@
   font-size: 32rpx;
   font-weight: 700;
   color: var(--ink-strong);
-  margin-bottom: 8rpx;
+  margin-bottom: 16rpx;
+}
+
+.scene-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14rpx;
+}
+
+.scene-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+  padding: 20rpx 8rpx;
+  border-radius: 22rpx;
+  background: rgba(255, 255, 255, 0.58);
+  border: 2rpx solid var(--hairline);
+}
+
+.scene-btn.is-on {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.scene-btn.is-playing {
+  box-shadow: 0 0 0 4rpx rgba(49, 111, 76, 0.2);
+}
+
+.scene-name {
+  font-size: 25rpx;
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+.scene-sub {
+  font-size: 20rpx;
+  color: var(--muted);
+}
+
+.sound-controls {
+  margin-top: 22rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.sound-toggle {
+  padding: 22rpx 32rpx;
+  font-size: 28rpx;
+}
+
+.vol-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.vol-label {
+  font-size: 24rpx;
+  color: var(--muted);
+  white-space: nowrap;
+  min-width: 120rpx;
+}
+
+.vol-slider {
+  flex: 1;
+  margin: 0;
 }
 
 .set-row {
