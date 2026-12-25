@@ -105,7 +105,20 @@
     return `
       <svg class="pine-emoji ${sizeClass}" viewBox="0 0 200 200" aria-hidden="true">
         <!-- 地面柔影 -->
-        <ellipse cx="102" cy="172" rx="48" ry="9" fill="var(--pine-ground)" />
+        <ellipse class="pine-shadow" cx="102" cy="172" rx="48" ry="9" fill="var(--pine-ground)" />
+
+        <!-- 落地小水花（喝口水淋雨跳跃落地时同步溅起） -->
+        <g class="rain-ground-splash">
+          <ellipse class="splash-ripple" cx="100" cy="171" rx="42" ry="7.5" fill="none" stroke="#85d7fc" stroke-width="2.2" />
+          <g class="splash-drops" fill="#8ce0ff">
+            <path class="splash-drop splash-l1" d="M68 170 Q64 164 67 161 Q71 164 68 170 Z" />
+            <path class="splash-drop splash-l2" d="M74 168 Q71 162 74 159 Q77 162 74 168 Z" />
+            <circle class="splash-drop splash-l3" cx="62" cy="168" r="2.2" />
+            <path class="splash-drop splash-r1" d="M132 170 Q136 164 133 161 Q129 164 132 170 Z" />
+            <path class="splash-drop splash-r2" d="M126 168 Q129 162 126 159 Q123 162 126 168 Z" />
+            <circle class="splash-drop splash-r3" cx="138" cy="168" r="2.2" />
+          </g>
+        </g>
 
         <!-- 小红帽小树伙伴（工作/待机时安静陪伴） -->
         <g class="pine-baby" filter="url(#crayon-soft)">
@@ -180,7 +193,31 @@
             </g>
 
             <!-- 温柔微笑 -->
-            <path d="M92 86 Q100 94 108 86" stroke="var(--pine-face)" stroke-width="3.2" stroke-linecap="round" fill="none" />
+            <path class="pine-mouth-smile" d="M92 86 Q100 94 108 86" stroke="var(--pine-face)" stroke-width="3.2" stroke-linecap="round" fill="none" />
+
+            <!-- 开心张嘴大笑（喝口水淋雨专属） -->
+            <g class="pine-mouth-laugh">
+              <path d="M90 83 Q100 86.5 110 83 C111 94.5 106 99.5 100 99.5 C94 99.5 89 94.5 90 83 Z" fill="#d94545" />
+              <ellipse cx="100" cy="95.8" rx="6.2" ry="3.1" fill="#ff8484" />
+            </g>
+
+            <!-- 树冠晶莹水珠与头顶微溅水花（随松松一起跳跃） -->
+            <g class="pine-crown-water">
+              <path d="M77 42 C72 47 71 53 75 55 C79 56 81 51 80 46 Z" fill="#9de0ff" opacity="0.88" />
+              <circle cx="75.2" cy="51.5" r="1.2" fill="#ffffff" opacity="0.85" />
+              <path d="M124 44 C129 49 131 56 127 59 C123 60 121 54 122 48 Z" fill="#9de0ff" opacity="0.88" />
+              <circle cx="126.2" cy="55" r="1.3" fill="#ffffff" opacity="0.85" />
+              <path d="M59 94 C55 98 55 103 58 105 C61 105 62 100 61 96 Z" fill="#8ad8fc" opacity="0.85" />
+              <path d="M142 92 C146 96 146 101 143 103 C140 103 139 98 140 94 Z" fill="#8ad8fc" opacity="0.85" />
+              <path d="M68 134 C66 138 66 142 68.5 143 C71 143 71.5 139 70 135 Z" fill="#9de0ff" opacity="0.82" />
+              <path d="M135 146 C137 151 137 155 134.5 156 C132 156 132 151 133.5 147 Z" fill="#9de0ff" opacity="0.85" />
+              <g class="crown-sparks" stroke="#a6e6ff" stroke-width="2" stroke-linecap="round">
+                <line x1="82" y1="31" x2="77" y2="27" />
+                <line x1="118" y1="31" x2="123" y2="27" />
+                <line x1="56" y1="73" x2="50" y2="70" />
+                <line x1="144" y1="73" x2="150" y2="70" />
+              </g>
+            </g>
 
             <!-- 道具：临近休息的小嫩芽 -->
             <g class="pine-prop-sprout">
@@ -192,20 +229,22 @@
           <!-- 道具：喝口水（改由外部松林小雨云接雨，此处留空） -->
         </g>
 
-        <!-- 道具：喝口水的小雨云与落雨（下雨啦，松松开心摇摆喝水） -->
+        <!-- 道具：喝口水的小雨云与落雨（下雨啦，松松高兴微微跳跃，落地溅起小水花） -->
         <g class="pine-prop-rain">
           <g class="rain-cloud">
-            <path d="M72 22 C65 22 60 17 61 11 C62 5 68 2 74 4 C78 -3 90 -5 98 0 C105 -5 119 -3 124 4 C131 3 138 8 138 14 C138 19 133 22 127 22 Z" fill="#c7e5f7" opacity="0.94" />
-            <path d="M78 20 C74 20 71 17 72 13 C73 9 78 7 82 9 C86 4 95 3 101 7 C107 4 116 5 120 10 C125 9 129 12 129 16 C129 19 126 20 122 20 Z" fill="#eef8ff" opacity="0.78" />
+            <path d="M71 19 C64 19 59 14 60 8 C61 2 67 -1 73 1 C77 -6 90 -8 98 -3 C106 -8 120 -6 125 1 C132 0 139 5 139 11 C139 16 134 19 128 19 Z" fill="#c7e6f8" opacity="0.96" />
+            <path d="M77 17 C73 17 70 14 71 10 C72 6 77 4 81 6 C86 1 95 0 101 4 C107 1 116 2 120 7 C125 6 129 9 129 13 C129 16 126 17 122 17 Z" fill="#f0f9ff" opacity="0.88" />
           </g>
-          <g class="rain-drops" fill="#6acaf7">
-            <path class="rain-drop rd-1" d="M75 25 Q78.2 32 75 36.5 Q71.8 32 75 25 Z" />
-            <path class="rain-drop rd-2" d="M91 26 Q94.2 33 91 37.5 Q87.8 33 91 26 Z" />
-            <path class="rain-drop rd-3" d="M108 25 Q111.2 32 108 36.5 Q104.8 32 108 25 Z" />
-            <path class="rain-drop rd-4" d="M124 26 Q127.2 33 124 37.5 Q120.8 33 124 26 Z" />
-            <path class="rain-drop rd-5" d="M60 31 Q63 37.5 60 41.5 Q57 37.5 60 31 Z" />
-            <path class="rain-drop rd-6" d="M139 31 Q142 37.5 139 41.5 Q136 37.5 139 31 Z" />
-            <path class="rain-drop rd-7" d="M100 24 Q103 31 100 35 Q97 31 100 24 Z" />
+          <g class="rain-drops" fill="#77d2fc">
+            <path class="rain-drop rd-1" d="M77 22 Q78.8 29 74.5 32.5 Q71.8 29 77 22 Z" />
+            <path class="rain-drop rd-2" d="M92 23 Q93.8 30 89.5 33.5 Q86.8 30 92 23 Z" />
+            <path class="rain-drop rd-3" d="M108 22 Q109.8 29 105.5 32.5 Q102.8 29 108 22 Z" />
+            <path class="rain-drop rd-4" d="M123 23 Q124.8 30 120.5 33.5 Q117.8 30 123 23 Z" />
+            <path class="rain-drop rd-5" d="M44 26 Q46 34 41.2 38 Q38.2 34 44 26 Z" />
+            <path class="rain-drop rd-6" d="M158 26 Q160 34 155.2 38 Q152.2 34 158 26 Z" />
+            <path class="rain-drop rd-7" d="M100 21 Q101.8 28 97.5 31.5 Q94.8 28 100 21 Z" />
+            <path class="rain-drop rd-8" d="M26 46 Q28 54 23.2 58 Q20.2 54 26 46 Z" />
+            <path class="rain-drop rd-9" d="M174 44 Q176 52 171.2 56 Q168.2 52 174 44 Z" />
           </g>
         </g>
 
