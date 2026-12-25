@@ -1134,19 +1134,23 @@
     if (openImmersive) openSanctuary(false);
   }
 
+  const MINI_PINE_SVG =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 L16.8 9.2 H14.2 L18.5 15 H15.2 L19.6 20 H4.4 L8.8 15 H5.5 L9.8 9.2 H7.2 Z" fill="currentColor"/><rect x="10.7" y="19.6" width="2.6" height="3" rx="0.9" fill="#9a7254"/></svg>';
+
   function spawnCelebrateLeaves() {
     el.celebrateLeaves.textContent = '';
-    const colors = ['#5ee0a8', '#f2d685', '#7ec6e8', '#9be89d'];
+    const colors = ['#5ee0a8', '#f2d685', '#7ec6e8', '#8ce399'];
     for (let i = 0; i < 14; i++) {
-      const leaf = document.createElement('span');
-      leaf.className = 'c-leaf';
-      leaf.style.left = `${8 + Math.random() * 84}%`;
-      leaf.style.background = colors[i % colors.length];
-      leaf.style.setProperty('--dur', `${3.2 + Math.random() * 2.2}s`);
-      leaf.style.setProperty('--delay', `${(Math.random() * 0.9).toFixed(2)}s`);
-      leaf.style.setProperty('--dx', `${Math.round(Math.random() * 120 - 60)}px`);
-      leaf.style.setProperty('--rot', `${Math.round(140 + Math.random() * 220)}deg`);
-      el.celebrateLeaves.appendChild(leaf);
+      const pine = document.createElement('span');
+      pine.className = 'c-leaf';
+      pine.innerHTML = MINI_PINE_SVG;
+      pine.style.left = `${8 + Math.random() * 84}%`;
+      pine.style.color = colors[i % colors.length];
+      pine.style.setProperty('--dur', `${3.2 + Math.random() * 2.2}s`);
+      pine.style.setProperty('--delay', `${(Math.random() * 0.9).toFixed(2)}s`);
+      pine.style.setProperty('--dx', `${Math.round(Math.random() * 120 - 60)}px`);
+      pine.style.setProperty('--rot', `${Math.round(40 + Math.random() * 90) * (i % 2 === 0 ? 1 : -1)}deg`);
+      el.celebrateLeaves.appendChild(pine);
     }
   }
 
@@ -1167,6 +1171,7 @@
     const displayCount = isPreview ? Math.max(1, todayCount + 1) : todayCount;
 
     el.sanctuary.hidden = false;
+    syncModalBodyLock();
     el.sanctuaryActive.hidden = true;
     el.sanctuaryComplete.hidden = false;
     el.sanctuarySwap.hidden = true;
@@ -1280,6 +1285,12 @@
   }
 
   // ---------- 弹层与剧场控制 ----------
+  function syncModalBodyLock() {
+    const anyOpen =
+      !el.overlayAlert.hidden || !el.overlaySettings.hidden || !el.sanctuary.hidden;
+    document.body.classList.toggle('is-modal-open', anyOpen);
+  }
+
   function openAlertModal(isPreview) {
     previewMode = isPreview;
     el.alertPreviewBadge.hidden = !isPreview;
@@ -1287,12 +1298,14 @@
     el.alertStart.textContent = `跟着歇 ${settings.rest} 分钟`;
     syncThemeUI();
     el.overlayAlert.hidden = false;
+    syncModalBodyLock();
     el.overlayAlert.querySelector('.dialog-card').focus();
   }
 
   function hideAlert() {
     el.overlayAlert.hidden = true;
     previewMode = false;
+    syncModalBodyLock();
   }
 
   function openSanctuary(isPreview) {
@@ -1312,6 +1325,7 @@
     syncThemeUI();
     updateSanctuaryGuide();
     el.sanctuary.hidden = false;
+    syncModalBodyLock();
     renderTimeAndDial();
   }
 
@@ -1324,17 +1338,20 @@
     previewMode = false;
     completeWasPreview = false;
     stopBreathWaveLoop();
+    syncModalBodyLock();
   }
 
   function openSettings() {
     renderSettingsPanel();
     el.overlaySettings.hidden = false;
+    syncModalBodyLock();
     el.overlaySettings.querySelector('.dialog-card').focus();
   }
 
   function closeSettings() {
     el.overlaySettings.hidden = true;
     resetClearButton();
+    syncModalBodyLock();
   }
 
   // ---------- 渲染同步 ----------
@@ -1591,12 +1608,12 @@
     } else if (phase === 'alert') {
       el.timeMain.textContent = '到点啦';
       el.miniTime.textContent = '该歇一下';
-      document.title = '🌿 该歇一下啦 · 放青松';
+      document.title = '🌲 该歇一下啦 · 放青松';
     } else if (phase === 'resting') {
       const rClock = fmtClock(remaining);
       el.timeMain.textContent = rClock;
       el.miniTime.textContent = `休息 ${rClock}`;
-      document.title = `🌿 ${rClock} 休息中 · 放青松`;
+      document.title = `🌲 ${rClock} 休息中 · 放青松`;
     }
 
     // 沉浸剧场时钟
@@ -1651,7 +1668,7 @@
       el.btnPrimary.className = 'btn primary';
       el.btnPrimary.textContent = '散会了，继续守护';
       el.btnSecondary.hidden = true;
-      el.btnReset.hidden = false;
+      el.btnReset.hidden = true;
       el.miniStatus.textContent = resumeAt ? fmtResumeLabel(resumeAt) : '散会后点击恢复';
       el.miniAction.textContent = '恢复';
       syncMeetingChips();
@@ -1751,17 +1768,18 @@
     void pines.main.offsetWidth;
     pines.main.classList.add('is-poked');
 
-    // 飘出 3 片小叶子
+    // 飘出 3 棵迷你小松树
     el.leafBurst.textContent = '';
     for (let i = 0; i < 3; i++) {
-      const leaf = document.createElement('span');
-      leaf.className = 'leaf-particle';
+      const pine = document.createElement('span');
+      pine.className = 'leaf-particle';
+      pine.innerHTML = MINI_PINE_SVG;
       const angle = -130 + i * 45 + (Math.random() * 20 - 10);
-      const dist = 42 + Math.random() * 24;
-      leaf.style.setProperty('--lx', `${Math.round(Math.cos((angle * Math.PI) / 180) * dist)}px`);
-      leaf.style.setProperty('--ly', `${Math.round(Math.sin((angle * Math.PI) / 180) * dist)}px`);
-      leaf.style.setProperty('--lr', `${Math.round(Math.random() * 140 - 70)}deg`);
-      el.leafBurst.appendChild(leaf);
+      const dist = 46 + Math.random() * 24;
+      pine.style.setProperty('--lx', `${Math.round(Math.cos((angle * Math.PI) / 180) * dist)}px`);
+      pine.style.setProperty('--ly', `${Math.round(Math.sin((angle * Math.PI) / 180) * dist)}px`);
+      pine.style.setProperty('--lr', `${Math.round(Math.random() * 50 - 25)}deg`);
+      el.leafBurst.appendChild(pine);
     }
 
     const bucket = isNudgePhase()
@@ -1826,7 +1844,7 @@
   });
 
   el.btnSecondary.addEventListener('click', () => {
-    if (phase === 'working') startRest(true);
+    if (phase === 'idle' || phase === 'working' || phase === 'meeting') startRest(true);
     else if (phase === 'snoozed') enterMeetingPause();
     else if (phase === 'alert') snoozeAlert();
     else if (phase === 'resting') completeRest(false);

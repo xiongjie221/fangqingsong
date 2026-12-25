@@ -121,11 +121,22 @@ html[data-daytime="dusk"] {
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html, body {
   margin: 0;
   min-height: 100%;
+  overflow-x: hidden;
+  overscroll-behavior: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+body.is-modal-open {
+  overflow: hidden;
+  touch-action: none;
 }
 
 body {
@@ -439,7 +450,7 @@ button:focus-visible, input:focus-visible {
   transform: translate(-50%, -8px) scale(1);
 }
 
-/* 飘落小叶子粒子 */
+/* 戳一戳飘出的迷你小松树粒子 */
 .leaf-burst {
   position: absolute;
   inset: 0;
@@ -451,12 +462,17 @@ button:focus-visible, input:focus-visible {
   position: absolute;
   left: 50%;
   top: 44%;
-  width: 9px;
-  height: 9px;
-  border-radius: 80% 0 80% 0;
-  background: #67c582;
+  width: 18px;
+  height: 18px;
+  color: #55be78;
   opacity: 0;
   animation: leafFly 0.95s var(--ease-smooth) forwards;
+}
+
+.leaf-particle svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 @keyframes leafFly {
@@ -1226,6 +1242,9 @@ body.is-mini .mini-capsule {
   background: rgba(18, 30, 22, 0.28);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
   animation: fadeIn 0.25s ease-out;
 }
 
@@ -1396,20 +1415,24 @@ body.is-mini .mini-capsule {
 }
 
 /* ==========================================================================
-   弹层 2：休息态「沉浸接管」剧场（视觉反差拉满）
+   弹层 2：休息态「沉浸接管」剧场（视觉反差拉满，桌面 & 移动端均绝不重叠）
    ========================================================================== */
 .sanctuary {
   position: fixed;
   inset: 0;
+  height: 100vh;
+  height: 100dvh;
   z-index: 50;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 28px 20px;
+  justify-content: space-between;
+  gap: 8px;
+  padding: max(14px, env(safe-area-inset-top)) 18px max(20px, env(safe-area-inset-bottom));
   background: radial-gradient(circle at 50% 38%, #1e3a2a 0%, #112218 68%, #0b1610 100%);
   color: #ebf5eb;
-  overflow: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   animation: sanctuaryIn 0.6s var(--ease-smooth);
 }
 
@@ -1423,22 +1446,29 @@ body.is-mini .mini-capsule {
 }
 
 .sanctuary-top {
-  position: absolute;
-  top: 24px;
-  left: 28px;
-  right: 28px;
+  position: relative;
+  z-index: 4;
+  width: min(860px, 100%);
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   color: rgba(215, 238, 218, 0.78);
   font-size: 15px;
+}
+
+.sanctuary-top > span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sanctuary-top-right {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex: none;
 }
 
 .sanctuary-pill {
@@ -1446,7 +1476,7 @@ body.is-mini .mini-capsule {
   background: rgba(255, 255, 255, 0.08);
   color: rgba(235, 245, 235, 0.92);
   font-size: 14.5px;
-  padding: 8px 16px;
+  padding: 8px 15px;
   border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
@@ -1465,6 +1495,7 @@ body.is-mini .mini-capsule {
 .sanctuary-inner {
   position: relative;
   z-index: 2;
+  margin: auto 0;
   width: min(580px, 100%);
   display: flex;
   flex-direction: column;
@@ -1472,48 +1503,53 @@ body.is-mini .mini-capsule {
   text-align: center;
 }
 
-/* 呼吸光环（闭眼养神时激活，其余状态作为柔和背光） */
+/* 呼吸光环（按视口高度 100dvh 自适应，手机微信绝不挤出底部按钮） */
 .breath-stage {
   position: relative;
-  width: 316px;
-  height: 316px;
+  width: clamp(132px, 23dvh, 290px);
+  height: clamp(132px, 23dvh, 290px);
   display: grid;
   place-items: center;
   cursor: pointer;
 }
 
+.pine-emoji.is-hero {
+  width: clamp(112px, 20dvh, 248px);
+  height: clamp(112px, 20dvh, 248px);
+}
+
 .breath-halo {
   position: absolute;
-  inset: 14px;
+  inset: 10px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(114, 198, 138, 0.28) 0%, rgba(114, 198, 138, 0.06) 64%, transparent 74%);
   will-change: transform, opacity;
 }
 
 .sanctuary-title {
-  margin: 10px 0 0;
-  font-size: 40px;
+  margin: clamp(4px, 1dvh, 10px) 0 0;
+  font-size: clamp(24px, 4dvh, 38px);
   font-weight: 600;
   letter-spacing: 0.01em;
   color: #f3faf3;
 }
 
 .sanctuary-step {
-  margin: 12px 0 0;
-  font-size: 19px;
+  margin: clamp(4px, 1dvh, 10px) 0 0;
+  font-size: clamp(14px, 2.1dvh, 18.5px);
   color: rgba(212, 235, 215, 0.9);
-  min-height: 30px;
+  min-height: 22px;
   transition: opacity 0.35s ease;
 }
 
 /* 20-20-20 护眼倒数 / 4-2-6 同步呼吸波形训练图 */
 .micro-guide {
-  margin-top: 20px;
+  margin-top: clamp(10px, 1.8dvh, 20px);
   width: min(440px, 94%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: clamp(4px, 0.8dvh, 8px);
 }
 
 .micro-guide[hidden] {
@@ -1547,7 +1583,7 @@ body.is-mini .mini-capsule {
 
 .breath-wave-svg {
   width: 100%;
-  height: 112px;
+  height: clamp(66px, 12dvh, 112px);
   overflow: visible;
   display: block;
 }
@@ -1583,7 +1619,8 @@ body.is-mini .mini-capsule {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
+  white-space: nowrap;
   transition: color 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 }
 
@@ -1640,17 +1677,17 @@ body.is-mini .mini-capsule {
 }
 
 .sanctuary-clock {
-  margin: 24px 0 0;
-  font-size: 80px;
+  margin: clamp(10px, 2dvh, 22px) 0 0;
+  font-size: clamp(42px, 8dvh, 78px);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.025em;
   color: #cbe7bf;
-  line-height: 1.08;
+  line-height: 1.05;
 }
 
 .sanctuary-actions {
-  margin-top: 28px;
+  margin-top: clamp(12px, 2.2dvh, 26px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1686,6 +1723,7 @@ body.is-mini .mini-capsule {
 .sanctuary-complete {
   position: relative;
   z-index: 2;
+  margin: auto 0;
   width: min(560px, 100%);
   display: flex;
   flex-direction: column;
@@ -1709,12 +1747,17 @@ body.is-mini .mini-capsule {
 
 .c-leaf {
   position: absolute;
-  top: -20px;
-  width: 12px;
-  height: 12px;
-  border-radius: 85% 0 85% 0;
+  top: -26px;
+  width: 22px;
+  height: 22px;
   opacity: 0;
   animation: leafDriftDown var(--dur, 4.2s) ease-in-out var(--delay, 0s) forwards;
+}
+
+.c-leaf svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 @keyframes leafDriftDown {
@@ -1807,8 +1850,12 @@ body.is-mini .mini-capsule {
    ========================================================================== */
 .settings-card {
   width: min(660px, 100%);
-  max-height: 88vh;
+  max-height: 86dvh;
   overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
 }
 
 .settings-section {
@@ -2145,41 +2192,265 @@ body.is-mini .mini-capsule {
   }
 }
 
-/* ---------- 窄屏 / 副屏贴边自适应（320px 起绝不折行） ---------- */
-@media (max-width: 540px) {
+/* ---------- 移动端 / 窄屏 / 微信内置浏览器完整适配（320px 起绝不重叠、不折行） ---------- */
+@media (max-width: 600px) {
   body {
-    padding: 14px 12px;
+    padding: 12px 12px 18px;
   }
-  .stage-card {
-    padding: 24px 20px 22px;
-    border-radius: 28px;
+  .topbar {
+    padding: 2px 4px;
   }
-  .dial-stage {
-    width: 196px;
-    height: 196px;
+  .brand-dot {
+    width: 30px;
+    height: 30px;
   }
-  .pine-emoji {
-    width: 132px;
-    height: 132px;
-  }
-  .time-main {
-    font-size: 38px;
-  }
-  .time-main .unit {
+  .brand-name {
     font-size: 18px;
   }
-  .btn {
-    font-size: 14px;
-    padding: 11px 18px;
+  .icon-btn {
+    width: 40px;
+    height: 40px;
   }
-  .btn.primary {
-    padding: 11px 24px;
+  .stage-card {
+    padding: 24px 18px 22px;
+    border-radius: 28px;
+  }
+  .status-pill {
+    font-size: 13.5px;
+    padding: 6px 13px;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+  .dial-stage {
+    width: 210px;
+    height: 210px;
+    margin-top: 14px;
+  }
+  .pine-emoji {
+    width: 146px;
+    height: 146px;
+  }
+  .time-main {
+    font-size: 44px;
+  }
+  .time-main .unit {
+    font-size: 20px;
+  }
+  .time-sub {
+    font-size: 14px;
+  }
+  .actions {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn {
+    font-size: 15px;
+    padding: 12px 18px;
+  }
+  .btn.primary,
+  .btn.meeting-btn {
+    padding: 12px 22px;
+  }
+  .btn.icon-only {
+    width: 44px;
+    height: 44px;
   }
   .meeting-chips {
     grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .chip {
+    font-size: 13.5px;
+    padding: 9px 6px;
+  }
+  .next-cue-bar {
+    margin-top: 18px;
+    padding-top: 14px;
+    font-size: 14px;
+  }
+  .grove-footer {
+    font-size: 13.5px;
+    justify-content: center;
   }
   .shortcut-hint {
     display: none;
+  }
+
+  /* 移动端弹窗与设置页（严格锁定仅上下滑动，杜绝左右/斜向晃动） */
+  .overlay {
+    padding: 12px;
+  }
+  .dialog-card {
+    padding: 20px 16px 22px;
+    border-radius: 26px;
+    max-width: 100%;
+  }
+  .settings-heading {
+    font-size: 18px;
+  }
+  .preset-row {
+    gap: 6px;
+  }
+  .preset-btn {
+    min-width: 0;
+    padding: 10px 4px;
+  }
+  .preset-btn strong {
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+  .preset-btn span {
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .sound-bar {
+    gap: 10px;
+  }
+  .vol-wrap {
+    min-width: 0;
+    flex: 1 1 140px;
+    font-size: 14px;
+  }
+  .custom-rhythm {
+    gap: 8px;
+  }
+  .num-field {
+    min-width: 0;
+    padding: 9px 10px;
+    font-size: 13.5px;
+  }
+  .num-field input {
+    width: 46px;
+    font-size: 16px;
+  }
+  .grove-summary {
+    padding: 14px 12px;
+  }
+  .grove-summary-num {
+    font-size: 18px;
+  }
+  .grove-warm-note {
+    font-size: 12px;
+  }
+  .grove-week {
+    gap: 4px;
+  }
+  .grove-badge {
+    width: 100%;
+    max-width: 34px;
+    height: 34px;
+    font-size: 13px;
+  }
+  .toggle-copy {
+    min-width: 0;
+    flex: 1;
+  }
+  .toggle-title {
+    font-size: 15px;
+  }
+  .toggle-sub {
+    font-size: 12.5px;
+  }
+
+  /* 移动端沉浸休息剧场（顶部栏与松松完全分离，一屏完整展示倒计时与按钮） */
+  .sanctuary {
+    padding: max(14px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+    gap: 6px;
+  }
+  .sanctuary-top {
+    font-size: 13px;
+  }
+  .sanctuary-top > span {
+    display: none;
+  }
+  .sanctuary-top-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .sanctuary-pill {
+    font-size: 13px;
+    padding: 7px 13px;
+  }
+  .breath-stage {
+    width: clamp(118px, 20dvh, 168px);
+    height: clamp(118px, 20dvh, 168px);
+  }
+  .pine-emoji.is-hero {
+    width: clamp(100px, 17dvh, 140px);
+    height: clamp(100px, 17dvh, 140px);
+  }
+  .sanctuary-title {
+    margin-top: 2px;
+    font-size: clamp(22px, 3.6dvh, 27px);
+  }
+  .sanctuary-step {
+    margin-top: 4px;
+    font-size: clamp(13px, 2dvh, 14.5px);
+    min-height: 20px;
+  }
+  .micro-guide {
+    margin-top: clamp(6px, 1.4dvh, 12px);
+    gap: 4px;
+  }
+  .micro-guide-label {
+    font-size: clamp(14.5px, 2.2dvh, 16px);
+  }
+  .breath-wave-svg {
+    height: clamp(56px, 10.5dvh, 76px);
+  }
+  .breath-tempo {
+    padding: 0 2%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+  }
+  .sanctuary-clock {
+    margin-top: clamp(6px, 1.5dvh, 12px);
+    font-size: clamp(38px, 7dvh, 50px);
+  }
+  .sanctuary-actions {
+    margin-top: clamp(8px, 1.8dvh, 14px);
+    gap: 8px;
+  }
+  .complete-stage {
+    width: 184px;
+    height: 184px;
+  }
+  .complete-title {
+    font-size: 28px;
+  }
+  .complete-sub {
+    font-size: 15px;
+  }
+}
+
+/* 矮屏桌面/横屏手机也防止剧场元素溢出 */
+@media (max-height: 740px) and (min-width: 601px) {
+  .breath-stage {
+    width: 210px;
+    height: 210px;
+  }
+  .pine-emoji.is-hero {
+    width: 176px;
+    height: 176px;
+  }
+  .sanctuary-title {
+    font-size: 30px;
+  }
+  .breath-wave-svg {
+    height: 86px;
+  }
+  .sanctuary-clock {
+    margin-top: 14px;
+    font-size: 58px;
+  }
+  .sanctuary-actions {
+    margin-top: 16px;
   }
 }
 
