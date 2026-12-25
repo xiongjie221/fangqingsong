@@ -34,3 +34,7 @@
 - `application/assets/theme-*.png` — 六张休息建议插画（透明底，来自用户提供的六宫格原图裁切抠图）
 - `application/assets/chill-listener.png` — 设置页底部居中「戴耳机听歌」插画（透明底，来自用户原图抠图）
 - `aiw-authoring.json` — 会话需求记录（不进入安装包）
+
+## 微信小程序版
+
+`miniprogram/` 目录是同一产品的原生小程序改写（WXML/WXSS/JS，无框架依赖），完整移植计时状态机、6 个休息微动作、开会静音暂停与松林小记；插画压缩为 WebP，整包约 204KB。用微信开发者工具导入该目录即可预览，正式上线流程见 `miniprogram/README.md`。
