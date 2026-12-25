@@ -1,0 +1,24 @@
+{
+  "pages": ["pages/index/index", "pages/grove/grove", "pages/settings/settings"],
+  "window": {
+    "navigationBarTitleText": "放青松",
+    "navigationBarBackgroundColor": "#edf3ec",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#e9f1e6",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#8fa192",
+    "selectedColor": "#316f4c",
+    "backgroundColor": "#fbfdf7",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "守护", "iconPath": "assets/tab-guard.png", "selectedIconPath": "assets/tab-guard-on.png" },
+      { "pagePath": "pages/grove/grove", "text": "松林", "iconPath": "assets/tab-grove.png", "selectedIconPath": "assets/tab-grove-on.png" },
+      { "pagePath": "pages/settings/settings", "text": "设置", "iconPath": "assets/tab-set.png", "selectedIconPath": "assets/tab-set-on.png" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

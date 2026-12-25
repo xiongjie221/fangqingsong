@@ -1,0 +1,112 @@
+.set-card {
+  margin-top: 24rpx;
+}
+
+.set-card:first-child {
+  margin-top: 16rpx;
+}
+
+.set-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--ink-strong);
+  margin-bottom: 8rpx;
+}
+
+.set-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid var(--hairline);
+  gap: 20rpx;
+}
+
+.set-row:last-child {
+  border-bottom: none;
+  padding-bottom: 6rpx;
+}
+
+.set-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+  font-size: 28rpx;
+  color: var(--ink);
+}
+
+.set-hint {
+  font-size: 22rpx;
+  color: var(--muted-soft);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+}
+
+.step-btn {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 34rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-val {
+  min-width: 110rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--ink-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.about-text {
+  font-size: 25rpx;
+  color: var(--muted);
+  margin-top: 14rpx;
+}
+
+.danger-btn {
+  margin-top: 26rpx;
+  color: #b54e34;
+  background: rgba(181, 78, 52, 0.1);
+}
+
+.about-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.about-icon {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 28rpx;
+}
+
+.about-name {
+  margin-top: 16rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--ink-strong);
+}
+
+.about-slogan {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: var(--muted);
+}
+
+.author-line {
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  color: var(--muted-soft);
+}

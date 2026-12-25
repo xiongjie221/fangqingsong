@@ -1,0 +1,29 @@
+<image class="scene-bg" src="/assets/scene.webp" mode="aspectFill" />
+
+<view class="page-shell">
+  <view class="glass-card grove-card">
+    <view class="grove-title">本周松林小记</view>
+    <view class="grove-note">不考核你工作了多久，只替你珍藏好好照顾自己的每一次</view>
+
+    <view class="grove-summary">
+      <view class="grove-num">{{weekTotal}}</view>
+      <view class="grove-num-label">本周放青松次数</view>
+      <view class="grove-warm">{{warmNote}}</view>
+    </view>
+
+    <view class="grove-days">
+      <view wx:for="{{days}}" wx:key="key" class="grove-day {{item.isToday ? 'is-today' : ''}}">
+        <view class="day-cones">{{item.cones}}</view>
+        <view class="day-count">{{item.count > 0 ? item.count + ' 次' : '—'}}</view>
+        <view class="day-label">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="glass-card grove-hero">
+    <image class="grove-chill" src="/assets/chill.webp" mode="aspectFit" />
+    <view class="grove-hero-text">歇一歇，不耽误赶路 🌲</view>
+  </view>
+
+  <view class="author-line">作者：熊杰</view>
+</view>

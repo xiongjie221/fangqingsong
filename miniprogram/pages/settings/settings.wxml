@@ -1,0 +1,66 @@
+<image class="scene-bg" src="/assets/scene.webp" mode="aspectFill" />
+
+<view class="page-shell">
+  <view class="glass-card set-card">
+    <view class="set-title">守护节奏</view>
+
+    <view class="set-row">
+      <view class="set-label">
+        <text>专注时长</text>
+        <text class="set-hint">每轮守护多少分钟后提醒休息</text>
+      </view>
+      <view class="stepper">
+        <view class="step-btn" data-field="work" data-delta="-5" bindtap="onStep">−</view>
+        <text class="step-val">{{settings.work}} 分</text>
+        <view class="step-btn" data-field="work" data-delta="5" bindtap="onStep">＋</view>
+      </view>
+    </view>
+
+    <view class="set-row">
+      <view class="set-label">
+        <text>休息时长</text>
+        <text class="set-hint">跟着松松放松多久</text>
+      </view>
+      <view class="stepper">
+        <view class="step-btn" data-field="rest" data-delta="-1" bindtap="onStep">−</view>
+        <text class="step-val">{{settings.rest}} 分</text>
+        <view class="step-btn" data-field="rest" data-delta="1" bindtap="onStep">＋</view>
+      </view>
+    </view>
+
+    <view class="set-row">
+      <view class="set-label">
+        <text>到点震动提醒</text>
+        <text class="set-hint">小程序在前台时轻轻震一下</text>
+      </view>
+      <switch checked="{{settings.vibrate}}" color="#316f4c" data-field="vibrate" bindchange="onSwitch" />
+    </view>
+
+    <view class="set-row">
+      <view class="set-label">
+        <text>守护时屏幕常亮</text>
+        <text class="set-hint">挂在桌面当小钟时不熄屏</text>
+      </view>
+      <switch checked="{{settings.keepScreenOn}}" color="#316f4c" data-field="keepScreenOn" bindchange="onSwitch" />
+    </view>
+  </view>
+
+  <view class="glass-card set-card">
+    <view class="set-title">关于提醒</view>
+    <view class="about-text">小程序切到后台或锁屏后会被微信暂停，无法像桌面版那样在系统层弹通知。回到小程序时，松松会按真实时间自动补上进度：该提醒的立刻提醒，该恢复的自动恢复。</view>
+    <view class="about-text">建议把小程序「添加到我的小程序」或浮窗，开会回来顺手点开即可。</view>
+  </view>
+
+  <view class="glass-card set-card">
+    <view class="set-title">数据与隐私</view>
+    <view class="about-text">无需登录，所有数据只保存在这台手机本地，不上传任何服务器。我们只记录你好好休息的次数，不考核工作时长。</view>
+    <button class="btn soft danger-btn" bindtap="onClear">{{clearArmed ? '再点一次确认清空' : '清空松林小记'}}</button>
+  </view>
+
+  <view class="glass-card set-card about-card">
+    <image class="about-icon" src="/assets/app-icon.png" mode="aspectFit" />
+    <view class="about-name">放青松</view>
+    <view class="about-slogan">专注的节奏，从学会停下来开始</view>
+    <view class="author-line">作者：熊杰</view>
+  </view>
+</view>

@@ -1,0 +1,129 @@
+/* 放青松小程序 · 晨雾松林 × 磨砂纸感（与桌面版同源色板） */
+page {
+  --sky-top: #edf3ec;
+  --sky-bot: #e3ecdf;
+  --glass: rgba(255, 254, 248, 0.78);
+  --glass-strong: rgba(255, 254, 250, 0.92);
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --hairline: rgba(45, 76, 56, 0.09);
+  --ink: #273c2f;
+  --ink-strong: #182b20;
+  --muted: #6c8070;
+  --muted-soft: #8fa192;
+  --accent: #316f4c;
+  --accent-soft: rgba(49, 111, 76, 0.11);
+  --amber: #c69137;
+  --amber-soft: rgba(212, 162, 68, 0.16);
+
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--sky-top) 0%, #f4f6ee 55%, var(--sky-bot) 100%);
+  min-height: 100%;
+  font-size: 28rpx;
+  line-height: 1.55;
+}
+
+.scene-bg {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.page-shell {
+  position: relative;
+  z-index: 1;
+  padding: 24rpx 32rpx 48rpx;
+  box-sizing: border-box;
+}
+
+.glass-card {
+  background: var(--glass);
+  border: 1rpx solid var(--glass-border);
+  border-radius: 40rpx;
+  box-shadow: 0 24rpx 56rpx -18rpx rgba(34, 58, 42, 0.14),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20rpx);
+  padding: 40rpx 36rpx;
+}
+
+.btn {
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 1;
+  padding: 28rpx 44rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn::after {
+  border: none;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #f6fbf4;
+  box-shadow: 0 8rpx 24rpx -8rpx rgba(39, 91, 62, 0.4);
+}
+
+.btn.primary:active {
+  background: #275b3e;
+}
+
+.btn.soft {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.chip {
+  border-radius: 999rpx;
+  padding: 14rpx 28rpx;
+  font-size: 25rpx;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1rpx solid var(--hairline);
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.chip.is-on {
+  background: var(--accent);
+  color: #f4faf2;
+  border-color: var(--accent);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(24, 43, 32, 0.32);
+  backdrop-filter: blur(12rpx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx;
+  box-sizing: border-box;
+}
+
+.dialog-card {
+  width: 100%;
+  max-width: 640rpx;
+  background: var(--glass-strong);
+  border: 1rpx solid var(--glass-border);
+  border-radius: 44rpx;
+  padding: 44rpx 40rpx;
+  box-sizing: border-box;
+  box-shadow: 0 40rpx 90rpx -24rpx rgba(20, 38, 27, 0.35);
+}

@@ -1,0 +1,110 @@
+.grove-card {
+  margin-top: 16rpx;
+}
+
+.grove-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--ink-strong);
+}
+
+.grove-note {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: var(--muted);
+}
+
+.grove-summary {
+  margin-top: 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--accent-soft);
+  border-radius: 32rpx;
+  padding: 36rpx 24rpx;
+}
+
+.grove-num {
+  font-size: 96rpx;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.1;
+}
+
+.grove-num-label {
+  font-size: 25rpx;
+  color: var(--muted);
+}
+
+.grove-warm {
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  color: var(--amber);
+}
+
+.grove-days {
+  margin-top: 32rpx;
+  display: flex;
+  justify-content: space-between;
+}
+
+.grove-day {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  padding: 16rpx 4rpx;
+  border-radius: 20rpx;
+}
+
+.grove-day.is-today {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1rpx solid var(--hairline);
+}
+
+.day-cones {
+  font-size: 26rpx;
+  min-height: 60rpx;
+  max-width: 80rpx;
+  word-break: break-all;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.day-count {
+  font-size: 22rpx;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.day-label {
+  font-size: 22rpx;
+  color: var(--muted-soft);
+}
+
+.grove-hero {
+  margin-top: 28rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32rpx;
+}
+
+.grove-chill {
+  width: 320rpx;
+  height: 280rpx;
+}
+
+.grove-hero-text {
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: var(--muted);
+}
+
+.author-line {
+  margin-top: 32rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--muted-soft);
+}

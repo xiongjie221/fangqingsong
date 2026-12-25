@@ -1,0 +1,1 @@
+{ "desc": "放青松 · 桌面休息守护", "rules": [{ "action": "allow", "page": "*" }] }
