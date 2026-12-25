@@ -201,16 +201,8 @@
               <ellipse cx="100" cy="95.8" rx="6.2" ry="3.1" fill="#ff8484" />
             </g>
 
-            <!-- 树冠晶莹水珠与头顶微溅水花（随松松一起跳跃） -->
+            <!-- 头顶微溅水花星点（随松松一起跳跃） -->
             <g class="pine-crown-water">
-              <path d="M77 42 C72 47 71 53 75 55 C79 56 81 51 80 46 Z" fill="#9de0ff" opacity="0.88" />
-              <circle cx="75.2" cy="51.5" r="1.2" fill="#ffffff" opacity="0.85" />
-              <path d="M124 44 C129 49 131 56 127 59 C123 60 121 54 122 48 Z" fill="#9de0ff" opacity="0.88" />
-              <circle cx="126.2" cy="55" r="1.3" fill="#ffffff" opacity="0.85" />
-              <path d="M59 94 C55 98 55 103 58 105 C61 105 62 100 61 96 Z" fill="#8ad8fc" opacity="0.85" />
-              <path d="M142 92 C146 96 146 101 143 103 C140 103 139 98 140 94 Z" fill="#8ad8fc" opacity="0.85" />
-              <path d="M68 134 C66 138 66 142 68.5 143 C71 143 71.5 139 70 135 Z" fill="#9de0ff" opacity="0.82" />
-              <path d="M135 146 C137 151 137 155 134.5 156 C132 156 132 151 133.5 147 Z" fill="#9de0ff" opacity="0.85" />
               <g class="crown-sparks" stroke="#a6e6ff" stroke-width="2" stroke-linecap="round">
                 <line x1="82" y1="31" x2="77" y2="27" />
                 <line x1="118" y1="31" x2="123" y2="27" />
