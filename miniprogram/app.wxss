@@ -87,12 +87,12 @@ page {
 .glass-card {
   background: var(--glass);
   border: 1rpx solid var(--glass-border);
-  border-radius: 56rpx;
+  border-radius: 54rpx;
   box-shadow: 0 36rpx 80rpx -28rpx rgba(34, 58, 42, 0.13),
     0 8rpx 24rpx -10rpx rgba(34, 58, 42, 0.06),
     inset 0 1rpx 0 rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(28px);
-  padding: 44rpx 36rpx 40rpx;
+  padding: 46rpx 35rpx 42rpx;
   box-sizing: border-box;
 }
 
@@ -103,17 +103,17 @@ button.btn:not([size='mini']) {
   min-width: 0;
   margin: 0;
   border-radius: 999rpx;
-  font-size: 30rpx;
+  font-size: 29rpx;
   font-weight: 500;
   line-height: 1.2;
-  padding: 24rpx 42rpx;
+  padding: 23rpx 35rpx;
   border: 1rpx solid var(--hairline);
   background: var(--glass-strong);
   color: var(--ink-strong);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12rpx;
+  gap: 17rpx;
   box-sizing: border-box;
 }
 
@@ -125,30 +125,34 @@ button.btn:not([size='mini']) {
   transform: scale(0.96);
 }
 
-.btn.primary {
-  background: var(--accent);
-  border-color: transparent;
-  color: #f4faf4;
+.btn.primary,
+button.btn.primary:not([size='mini']) {
+  background: var(--accent) !important;
+  border-color: transparent !important;
+  color: #f4faf4 !important;
   font-weight: 600;
-  padding: 26rpx 56rpx;
+  padding: 23rpx 42rpx;
   box-shadow: 0 8rpx 24rpx -8rpx rgba(39, 91, 62, 0.32);
 }
 
-.btn.primary:active {
-  background: var(--accent-hover);
+.btn.primary:active,
+button.btn.primary:not([size='mini']):active {
+  background: var(--accent-hover) !important;
 }
 
-.btn.soft {
-  background: var(--accent-soft);
-  border-color: transparent;
-  color: var(--accent);
+.btn.soft,
+button.btn.soft:not([size='mini']) {
+  background: var(--accent-soft) !important;
+  border-color: transparent !important;
+  color: var(--accent) !important;
   font-weight: 500;
 }
 
-.btn.ghost {
-  background: transparent;
-  border-color: transparent;
-  color: var(--muted);
+.btn.ghost,
+button.btn.ghost:not([size='mini']) {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--muted) !important;
   padding: 18rpx 28rpx;
 }
 

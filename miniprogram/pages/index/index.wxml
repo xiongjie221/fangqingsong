@@ -193,6 +193,10 @@
 
 <!-- 弹层 3：休息完成温暖庆祝画面 -->
 <view wx:if="{{showComplete}}" class="sanctuary" catchtouchmove="noop">
+  <view class="celebrate-leaves" aria-hidden="true">
+    <image wx:for="{{confettiList}}" wx:key="index" class="c-leaf" src="{{item.src}}"
+      style="left: {{item.left}}%; --dur: {{item.dur}}s; --delay: {{item.delay}}s; --dx: {{item.dx}}rpx; --rot: {{item.rot}}deg;" />
+  </view>
   <view class="sanctuary-top">
     <view class="sanctuary-pill {{audioState.playing ? 'is-on' : ''}}" bindtap="onToggleSound">
       {{audioState.icon}} {{audioState.label}}：{{audioState.playing ? '开' : '关'}}
@@ -200,14 +204,16 @@
   </view>
 
   <view class="sanctuary-hero">
-    <view class="breath-stage">
+    <view class="complete-stage">
       <view class="complete-halo"></view>
       <pine-mascot state="complete" size="hero" dark="{{true}}" />
     </view>
     <view class="complete-kicker">{{previewMode ? '休息结束画面 · 预览' : '充电完成'}}</view>
-    <view class="sanctuary-title">{{previewMode ? '精神回来啦 🌲' : '今天第 ' + todayCount + ' 次放青松完成'}}</view>
-    <view class="sanctuary-step">{{completeLine}}</view>
-    <view class="complete-cones">{{coneEmojiStr}}</view>
+    <view class="complete-title">{{previewMode ? '精神回来啦 🌲' : '今天第 ' + todayCount + ' 次放青松完成'}}</view>
+    <view class="complete-sub">{{completeLine}}</view>
+    <view class="complete-cones">
+      <text wx:for="{{coneList}}" wx:key="index" class="complete-cone {{index === coneList.length - 1 ? 'is-new' : ''}}">🌲</text>
+    </view>
   </view>
 
   <view class="sanctuary-dock">

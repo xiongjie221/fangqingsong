@@ -12,17 +12,17 @@
       <view class="scene-btn {{audioState.scene === 'birds' ? 'is-on' : ''}} {{audioState.scene === 'birds' && audioState.playing ? 'is-playing' : ''}}"
         data-scene="birds" bindtap="onSelectScene">
         <text class="scene-name">🌲 晨林鸟鸣</text>
-        <text class="scene-sub">清晨清脆鸟啼</text>
+        <text class="scene-sub">清脆林鸟 · 微风颂钵</text>
       </view>
       <view class="scene-btn {{audioState.scene === 'insects' ? 'is-on' : ''}} {{audioState.scene === 'insects' && audioState.playing ? 'is-playing' : ''}}"
         data-scene="insects" bindtap="onSelectScene">
         <text class="scene-name">🌙 夏夜虫鸣</text>
-        <text class="scene-sub">草丛夏夜蟋蟀</text>
+        <text class="scene-sub">温柔秋虫 · 夜风静谧</text>
       </view>
       <view class="scene-btn {{audioState.scene === 'rain' ? 'is-on' : ''}} {{audioState.scene === 'rain' && audioState.playing ? 'is-playing' : ''}}"
         data-scene="rain" bindtap="onSelectScene">
         <text class="scene-name">🌧️ 松林细雨</text>
-        <text class="scene-sub">雨落松叶沙沙</text>
+        <text class="scene-sub">绵绵细雨 · 轻柔水滴</text>
       </view>
     </view>
 
@@ -58,27 +58,14 @@
       </view>
     </view>
 
-    <view class="set-row">
-      <view class="set-label">
+    <view class="custom-rhythm">
+      <view class="num-field">
         <text>间隔（分）</text>
-        <text class="set-hint">每轮守护多久提醒休息</text>
+        <input class="num-input" type="number" value="{{settings.work}}" data-field="work" bindblur="onNumChange" bindconfirm="onNumChange" />
       </view>
-      <view class="stepper">
-        <view class="step-btn" data-field="work" data-delta="-5" bindtap="onStep">−</view>
-        <text class="step-val">{{settings.work}} 分</text>
-        <view class="step-btn" data-field="work" data-delta="5" bindtap="onStep">＋</view>
-      </view>
-    </view>
-
-    <view class="set-row">
-      <view class="set-label">
+      <view class="num-field">
         <text>休息（分）</text>
-        <text class="set-hint">跟着松松放松多久</text>
-      </view>
-      <view class="stepper">
-        <view class="step-btn" data-field="rest" data-delta="-1" bindtap="onStep">−</view>
-        <text class="step-val">{{settings.rest}} 分</text>
-        <view class="step-btn" data-field="rest" data-delta="1" bindtap="onStep">＋</view>
+        <input class="num-input" type="number" value="{{settings.rest}}" data-field="rest" bindblur="onNumChange" bindconfirm="onNumChange" />
       </view>
     </view>
   </view>

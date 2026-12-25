@@ -18,6 +18,23 @@ function breathElevation(t) {
   return 0.5 + 0.5 * Math.cos(((c - 6) / 6) * Math.PI);
 }
 
+// 与网页版 spawnCelebrateLeaves 同款：14 棵四色小松树缓缓飘落
+function buildConfetti() {
+  const colors = [UI_SVGS.miniPineGreen, UI_SVGS.miniPineGold, UI_SVGS.miniPineBlue, UI_SVGS.miniPineLeaf];
+  const list = [];
+  for (let i = 0; i < 14; i++) {
+    list.push({
+      src: colors[i % colors.length],
+      left: Math.round(8 + Math.random() * 84),
+      dur: (3.2 + Math.random() * 2.2).toFixed(2),
+      delay: (Math.random() * 0.9).toFixed(2),
+      dx: Math.round((Math.random() * 120 - 60) * 1.923),
+      rot: Math.round(40 + Math.random() * 90) * (i % 2 === 0 ? 1 : -1),
+    });
+  }
+  return list;
+}
+
 // 生成与网页版 100% 同款的圆头透明 SVG 进度环
 function buildDialSvg(frac, phase, isNudge) {
   const offset = Math.round(CIRCUMFERENCE * (1 - Math.max(0, Math.min(1, frac))));
@@ -72,7 +89,8 @@ Page({
     untilValue: '18:00',
     todayLabel: '今天还没歇过',
     dotList: [],
-    coneEmojiStr: '🌲',
+    coneList: ['🌲'],
+    confettiList: [],
     showAlert: false,
     showRest: false,
     showComplete: false,
@@ -123,6 +141,7 @@ Page({
           showAlert: false,
           showRest: false,
           previewMode: false,
+          confettiList: buildConfetti(),
           completeLine: (guard.engine.lastThemeDone || {}).doneLine || '精神回来了，肩膀和眼睛谢谢你',
         }, () => {
           this.syncImmersionChrome();
@@ -288,8 +307,8 @@ Page({
       label = `缓缓呼出 · ${Math.ceil(12 - cycle)} 秒`;
     }
     const pal = BREATH_COLORS[seg];
-    const haloScale = (0.72 + hNow * 0.44).toFixed(3);
-    const haloOp = (0.38 + hNow * 0.58).toFixed(3);
+    const haloScale = (0.72 + hNow * 0.46).toFixed(3);
+    const haloOp = (0.36 + hNow * 0.6).toFixed(3);
 
     this.setData({
       breathSeg: seg,
@@ -418,7 +437,7 @@ Page({
       todayCount: Math.max(1, todayCount),
       todayLabel: todayCount > 0 ? `今天已放青松 ${todayCount} 次` : '今天还没歇过',
       dotList,
-      coneEmojiStr: '🌲'.repeat(Math.min(8, Math.max(1, todayCount))),
+      coneList: new Array(Math.min(8, Math.max(1, todayCount))).fill('🌲'),
       settings: { work: eng.settings.work, rest: eng.settings.rest },
       completeCountdown: eng.completeCountdown,
     };
@@ -504,8 +523,20 @@ Page({
 
   onPoke() {
     const eng = guard.engine;
+    // 休息中（如收起画面回到首页时）点松松直接切换休息动作并弹气泡反馈，言出必行
+    if (eng.phase === 'resting') {
+      guard.swapTheme();
+      const t = guard.currentTheme();
+      this.setData({ pokeLine: `已为你换成：${t.name} 🌲`, isPoked: false }, () => {
+        this.setData({ isPoked: true });
+        this.render();
+      });
+      if (this.pokeTimer) clearTimeout(this.pokeTimer);
+      this.pokeTimer = setTimeout(() => this.setData({ pokeLine: '', isPoked: false }), 2300);
+      return;
+    }
     const nudging = eng.phase === 'working' && eng.remaining <= 30000;
-    const key = nudging ? 'nudge' : eng.phase === 'resting' || eng.phase === 'complete' ? 'resting' : eng.phase;
+    const key = nudging ? 'nudge' : eng.phase === 'complete' ? 'idle' : eng.phase;
     const lines = POKE_LINES[key] || POKE_LINES.idle;
     const line = lines[Math.floor(Math.random() * lines.length)];
     this.setData({ pokeLine: line, isPoked: false }, () => {
@@ -610,6 +641,7 @@ Page({
       this.setData({
         showRest: false,
         showComplete: true,
+        confettiList: buildConfetti(),
         completeLine: guard.currentTheme().doneLine || '精神回来了，肩膀和眼睛谢谢你',
       }, () => {
         this.syncImmersionChrome();

@@ -3,14 +3,14 @@
    ========================================================================== */
 .pine-box {
   position: relative;
-  width: 344rpx;
-  height: 344rpx;
+  width: 331rpx;
+  height: 331rpx;
   overflow: visible;
 }
 
 .pine-box.size-normal {
-  width: 344rpx;
-  height: 344rpx;
+  width: 331rpx;
+  height: 331rpx;
 }
 
 .pine-box.size-alert {
@@ -19,13 +19,13 @@
 }
 
 .pine-box.size-hero {
-  width: 430rpx;
-  height: 430rpx;
+  width: 440rpx;
+  height: 440rpx;
 }
 
 .pine-box.size-compact {
-  width: 288rpx;
-  height: 288rpx;
+  width: 300rpx;
+  height: 300rpx;
 }
 
 .svg-layer {
@@ -97,8 +97,16 @@
   transition: opacity 0.28s ease;
 }
 
-/* 雨滴（对应 200x200 坐标位置） */
+/* 小雨云与雨滴（云朵独立 viewBox 55 -12 90 35 等比容器 45% x 17.5%，彻底零裁切零变形） */
 .pine-prop-rain { pointer-events: none; }
+.rain-cloud {
+  position: absolute;
+  left: 27.5%;
+  top: -6%;
+  width: 45%;
+  height: 17.5%;
+  display: block;
+}
 .rain-drop {
   position: absolute;
   width: 5.5%;

@@ -59,10 +59,10 @@ Page({
     wx.showToast({ title: `已切换节奏：每 ${work} 分钟休息 ${rest} 分钟`, icon: 'none' });
   },
 
-  onStep(event) {
-    const { field, delta } = event.currentTarget.dataset;
+  onNumChange(event) {
+    const field = event.currentTarget.dataset.field;
     const limits = field === 'work' ? [1, 120] : [1, 30];
-    const next = store.clampInt(guard.engine.settings[field] + Number(delta), limits[0], limits[1], guard.engine.settings[field]);
+    const next = store.clampInt(event.detail.value, limits[0], limits[1], guard.engine.settings[field]);
     guard.applySettings({ [field]: next });
     this.setData({ settings: Object.assign({}, guard.engine.settings) });
     wx.showToast({ title: '节奏已更新，下一轮生效', icon: 'none', duration: 1200 });

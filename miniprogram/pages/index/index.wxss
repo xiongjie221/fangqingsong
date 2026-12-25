@@ -61,8 +61,8 @@
 .status-pill {
   display: inline-flex;
   align-items: center;
-  gap: 14rpx;
-  padding: 12rpx 28rpx;
+  gap: 17rpx;
+  padding: 12rpx 25rpx;
   border-radius: 999rpx;
   background: var(--glass-soft);
   border: 1rpx solid var(--hairline);
@@ -106,9 +106,9 @@
 /* 透明 SVG 进度环 + 动态松松（100% 还原网页版 236px/172px 比例） */
 .dial-stage {
   position: relative;
-  margin-top: 28rpx;
-  width: 472rpx;
-  height: 472rpx;
+  margin-top: 27rpx;
+  width: 454rpx;
+  height: 454rpx;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -147,23 +147,23 @@
 
 /* 时间区（与网页版 46px/20px/14.5px 对齐） */
 .time-block {
-  margin-top: 18rpx;
+  margin-top: 27rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10rpx;
+  gap: 15rpx;
 }
 
 .time-main {
   display: inline-flex;
   align-items: baseline;
   justify-content: center;
-  padding: 6rpx 24rpx;
-  border-radius: 24rpx;
+  padding: 8rpx 31rpx;
+  border-radius: 31rpx;
 }
 
 .time-num {
-  font-size: 92rpx;
+  font-size: 88rpx;
   font-weight: 500;
   color: var(--ink-strong);
   letter-spacing: -1rpx;
@@ -179,9 +179,9 @@
 }
 
 .time-sub {
-  font-size: 27rpx;
+  font-size: 28rpx;
   color: var(--muted);
-  min-height: 38rpx;
+  min-height: 46rpx;
 }
 
 /* 水平居中按钮行（与网页版 .actions 1:1 对齐！） */
@@ -193,7 +193,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 16rpx;
+  gap: 15rpx;
 }
 
 .btn-icon {
@@ -202,25 +202,28 @@
   flex: none;
 }
 
-.btn.meeting-btn {
-  background: var(--amber-soft);
-  border-color: rgba(198, 145, 55, 0.24);
-  color: var(--ink-strong);
+.btn.meeting-btn,
+button.btn.meeting-btn:not([size='mini']) {
+  background: var(--amber-soft) !important;
+  border-color: rgba(198, 145, 55, 0.24) !important;
+  color: var(--ink-strong) !important;
   font-weight: 600;
-  padding: 24rpx 42rpx;
+  padding: 23rpx 42rpx;
 }
 
-.btn.secondary-pill {
-  background: var(--glass-strong);
-  border-color: var(--hairline);
-  color: var(--ink-strong);
-  padding: 24rpx 38rpx;
+.btn.secondary-pill,
+button.btn.secondary-pill:not([size='mini']) {
+  background: var(--accent-soft) !important;
+  border-color: transparent !important;
+  color: var(--accent) !important;
+  font-weight: 500;
+  padding: 23rpx 35rpx;
 }
 
 .btn.icon-only,
 button.btn.icon-only:not([size='mini']) {
-  width: 88rpx;
-  height: 88rpx;
+  width: 85rpx;
+  height: 85rpx;
   padding: 0;
   border-radius: 50%;
 }
@@ -258,8 +261,8 @@ button.btn.icon-only:not([size='mini']) {
 
 /* 下一站微预告 */
 .next-cue-bar {
-  margin-top: 34rpx;
-  padding-top: 26rpx;
+  margin-top: 35rpx;
+  padding-top: 27rpx;
   width: 100%;
   border-top: 1rpx solid var(--hairline);
   display: flex;
@@ -302,20 +305,20 @@ button.btn.icon-only:not([size='mini']) {
 
 /* 页脚轻回馈（网页版同款绿点 + 署名） */
 .grove-footer {
-  margin-top: 28rpx;
+  margin-top: 34rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14rpx;
+  gap: 22rpx;
 }
 
 .pinecones {
   display: inline-flex;
   align-items: center;
-  gap: 14rpx;
+  gap: 13rpx;
   font-size: 26rpx;
   color: var(--muted);
-  padding: 10rpx 24rpx;
+  padding: 12rpx 27rpx;
   border-radius: 999rpx;
 }
 
@@ -326,8 +329,8 @@ button.btn.icon-only:not([size='mini']) {
 }
 
 .cone-dot {
-  width: 16rpx;
-  height: 16rpx;
+  width: 17rpx;
+  height: 17rpx;
   border-radius: 50%;
   background: var(--accent);
 }
@@ -466,7 +469,7 @@ button.btn.sec-half:not([size='mini']) {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 24rpx 40rpx calc(44rpx + env(safe-area-inset-bottom));
+  padding: 24rpx 38rpx calc(42rpx + env(safe-area-inset-bottom));
   box-sizing: border-box;
   overflow-y: auto;
   background: radial-gradient(circle at 50% 34%, #1f3d2c 0%, #112319 64%, #0a150f 100%);
@@ -509,16 +512,16 @@ button.btn.sec-half:not([size='mini']) {
 
 .breath-stage {
   position: relative;
-  width: 470rpx;
-  height: 470rpx;
+  width: 520rpx;
+  height: 520rpx;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .sanctuary.has-breath .breath-stage {
-  width: 316rpx;
-  height: 316rpx;
+  width: 342rpx;
+  height: 342rpx;
 }
 
 .breath-halo {
@@ -531,7 +534,7 @@ button.btn.sec-half:not([size='mini']) {
 
 .sanctuary-title {
   margin-top: 16rpx;
-  font-size: 60rpx;
+  font-size: 58rpx;
   font-weight: 600;
   letter-spacing: 2rpx;
   color: #f4fbf4;
@@ -540,11 +543,11 @@ button.btn.sec-half:not([size='mini']) {
 
 .sanctuary-step {
   margin-top: 16rpx;
-  max-width: 600rpx;
-  font-size: 30rpx;
-  line-height: 1.6;
+  max-width: 674rpx;
+  font-size: 29rpx;
+  line-height: 1.55;
   color: rgba(218, 239, 222, 0.78);
-  min-height: 44rpx;
+  min-height: 42rpx;
 }
 
 /* ---------- 100% 网页原版 SVG 三色 4-2-6 呼吸训练波形图 ---------- */
@@ -711,7 +714,7 @@ button.btn.sec-half:not([size='mini']) {
 }
 
 .sanctuary-clock {
-  font-size: 104rpx;
+  font-size: 108rpx;
   font-weight: 300;
   letter-spacing: 4rpx;
   color: #d6efcc;
@@ -720,11 +723,12 @@ button.btn.sec-half:not([size='mini']) {
 }
 
 .sanctuary.has-breath .sanctuary-clock {
-  font-size: 86rpx;
+  font-size: 92rpx;
 }
 
 .sanctuary-actions {
-  width: 560rpx;
+  width: 538rpx;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -734,29 +738,65 @@ button.btn.sec-half:not([size='mini']) {
 .sanctuary-primary,
 button.btn.sanctuary-primary:not([size='mini']) {
   width: 100%;
-  min-height: 100rpx;
-  padding: 26rpx 40rpx;
+  min-height: 96rpx;
+  padding: 26rpx 32rpx;
   font-size: 32rpx;
   font-weight: 600;
-  background: #5db27c;
-  border-color: transparent;
-  color: #0d1c12;
+  white-space: nowrap;
+  background: #5db27c !important;
+  border-color: transparent !important;
+  color: #0d1c12 !important;
   box-shadow: 0 18rpx 40rpx -14rpx rgba(0, 0, 0, 0.5);
 }
 
-.sanctuary-ghost {
-  background: transparent;
-  border-color: transparent;
-  color: rgba(212, 235, 215, 0.72);
+.sanctuary-ghost,
+button.btn.sanctuary-ghost:not([size='mini']) {
+  min-height: 77rpx;
+  background: transparent !important;
+  border-color: transparent !important;
+  color: rgba(212, 235, 215, 0.68) !important;
   font-size: 29rpx;
   font-weight: 500;
-  padding: 14rpx 40rpx;
+  padding: 15rpx 38rpx;
 }
 
 /* 完成庆祝 */
+.celebrate-leaves {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.c-leaf {
+  position: absolute;
+  top: -50rpx;
+  width: 42rpx;
+  height: 42rpx;
+  opacity: 0;
+  animation: leafDriftDown var(--dur, 4.2s) ease-in-out var(--delay, 0s) forwards;
+}
+
+@keyframes leafDriftDown {
+  0% { transform: translate(0, 0) rotate(0deg) scale(0.7); opacity: 0; }
+  18% { opacity: 0.88; }
+  80% { opacity: 0.72; }
+  100% { transform: translate(var(--dx, 77rpx), 78vh) rotate(var(--rot, 240deg)) scale(1); opacity: 0; }
+}
+
+.complete-stage {
+  position: relative;
+  width: 423rpx;
+  height: 423rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .complete-halo {
   position: absolute;
-  inset: 10rpx;
+  inset: 15rpx;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(242, 214, 133, 0.34) 0%, rgba(94, 224, 168, 0.16) 52%, transparent 74%);
   animation: haloGlow 3.4s ease-in-out infinite;
@@ -768,21 +808,54 @@ button.btn.sanctuary-primary:not([size='mini']) {
 }
 
 .complete-kicker {
-  margin-top: 10rpx;
+  margin-top: 8rpx;
   font-size: 28rpx;
   color: #f4dc91;
   font-weight: 500;
   letter-spacing: 3rpx;
 }
 
+.complete-title {
+  margin-top: 15rpx;
+  font-size: 54rpx;
+  font-weight: 600;
+  color: #f5fbf4;
+  line-height: 1.25;
+}
+
+.complete-sub {
+  margin-top: 23rpx;
+  font-size: 29rpx;
+  color: rgba(218, 239, 222, 0.88);
+  line-height: 1.55;
+}
+
 .complete-cones {
-  margin-top: 28rpx;
-  padding: 16rpx 34rpx;
+  margin-top: 38rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15rpx;
+  padding: 19rpx 35rpx;
   border-radius: 999rpx;
   background: rgba(255, 255, 255, 0.07);
   border: 1rpx solid rgba(215, 240, 220, 0.15);
-  font-size: 36rpx;
-  letter-spacing: 8rpx;
+}
+
+.complete-cone {
+  font-size: 35rpx;
+  line-height: 1;
+}
+
+.complete-cone.is-new {
+  animation: conePop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes conePop {
+  0% { transform: scale(0) rotate(-25deg); opacity: 0; }
+  65% { transform: scale(1.35) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
 }
 
 .complete-auto {

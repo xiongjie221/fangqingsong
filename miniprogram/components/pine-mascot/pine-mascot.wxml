@@ -5,11 +5,11 @@
   <!-- 落地小水花（喝口水淋雨跳跃 52% 触地瞬间同频溅起） -->
   <view class="rain-ground-splash">
     <view class="splash-ripple"></view>
-    <image class="splash-img splash-l1" src="{{splashL}}" />
-    <image class="splash-img splash-l2" src="{{splashL}}" />
+    <image class="splash-img splash-l1" src="{{splashL}}" mode="aspectFit" />
+    <image class="splash-img splash-l2" src="{{splashL}}" mode="aspectFit" />
     <view class="splash-dot splash-l3"></view>
-    <image class="splash-img splash-r1" src="{{splashR}}" />
-    <image class="splash-img splash-r2" src="{{splashR}}" />
+    <image class="splash-img splash-r1" src="{{splashR}}" mode="aspectFit" />
+    <image class="splash-img splash-r2" src="{{splashR}}" mode="aspectFit" />
     <view class="splash-dot splash-r3"></view>
   </view>
 
@@ -55,16 +55,16 @@
 
   <!-- 道具：喝口水的小雨云与斜落雨滴 -->
   <view class="svg-layer pine-prop-rain">
-    <image class="svg-layer rain-cloud" src="{{svgs.rainCloud}}" />
-    <image class="rain-drop rd-1" src="{{svgs.teardrop}}" />
-    <image class="rain-drop rd-2" src="{{svgs.teardrop}}" />
-    <image class="rain-drop rd-3" src="{{svgs.teardrop}}" />
-    <image class="rain-drop rd-4" src="{{svgs.teardrop}}" />
-    <image class="rain-drop rd-5" src="{{svgs.teardrop}}" />
-    <image class="rain-drop rd-6" src="{{svgs.teardrop}}" />
-    <image class="rain-drop rd-7" src="{{svgs.teardrop}}" />
-    <image class="rain-drop rd-8" src="{{svgs.teardrop}}" />
-    <image class="rain-drop rd-9" src="{{svgs.teardrop}}" />
+    <image class="rain-cloud" src="{{svgs.rainCloud}}" mode="aspectFit" />
+    <image class="rain-drop rd-1" src="{{svgs.teardrop}}" mode="aspectFit" />
+    <image class="rain-drop rd-2" src="{{svgs.teardrop}}" mode="aspectFit" />
+    <image class="rain-drop rd-3" src="{{svgs.teardrop}}" mode="aspectFit" />
+    <image class="rain-drop rd-4" src="{{svgs.teardrop}}" mode="aspectFit" />
+    <image class="rain-drop rd-5" src="{{svgs.teardrop}}" mode="aspectFit" />
+    <image class="rain-drop rd-6" src="{{svgs.teardrop}}" mode="aspectFit" />
+    <image class="rain-drop rd-7" src="{{svgs.teardrop}}" mode="aspectFit" />
+    <image class="rain-drop rd-8" src="{{svgs.teardrop}}" mode="aspectFit" />
+    <image class="rain-drop rd-9" src="{{svgs.teardrop}}" mode="aspectFit" />
   </view>
 
   <!-- 道具：看远处小白云 -->

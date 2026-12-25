@@ -2095,6 +2095,16 @@
       el.leafBurst.appendChild(pine);
     }
 
+    // 休息态收起剧场回到首页时，点松松直接切换休息动作，与气泡提示一致
+    if (phase === 'resting') {
+      swapTheme(false);
+      el.pokeBubble.textContent = `已为你换成：${currentTheme().name} 🌲`;
+      el.pokeBubble.classList.add('is-show');
+      clearTimeout(pokeTimer);
+      pokeTimer = setTimeout(() => el.pokeBubble.classList.remove('is-show'), 2300);
+      return;
+    }
+
     const bucket = isNudgePhase()
       ? POKE_LINES.nudge
       : POKE_LINES[phase] || POKE_LINES.working;

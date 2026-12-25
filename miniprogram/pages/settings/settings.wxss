@@ -29,7 +29,8 @@
   flex-direction: column;
   align-items: center;
   gap: 6rpx;
-  padding: 22rpx 8rpx;
+  min-width: 0;
+  padding: 19rpx 8rpx;
   border-radius: 26rpx;
   background: var(--glass-soft);
   border: 2rpx solid var(--hairline);
@@ -48,11 +49,16 @@
   font-size: 27rpx;
   font-weight: 600;
   color: var(--ink-strong);
+  white-space: nowrap;
 }
 
 .scene-sub {
   font-size: 22rpx;
   color: var(--muted);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sound-controls {
@@ -116,29 +122,31 @@ button.btn.sound-toggle:not([size='mini']) {
   color: var(--muted);
 }
 
-.stepper {
+.custom-rhythm {
+  margin-top: 22rpx;
   display: flex;
-  align-items: center;
-  gap: 18rpx;
+  gap: 15rpx;
 }
 
-.step-btn {
-  width: 64rpx;
-  height: 64rpx;
-  border-radius: 50%;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 34rpx;
-  font-weight: 600;
+.num-field {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  background: var(--glass-soft);
+  border: 1rpx solid var(--hairline);
+  border-radius: 27rpx;
+  padding: 17rpx 19rpx;
+  font-size: 26rpx;
+  color: var(--muted);
 }
 
-.step-val {
-  min-width: 106rpx;
-  text-align: center;
-  font-size: 30rpx;
+.num-input {
+  width: 88rpx;
+  min-height: 44rpx;
+  text-align: right;
+  font-size: 31rpx;
   font-weight: 600;
   color: var(--ink-strong);
   font-variant-numeric: tabular-nums;
@@ -152,10 +160,11 @@ button.btn.sound-toggle:not([size='mini']) {
   gap: 16rpx;
 }
 
-.danger-btn {
-  color: var(--danger);
-  background: var(--danger-soft);
-  border-color: transparent;
+.danger-btn,
+button.btn.danger-btn:not([size='mini']) {
+  color: var(--danger) !important;
+  background: var(--danger-soft) !important;
+  border-color: transparent !important;
 }
 
 .about-card {
