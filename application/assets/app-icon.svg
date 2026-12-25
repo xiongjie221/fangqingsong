@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="warmPaper" cx="50%" cy="46%" r="68%">
+      <stop offset="0%" stop-color="#fcfdf8" />
+      <stop offset="72%" stop-color="#f7faf2" />
+      <stop offset="100%" stop-color="#eff5e8" />
+    </radialGradient>
+  </defs>
+
+  <!-- 1. 极简温润米白底（还原原画清透呼吸感） -->
+  <rect width="512" height="512" fill="url(#warmPaper)" />
+
+  <!-- 2. 原风格的极细双层淡青同心圆环（象征 25 分钟节律与柔和呼吸） -->
+  <circle cx="256" cy="256" r="214" fill="none" stroke="#dcebd9" stroke-width="4.5" opacity="0.9" />
+  <circle cx="256" cy="256" r="172" fill="none" stroke="#d1e5ce" stroke-width="4.5" opacity="0.88" />
+
+  <!-- 3. 直接使用原版手绘蜡笔「松松和小红帽松树」透明素材 -->
+  <image
+    href="./song-songs.png"
+    x="92"
+    y="78"
+    width="334"
+    height="356"
+    preserveAspectRatio="xMidYMid meet"
+  />
+</svg>

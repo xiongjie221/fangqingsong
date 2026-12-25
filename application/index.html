@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>放青松</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/app-icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/app-icon.svg" />
+  <link rel="stylesheet" href="./app-v2.css?v=4" />
+</head>
+
+<body>
+  <!-- 柔和林间氛围背景 -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <svg class="horizon-grove" viewBox="0 0 1200 180" preserveAspectRatio="xMidYMax slice">
+      <path d="M0 132 Q240 86 520 120 T1200 108 V180 H0 Z" fill="var(--hill-far)" />
+      <path d="M0 152 Q320 118 680 144 T1200 136 V180 H0 Z" fill="var(--hill-near)" />
+    </svg>
+  </div>
+
+  <!-- 共享 SVG 滤镜（细腻蜡笔纸纹质感） -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="crayon-soft" x="-8%" y="-8%" width="116%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <linearGradient id="pineGrad" x1="0" y1="0" x2="0.2" y2="1">
+        <stop offset="0%" stop-color="var(--pine-leaf-1)" />
+        <stop offset="55%" stop-color="var(--pine-leaf-2)" />
+        <stop offset="100%" stop-color="var(--pine-leaf-3)" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <main class="shell">
+    <!-- 顶部极简工具栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-dot" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="20" fill="var(--accent-soft)" />
+          <path
+            d="M20 8 C24.5 8 27 11.4 25.8 14.5 C29 15.8 29.8 20 27.6 22.8 C30 24.6 29.6 29 25.2 30 H14.8 C10.4 29 10 24.6 12.4 22.8 C10.2 20 11 15.8 14.2 14.5 C13 11.4 15.5 8 20 8 Z"
+            fill="var(--pine-leaf-2)" />
+          <rect x="17.8" y="29.4" width="4.4" height="4.2" rx="1.6" fill="var(--pine-trunk)" />
+          <circle cx="17.4" cy="18.6" r="1.2" fill="var(--pine-face)" />
+          <circle cx="22.6" cy="18.6" r="1.2" fill="var(--pine-face)" />
+        </svg>
+        <span class="brand-name">放青松</span>
+      </div>
+
+      <div class="top-tools">
+        <button class="icon-btn" id="btn-ambient" type="button" aria-label="林间微风白噪音" aria-pressed="false"
+          title="林间微风白噪音">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M9.59 4.59A2 2 0 1 1 11 8H2" />
+            <path d="M12.59 19.41A2 2 0 1 0 14 16H2" />
+            <path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2" />
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="btn-mini" type="button" aria-label="切换迷你胶囊态" title="迷你灵动胶囊（适合挂在屏幕角落）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="3" y="8" width="18" height="8" rx="4" />
+            <circle cx="8" cy="12" r="1.5" fill="currentColor" stroke="none" />
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="btn-settings" type="button" aria-label="节奏与设置" title="节奏与设置">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 迷你灵动胶囊态（副屏贴边极简挂机） -->
+    <section class="mini-capsule" id="mini-capsule" aria-label="迷你胶囊状态条">
+      <div class="mini-pine" id="mini-pine-mount"></div>
+      <div class="mini-info">
+        <span class="mini-time" id="mini-time">约 25 分钟</span>
+        <span class="mini-status" id="mini-status">点击开启今日守护</span>
+      </div>
+      <div class="mini-actions">
+        <button class="mini-btn" id="mini-action" type="button">开启</button>
+        <button class="mini-btn" id="mini-expand" type="button" aria-label="展开主界面">展开</button>
+      </div>
+    </section>
+
+    <!-- 主舞台卡片：工作态极致克制 -->
+    <section class="stage-card" id="stage-card" data-phase="idle" aria-label="休息守护主卡片">
+      <div class="status-pill" id="status-pill">
+        <span class="status-dot"></span>
+        <span id="status-text">准备就绪 · 每 25 分钟提醒休息</span>
+      </div>
+
+      <!-- 进度环 + 动态松松 Emoji -->
+      <div class="dial-stage" id="dial-stage" role="button" tabindex="0" aria-label="戳一戳松松" title="点一下松松打个招呼">
+        <div class="poke-bubble" id="poke-bubble" role="status" aria-live="polite"></div>
+        <div class="leaf-burst" id="leaf-burst" aria-hidden="true"></div>
+        <svg class="dial-svg" viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="dial-track" cx="100" cy="100" r="92" />
+          <circle class="dial-arc" id="dial-arc" cx="100" cy="100" r="92" transform="rotate(-90 100 100)" />
+        </svg>
+        <div id="main-pine-mount"></div>
+      </div>
+
+      <!-- 弱化秒数的时间展示（悬停/点击可看精确秒数） -->
+      <div class="time-block">
+        <p class="time-main" id="time-main" role="button" tabindex="0" title="点击切换精确秒数显示">
+          25<span class="unit">分钟</span>
+        </p>
+        <p class="time-sub" id="time-sub">开启后将自动每 25 分钟温柔提醒你歇一下</p>
+      </div>
+
+      <!-- 核心操作区（主路径极简清晰） -->
+      <div class="actions" id="actions">
+        <button class="btn primary" id="btn-primary" type="button">开启今日守护</button>
+        <button class="btn soft" id="btn-secondary" type="button" hidden>现在歇一下</button>
+        <button class="btn icon-only" id="btn-reset" type="button" aria-label="重置本轮计时" title="重置本轮 25 分钟" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 开会暂停内联区：零弹窗一键静音，顺手选何时自动恢复 -->
+      <div class="meeting-drawer" id="meeting-drawer" hidden>
+        <div class="meeting-drawer-head">
+          <span>开会中 · 提醒已静音</span>
+          <span id="meeting-resume-preview">散会后手动恢复</span>
+        </div>
+        <div class="meeting-chips" id="meeting-chips">
+          <button class="chip is-on" data-mode="manual" type="button">散会再点</button>
+          <button class="chip" data-mode="min" data-min="30" type="button">30 分钟后</button>
+          <button class="chip" data-mode="min" data-min="60" type="button">1 小时后</button>
+          <button class="chip" data-mode="until" type="button">散会时刻</button>
+        </div>
+        <div class="meeting-until-row" id="meeting-until-row" hidden>
+          <label for="meeting-until-input">自动恢复时间</label>
+          <input class="time-input" id="meeting-until-input" type="time" />
+        </div>
+      </div>
+
+      <!-- 下一站微预告（零决策成本：不用选，想换才点一下） -->
+      <div class="next-cue-bar" id="next-cue-bar">
+        <span class="next-cue-left">
+          <span>下一站</span>
+          <span class="next-cue-tag" id="next-cue-name">伸个懒腰</span>
+        </span>
+        <button class="next-cue-swap" id="btn-swap-cue" type="button" title="换一条休息建议">↻ 换一个</button>
+      </div>
+    </section>
+
+    <!-- 极轻底部正向反馈（只记录善待自己的休息次数，无工作 KPI） -->
+    <footer class="grove-footer">
+      <button class="pinecones" id="btn-open-grove" type="button" title="查看本周松林小记">
+        <span id="today-rest-label">今天还没歇过</span>
+        <span class="cone-dots" id="cone-dots" aria-hidden="true"></span>
+      </button>
+      <span class="shortcut-hint">空格 开会暂停 / 继续</span>
+    </footer>
+  </main>
+
+  <!-- 弹层 1：渐进式低侵入「到点休息提醒」 -->
+  <div class="overlay" id="overlay-alert" hidden>
+    <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="alert-title" tabindex="-1">
+      <div class="dialog-head">
+        <p class="dialog-kicker">
+          <span>放青松 · 该歇一下啦</span>
+          <span class="preview-badge" id="alert-preview-badge" hidden>预览模式</span>
+        </p>
+        <button class="close-btn" id="alert-close" type="button" aria-label="稍后再提醒">×</button>
+      </div>
+
+      <div class="alert-hero">
+        <button class="alert-pine-btn" id="alert-pine-swap" type="button" title="点一下松松换个休息动作">
+          <div id="alert-pine-mount"></div>
+        </button>
+        <h2 class="alert-title" id="alert-title">伸个懒腰</h2>
+        <p class="alert-cue" id="alert-cue">放下鼠标，站起来把双臂高高举过头顶</p>
+        <p class="alert-swap-tip">点一下松松可以换个动作</p>
+      </div>
+
+      <!-- 连续点两次延后时浮出的温柔建议 -->
+      <div class="snooze-nudge" id="snooze-nudge" hidden>
+        <span>正在开会或赶方案吗？</span>
+        <button class="mini-link" id="btn-nudge-meeting" type="button">直接开会暂停 30 分钟</button>
+      </div>
+
+      <div class="alert-actions">
+        <button class="btn primary" id="alert-start" type="button">跟着歇 5 分钟</button>
+        <div class="alert-secondary">
+          <button class="btn soft" id="alert-snooze" type="button">手头忙，5 分钟后</button>
+          <button class="btn ghost" id="alert-skip" type="button">跳过这次</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹层 2：休息态「沉浸接管」剧场（视觉反差 + 专属微引导 + 动态松松主场） -->
+  <section class="sanctuary" id="sanctuary" role="dialog" aria-modal="true" aria-labelledby="sanctuary-title" hidden>
+    <div class="sanctuary-top">
+      <span id="sanctuary-badge">放青松 · 休息时间</span>
+      <div class="sanctuary-top-right">
+        <button class="sanctuary-pill" id="sanctuary-sound" type="button">🌿 森林鸟鸣：关</button>
+        <button class="sanctuary-pill" id="sanctuary-swap" type="button">↻ 换个动作</button>
+      </div>
+    </div>
+
+    <div class="sanctuary-inner" id="sanctuary-active">
+      <div class="breath-stage" id="sanctuary-pine-btn" role="button" tabindex="0" title="点一下松松换个休息动作">
+        <div class="breath-halo" id="breath-halo"></div>
+        <div id="sanctuary-pine-mount"></div>
+      </div>
+
+      <h2 class="sanctuary-title" id="sanctuary-title">伸个懒腰</h2>
+      <p class="sanctuary-step" id="sanctuary-step">放下鼠标，站起来把双臂高高举过头顶</p>
+
+      <!-- 专属微引导（闭眼养神：4-2-6 三色同步呼吸训练波形图 / 看远处：20 秒护眼倒数） -->
+      <div class="micro-guide" id="micro-guide" hidden>
+        <span class="micro-guide-label" id="micro-guide-label" data-seg="inhale">慢慢吸气 · 4 秒</span>
+        <div class="breath-wave-wrap" id="breath-wave-wrap" hidden>
+          <svg class="breath-wave-svg" viewBox="0 0 360 108" aria-hidden="true">
+            <defs>
+              <!-- 坐标锁定的三段呼吸色阶（0-4s 薄荷青 / 4-6s 暖琥珀 / 6-12s 宁静湖蓝） -->
+              <linearGradient id="waveTrackGrad" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="340" y2="0">
+                <stop offset="0%" stop-color="#5ee0a8" stop-opacity="0.3" />
+                <stop offset="31%" stop-color="#5ee0a8" stop-opacity="0.3" />
+                <stop offset="35%" stop-color="#f0d484" stop-opacity="0.34" />
+                <stop offset="48%" stop-color="#f0d484" stop-opacity="0.34" />
+                <stop offset="53%" stop-color="#7ec6e8" stop-opacity="0.3" />
+                <stop offset="100%" stop-color="#7ec6e8" stop-opacity="0.3" />
+              </linearGradient>
+              <linearGradient id="waveActiveGrad" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="340" y2="0">
+                <stop offset="0%" stop-color="#5ee0a8" />
+                <stop offset="31%" stop-color="#6ae8b0" />
+                <stop offset="36%" stop-color="#f2d685" />
+                <stop offset="48%" stop-color="#f2d685" />
+                <stop offset="54%" stop-color="#7ec6e8" />
+                <stop offset="100%" stop-color="#68b6df" />
+              </linearGradient>
+              <linearGradient id="waveAreaFadeY" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+              <mask id="waveAreaMask">
+                <rect x="0" y="18" width="360" height="76" fill="url(#waveAreaFadeY)" />
+              </mask>
+            </defs>
+            <!-- 三段节点参考微垂线（4s / 6s 拐点） -->
+            <line x1="126.7" y1="20" x2="126.7" y2="88" stroke="rgba(240,212,132,0.22)" stroke-dasharray="3 4" />
+            <line x1="180" y1="20" x2="180" y2="88" stroke="rgba(126,198,232,0.22)" stroke-dasharray="3 4" />
+            <!-- 完整 4-2-6 三色底轨（一眼区分吸-屏-呼三段） -->
+            <path class="wave-track" id="wave-track" d="" fill="none" stroke="url(#waveTrackGrad)" stroke-width="2.8" stroke-linecap="round" />
+            <!-- 已走过的三色渐变光幕面积 -->
+            <path class="wave-area" id="wave-area" d="" fill="url(#waveActiveGrad)" mask="url(#waveAreaMask)" />
+            <!-- 实时点亮的三色高亮呼吸轨迹 -->
+            <path class="wave-main" id="wave-main" d="" fill="none" stroke="url(#waveActiveGrad)" stroke-width="3.8" stroke-linecap="round" />
+            <!-- 垂落引导微线 -->
+            <line class="wave-drop" id="wave-drop" x1="20" y1="86" x2="20" y2="88" stroke="#5ee0a8" stroke-opacity="0.45" stroke-width="1.5" />
+            <!-- 随呼吸爬升/平停/缓降的三色光珠 -->
+            <circle class="wave-orb-halo" id="wave-orb-halo" cx="20" cy="86" r="14" />
+            <circle class="wave-orb" id="wave-orb" cx="20" cy="86" r="5.5" />
+          </svg>
+          <div class="breath-tempo" id="breath-tempo" aria-hidden="true">
+            <span class="tempo-seg" data-seg="inhale"><i class="seg-dot"></i>吸气 4s</span>
+            <span class="tempo-seg" data-seg="hold"><i class="seg-dot"></i>屏息 2s</span>
+            <span class="tempo-seg" data-seg="exhale"><i class="seg-dot"></i>呼气 6s</span>
+          </div>
+        </div>
+        <div class="micro-track" id="micro-track" hidden>
+          <div class="micro-fill" id="micro-fill"></div>
+        </div>
+      </div>
+
+      <p class="sanctuary-clock" id="sanctuary-clock">05:00</p>
+
+      <div class="sanctuary-actions">
+        <button class="btn primary" id="sanctuary-done" type="button">歇好了，继续工作</button>
+        <button class="btn ghost" id="sanctuary-min" type="button">收起画面</button>
+      </div>
+    </div>
+
+    <!-- 休息结束庆祝画面 -->
+    <div class="sanctuary-complete" id="sanctuary-complete" hidden>
+      <div class="celebrate-leaves" id="celebrate-leaves" aria-hidden="true"></div>
+      <div class="complete-stage">
+        <div class="complete-halo" aria-hidden="true"></div>
+        <div id="complete-pine-mount"></div>
+      </div>
+      <p class="complete-kicker" id="complete-kicker">充电完成</p>
+      <h2 class="complete-title" id="complete-title">精神回来啦 🌲</h2>
+      <p class="complete-sub" id="complete-sub">背脊舒展开了，肩膀和眼睛谢谢你</p>
+      <div class="complete-cones" id="complete-cones" aria-label="今日松果"></div>
+      <p class="complete-auto-note" id="complete-auto-note">6 秒后自动开启下一轮 25 分钟守护</p>
+      <div class="sanctuary-actions">
+        <button class="btn primary" id="complete-next" type="button">立刻开启下一轮</button>
+        <button class="btn ghost" id="complete-pause" type="button">先歇会儿</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 弹层 3：设置与「松林小记」 -->
+  <div class="overlay" id="overlay-settings" hidden>
+    <div class="dialog-card settings-card" role="dialog" aria-modal="true" aria-labelledby="settings-title"
+      tabindex="-1">
+      <div class="dialog-head">
+        <h2 class="settings-heading" id="settings-title">设置与松林小记</h2>
+        <button class="close-btn" id="settings-close" type="button" aria-label="关闭设置">×</button>
+      </div>
+
+      <!-- 松林小记（只记善待自己休息了多少次） -->
+      <div class="settings-section">
+        <p class="settings-label">本周松林小记（只记你好好休息的次数）</p>
+        <div class="grove-summary">
+          <div class="grove-summary-top">
+            <span class="grove-summary-num" id="grove-week-total">本周已放青松 0 次</span>
+            <span class="grove-warm-note" id="grove-warm-note">肩膀和眼睛会谢谢你</span>
+          </div>
+          <div class="grove-week" id="grove-week"></div>
+        </div>
+      </div>
+
+      <!-- 大自然冥想背景音 -->
+      <div class="settings-section">
+        <p class="settings-label">大自然冥想背景音</p>
+        <div class="preset-row" id="soundscape-row">
+          <button class="preset-btn is-on" data-scene="birds" type="button">
+            <strong>🌲 晨林鸟鸣</strong>
+            <span>清脆林鸟 · 微风颂钵</span>
+          </button>
+          <button class="preset-btn" data-scene="insects" type="button">
+            <strong>🌙 夏夜虫鸣</strong>
+            <span>温柔秋虫 · 夜风静谧</span>
+          </button>
+          <button class="preset-btn" data-scene="rain" type="button">
+            <strong>🌧️ 松林细雨</strong>
+            <span>绵绵细雨 · 轻柔水滴</span>
+          </button>
+        </div>
+        <div class="sound-bar">
+          <button class="btn soft" id="btn-sound-toggle-settings" type="button">开启背景音</button>
+          <label class="vol-wrap">
+            <span>音量</span>
+            <input id="set-ambient-vol" type="range" min="10" max="100" step="5" value="60" />
+          </label>
+        </div>
+      </div>
+
+      <!-- 节奏 -->
+      <div class="settings-section">
+        <p class="settings-label">提醒节奏</p>
+        <div class="preset-row" id="preset-row">
+          <button class="preset-btn is-on" data-work="25" data-rest="5" type="button">
+            <strong>25 / 5</strong>
+            <span>经典节律</span>
+          </button>
+          <button class="preset-btn" data-work="45" data-rest="8" type="button">
+            <strong>45 / 8</strong>
+            <span>深度心流</span>
+          </button>
+          <button class="preset-btn" data-work="15" data-rest="3" type="button">
+            <strong>15 / 3</strong>
+            <span>轻快启动</span>
+          </button>
+        </div>
+        <div class="custom-rhythm">
+          <label class="num-field">
+            <span>间隔（分）</span>
+            <input id="set-work" type="number" min="1" max="120" step="1" />
+          </label>
+          <label class="num-field">
+            <span>休息（分）</span>
+            <input id="set-rest" type="number" min="1" max="30" step="1" />
+          </label>
+        </div>
+      </div>
+
+      <!-- 提醒与体验 -->
+      <div class="settings-section">
+        <p class="settings-label">提醒偏好</p>
+        <div class="toggle-list">
+          <label class="toggle-row">
+            <span class="toggle-copy">
+              <span class="toggle-title">到点发系统通知</span>
+              <span class="toggle-sub" id="notify-status">页面在后台也能轻声提醒你</span>
+            </span>
+            <span class="toggle-right">
+              <input class="switch-input" id="set-notify" type="checkbox" />
+              <span class="switch-track"></span>
+            </span>
+          </label>
+
+          <div class="toggle-row">
+            <label class="toggle-copy" for="set-sound" style="cursor:pointer">
+              <span class="toggle-title">轻柔风铃提示音</span>
+              <span class="toggle-sub">默认静音，不打扰工位和会议</span>
+            </label>
+            <span class="toggle-right">
+              <button class="mini-link" id="btn-test-chime" type="button" aria-label="试听轻柔风铃提示音">试听</button>
+              <label style="display:inline-flex;cursor:pointer">
+                <input class="switch-input" id="set-sound" type="checkbox" />
+                <span class="switch-track"></span>
+              </label>
+            </span>
+          </div>
+
+          <label class="toggle-row">
+            <span class="toggle-copy">
+              <span class="toggle-title">打开页面自动开启守护</span>
+              <span class="toggle-sub">每天打开浏览器直接开始 25 分钟循环</span>
+            </span>
+            <span class="toggle-right">
+              <input class="switch-input" id="set-autostart" type="checkbox" />
+              <span class="switch-track"></span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 体验预览与数据 -->
+      <div class="settings-foot">
+        <button class="btn soft" id="btn-preview-alert" type="button">预览休息提醒</button>
+        <button class="btn ghost" id="btn-clear-data" type="button">清空小记</button>
+      </div>
+
+      <p class="version-note">放青松 2.0 · 数据仅保存在本机 · 作者：熊杰</p>
+    </div>
+  </div>
+
+  <!-- 轻量提示条 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 角落署名 -->
+  <div class="author-corner" aria-label="作者署名">作者：熊杰</div>
+
+  <script src="./app-v2.js?v=4"></script>
+</body>
+
+</html>
