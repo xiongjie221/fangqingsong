@@ -41,12 +41,12 @@
 /* 地面柔影：对应 SVG cx=102 cy=172 rx=48 ry=9 -> left 27%, top 81.5%, width 48%, height 9% */
 .pine-shadow {
   position: absolute;
-  left: 27%;
+  left: 25%;
   top: 81.5%;
-  width: 48%;
-  height: 9%;
+  width: 54%;
+  height: 9.5%;
   border-radius: 50%;
-  background: rgba(62, 108, 76, 0.16);
+  background: rgba(62, 108, 76, 0.17);
   transform-origin: center center;
 }
 
@@ -55,24 +55,26 @@
 }
 
 /* 精确映射网页版 200x200 SVG transform-origin */
-.pine-whole { transform-origin: 50% 84%; }
-.pine-crown { transform-origin: 50% 64%; }
-.pine-foot-l { transform-origin: 43% 73%; }
-.pine-foot-r { transform-origin: 57% 73%; }
-.pine-arm-l { transform-origin: 27% 52%; }
-.pine-arm-r { transform-origin: 73% 52%; }
-.pine-stretch-l { transform-origin: 29% 52%; }
-.pine-stretch-r { transform-origin: 71% 52%; }
+.pine-whole { transform-origin: 48.5% 84%; }
+.pine-crown { transform-origin: 48.5% 64%; }
+.pine-foot-l { transform-origin: 42.5% 73%; }
+.pine-foot-r { transform-origin: 55.5% 73%; }
+.pine-arm-l { transform-origin: 26% 50%; }
+.pine-arm-r { transform-origin: 70% 50%; }
+.pine-stretch-l { transform-origin: 27% 50%; }
+.pine-stretch-r { transform-origin: 69% 50%; }
 .pine-baby {
-  transform-origin: 79% 82%;
+  transform-origin: 78% 82%;
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
-.pine-eyes-open { transform-origin: 50% 38%; }
-.pine-mouth-yawn { transform-origin: 50% 47.5%; }
-.yawn-brows { transform-origin: 50% 32%; }
-.pine-prop-sprout { transform-origin: 50% 14%; }
+.pine-eyes-open { transform-origin: 48% 28.5%; }
+.pine-mouth-yawn { transform-origin: 48% 37%; }
+.yawn-brows { transform-origin: 48% 22.5%; }
+.pine-prop-sprout { transform-origin: 48% 12.5%; }
 
-/* 默认隐藏层（与网页版 app.css 一一对应） */
+/* 默认隐藏层（双腿默认隐藏，单树干默认显示！） */
+.pine-foot-l,
+.pine-foot-r,
 .pine-arm,
 .pine-stretch-arm,
 .pine-eyes-happy,
@@ -92,17 +94,18 @@
 }
 
 .pine-eyes-open,
-.pine-mouth-smile {
+.pine-mouth-smile,
+.pine-trunk-single {
   opacity: 1;
-  transition: opacity 0.28s ease;
+  transition: opacity 0.25s ease;
 }
 
-/* 小雨云与雨滴（云朵独立 viewBox 55 -12 90 35 等比容器 45% x 17.5%，彻底零裁切零变形） */
+/* 小雨云与雨滴（云朵独立 viewBox 55 -12 90 35 等比容器 45% x 17.5%，位于饱满树冠上方） */
 .pine-prop-rain { pointer-events: none; }
 .rain-cloud {
   position: absolute;
-  left: 27.5%;
-  top: -6%;
+  left: 26%;
+  top: -8%;
   width: 45%;
   height: 17.5%;
   display: block;
@@ -487,7 +490,10 @@
   to { transform: scale(0.96); }
 }
 
-/* 5f. 走两步 */
+/* 5f. 走两步（唯一隐藏单树干、露出双腿交替迈步的状态） */
+.state-rest-walk .pine-trunk-single { opacity: 0; }
+.state-rest-walk .pine-foot-l,
+.state-rest-walk .pine-foot-r { opacity: 1; }
 .state-rest-walk .pine-eyes-open { opacity: 0; }
 .state-rest-walk .pine-eyes-happy { opacity: 1; }
 .state-rest-walk .pine-arm { opacity: 1; }

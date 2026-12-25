@@ -100,197 +100,209 @@
     rain: { label: '松林细雨', icon: '🌧️', src: './assets/audio/rain.mp3?v=14' },
   };
 
-  // ---------- 可编程分层动态「松松 Emoji」SVG 工厂 ----------
+  // ---------- 可编程分层动态「松松 Emoji」SVG 工厂（单树干原画形象，仅走两步切换双脚） ----------
   function createPineSVG(sizeClass = '') {
     return `
       <svg class="pine-emoji ${sizeClass}" viewBox="0 0 200 200" aria-hidden="true">
         <!-- 地面柔影 -->
-        <ellipse class="pine-shadow" cx="102" cy="172" rx="48" ry="9" fill="var(--pine-ground)" />
+        <ellipse class="pine-shadow" cx="104" cy="172" rx="54" ry="9.5" fill="var(--pine-ground)" />
 
         <!-- 落地小水花（喝口水淋雨跳跃落地时同步溅起） -->
         <g class="rain-ground-splash">
-          <ellipse class="splash-ripple" cx="100" cy="171" rx="42" ry="7.5" fill="none" stroke="#85d7fc" stroke-width="2.2" />
+          <ellipse class="splash-ripple" cx="97" cy="171" rx="42" ry="7.5" fill="none" stroke="#85d7fc" stroke-width="2.2" />
           <g class="splash-drops" fill="#8ce0ff">
-            <path class="splash-drop splash-l1" d="M68 170 Q64 164 67 161 Q71 164 68 170 Z" />
-            <path class="splash-drop splash-l2" d="M74 168 Q71 162 74 159 Q77 162 74 168 Z" />
-            <circle class="splash-drop splash-l3" cx="62" cy="168" r="2.2" />
-            <path class="splash-drop splash-r1" d="M132 170 Q136 164 133 161 Q129 164 132 170 Z" />
-            <path class="splash-drop splash-r2" d="M126 168 Q129 162 126 159 Q123 162 126 168 Z" />
-            <circle class="splash-drop splash-r3" cx="138" cy="168" r="2.2" />
+            <path class="splash-drop splash-l1" d="M66 170 Q62 164 65 161 Q69 164 66 170 Z" />
+            <path class="splash-drop splash-l2" d="M72 168 Q69 162 72 159 Q75 162 72 168 Z" />
+            <circle class="splash-drop splash-l3" cx="60" cy="168" r="2.2" />
+            <path class="splash-drop splash-r1" d="M128 170 Q132 164 129 161 Q125 164 128 170 Z" />
+            <path class="splash-drop splash-r2" d="M122 168 Q125 162 122 159 Q119 162 122 168 Z" />
+            <circle class="splash-drop splash-r3" cx="134" cy="168" r="2.2" />
           </g>
         </g>
 
-        <!-- 小红帽小树伙伴（工作/待机时安静陪伴） -->
+        <!-- 小红帽小树伙伴（工作/待机时依偎陪伴，还原原画向左依偎松松且完整露出小红帽与笑脸） -->
         <g class="pine-baby" filter="url(#crayon-soft)">
-          <rect x="151" y="144" width="14" height="22" rx="5" fill="var(--pine-trunk)" transform="rotate(-14 158 155)" />
-          <path d="M158 104 C168 104 174 113 171 122 C180 126 182 140 172 148 C164 153 147 151 141 143 C135 135 139 124 146 121 C144 112 150 104 158 104 Z" fill="var(--pine-baby)" />
-          <!-- 小红帽 -->
-          <path d="M159 95 C166 93 174 99 175 107 C171 110 163 108 157 104 C155 101 156 96 159 95 Z" fill="var(--pine-hat)" />
-          <circle cx="152" cy="126" r="2.2" fill="var(--pine-face)" />
-          <circle cx="163" cy="129" r="2.2" fill="var(--pine-face)" />
-          <path d="M154.5 133 Q157 136 160 134" stroke="var(--pine-face)" stroke-width="2" fill="none" stroke-linecap="round" />
-          <circle cx="148" cy="130" r="3" fill="var(--pine-blush)" opacity="0.6" />
-          <circle cx="166" cy="133" r="3" fill="var(--pine-blush)" opacity="0.6" />
+          <g transform="translate(9 4) rotate(-22 156 148)">
+            <path d="M145 144 H165 L166 164 C166 166.5 162 167 160 165 C158 167 154 167 152 165 C150 167 144 166.5 144 164 Z" fill="var(--pine-trunk)" />
+            <path d="M150 146 V164 M156 146 V164 M161 146 V164" stroke="var(--pine-trunk-dark)" stroke-width="1.2" stroke-opacity="0.5" stroke-linecap="round" />
+            <path d="M155 98 C167 98 174 108 170 119 C182 123 184 141 172 148 C162 152 144 151 137 144 C129 136 134 122 143 118 C139 108 145 98 155 98 Z" fill="var(--pine-baby)" />
+            <!-- 针织小红帽（戴在右上方，与原画一致） -->
+            <path d="M157 90 C164 88 172 93 172 101 C167 103 157 101 152 97 C151 93 153 91 157 90 Z" fill="var(--pine-hat)" />
+            <ellipse cx="166" cy="90" rx="4.2" ry="3.2" fill="#b9382c" transform="rotate(18 166 90)" />
+            <circle cx="150" cy="116" r="2" fill="var(--pine-face)" />
+            <circle cx="160" cy="117" r="2" fill="var(--pine-face)" />
+            <circle cx="146" cy="120" r="3" fill="var(--pine-blush)" opacity="0.68" />
+            <circle cx="163" cy="121" r="3" fill="var(--pine-blush)" opacity="0.68" />
+            <path d="M152.5 121.5 Q155 125 157.5 121.5" stroke="var(--pine-face)" stroke-width="1.8" fill="none" stroke-linecap="round" />
+          </g>
         </g>
 
         <!-- 主角松松 -->
         <g class="pine-whole">
-          <!-- 左右树干小脚（走两步时交替迈腿） -->
+          <!-- 默认单树干（除“走两步”外所有状态均显示单棵树干，带木纹与圆润树根） -->
+          <g class="pine-trunk-single" filter="url(#crayon-soft)">
+            <path d="M74 143 H120 L122 167 C122 171 116 172 113 169 C110.5 172 105 172 102.5 169 C100 172 94.5 172 92 169 C89.5 172 84 172 81.5 169 C78.5 172 72 171 72 167 Z" fill="var(--pine-trunk)" />
+            <path d="M81.5 146 V168 M92 146 V168 M102.5 146 V168 M113 146 V168" stroke="var(--pine-trunk-dark)" stroke-width="1.6" stroke-opacity="0.52" stroke-linecap="round" />
+          </g>
+
+          <!-- 左右小脚（仅在“走两步” rest-walk 时切换显示并交替迈步） -->
           <g class="pine-foot-l" filter="url(#crayon-soft)">
-            <rect x="76" y="142" width="18" height="26" rx="7" fill="var(--pine-trunk)" />
+            <rect x="77" y="144" width="16" height="25" rx="7" fill="var(--pine-trunk)" />
           </g>
           <g class="pine-foot-r" filter="url(#crayon-soft)">
-            <rect x="106" y="142" width="18" height="26" rx="7" fill="var(--pine-trunk-dark)" />
+            <rect x="103" y="144" width="16" height="25" rx="7" fill="var(--pine-trunk-dark)" />
           </g>
 
           <!-- 左右小树枝手臂 -->
           <g class="pine-arm-l">
-            <path d="M56 104 C40 98 30 88 22 76" stroke="var(--pine-trunk)" stroke-width="5.5" stroke-linecap="round" fill="none" />
-            <path d="M22 76 L15 72 M22 76 L20 67 M22 76 L28 70" stroke="var(--pine-trunk)" stroke-width="3.6" stroke-linecap="round" />
+            <path d="M52 100 C37 94 27 84 20 72" stroke="var(--pine-trunk)" stroke-width="5.5" stroke-linecap="round" fill="none" />
+            <path d="M20 72 L13 68 M20 72 L18 63 M20 72 L26 66" stroke="var(--pine-trunk)" stroke-width="3.6" stroke-linecap="round" />
           </g>
           <g class="pine-arm-r">
-            <path d="M144 104 C160 98 170 88 178 76" stroke="var(--pine-trunk)" stroke-width="5.5" stroke-linecap="round" fill="none" />
-            <path d="M178 76 L185 72 M178 76 L180 67 M178 76 L172 70" stroke="var(--pine-trunk)" stroke-width="3.6" stroke-linecap="round" />
+            <path d="M140 100 C155 94 165 84 172 72" stroke="var(--pine-trunk)" stroke-width="5.5" stroke-linecap="round" fill="none" />
+            <path d="M172 72 L179 68 M172 72 L174 63 M172 72 L166 66" stroke="var(--pine-trunk)" stroke-width="3.6" stroke-linecap="round" />
           </g>
 
           <!-- 左右伸懒腰小拳头手臂（伸个懒腰专属） -->
           <g class="pine-arm-stretch-l">
-            <path d="M58 104 C42 98 30 88 23 73" stroke="var(--pine-trunk)" stroke-width="6.2" stroke-linecap="round" fill="none" />
-            <g transform="translate(20 68) rotate(-26)">
+            <path d="M54 100 C39 94 28 84 21 69" stroke="var(--pine-trunk)" stroke-width="6.2" stroke-linecap="round" fill="none" />
+            <g transform="translate(18 64) rotate(-26)">
               <rect x="-8" y="-7" width="15" height="13" rx="6" fill="var(--pine-trunk)" />
               <path d="M-4 -6 V-1 M0 -6.5 V-1 M4 -6 V-1" stroke="var(--pine-trunk-dark)" stroke-width="1.4" stroke-linecap="round" />
               <circle cx="5.5" cy="1.5" r="3.4" fill="var(--pine-trunk)" stroke="var(--pine-trunk-dark)" stroke-width="1.1" />
             </g>
           </g>
           <g class="pine-arm-stretch-r">
-            <path d="M142 104 C158 98 170 88 177 73" stroke="var(--pine-trunk)" stroke-width="6.2" stroke-linecap="round" fill="none" />
-            <g transform="translate(180 68) rotate(26) scale(-1 1)">
+            <path d="M138 100 C153 94 164 84 171 69" stroke="var(--pine-trunk)" stroke-width="6.2" stroke-linecap="round" fill="none" />
+            <g transform="translate(174 64) rotate(26) scale(-1 1)">
               <rect x="-8" y="-7" width="15" height="13" rx="6" fill="var(--pine-trunk)" />
               <path d="M-4 -6 V-1 M0 -6.5 V-1 M4 -6 V-1" stroke="var(--pine-trunk-dark)" stroke-width="1.4" stroke-linecap="round" />
               <circle cx="5.5" cy="1.5" r="3.4" fill="var(--pine-trunk)" stroke="var(--pine-trunk-dark)" stroke-width="1.1" />
             </g>
           </g>
 
-          <!-- 蓬松三层云朵松树冠 -->
+          <!-- 蓬松饱满三团云朵松树冠（还原原画上团饱满圆润、中团宽厚、下团微收比例） -->
           <g class="pine-crown">
             <path
               filter="url(#crayon-soft)"
-              d="M100 32
-                 C126 32 142 49 137 70
-                 C154 78 158 102 143 116
-                 C156 128 150 150 124 152
-                 H76
-                 C50 150 44 128 57 116
-                 C42 102 46 78 63 70
-                 C58 49 74 32 100 32 Z"
+              d="M96 24
+                 C126 23 142 42 136 64
+                 C135 69 132 72 128 74
+                 C147 78 153 102 140 116
+                 C137 119 134 121 130 122
+                 C143 127 142 145 124 148
+                 C112 150 82 150 70 148
+                 C52 145 50 128 63 122
+                 C59 120 55 118 52 115
+                 C38 101 43 77 63 73
+                 C58 70 54 66 53 60
+                 C48 39 67 25 96 24 Z"
               fill="url(#pineGrad)"
             />
 
-            <!-- 腮红 -->
-            <ellipse cx="77" cy="86" rx="8.5" ry="5.5" fill="var(--pine-blush)" opacity="0.62" />
-            <ellipse cx="123" cy="86" rx="8.5" ry="5.5" fill="var(--pine-blush)" opacity="0.62" />
+            <!-- 腮红（位于饱满上树冠内，与原画神态一致） -->
+            <ellipse cx="78" cy="63" rx="7.6" ry="4.8" fill="var(--pine-blush)" opacity="0.72" />
+            <ellipse cx="114" cy="64" rx="7.6" ry="4.8" fill="var(--pine-blush)" opacity="0.72" />
 
-            <!-- 表情 A：清澈睁眼（支持眨眼与远眺） -->
+            <!-- 表情 A：清澈圆豆眼（支持眨眼与远眺） -->
             <g class="pine-eyes-open">
-              <circle cx="86" cy="76" r="3.8" fill="var(--pine-face)" />
-              <circle cx="114" cy="76" r="3.8" fill="var(--pine-face)" />
-              <circle cx="84.8" cy="74.6" r="1.2" fill="#ffffff" opacity="0.85" />
-              <circle cx="112.8" cy="74.6" r="1.2" fill="#ffffff" opacity="0.85" />
+              <circle cx="85" cy="56" r="3.2" fill="var(--pine-face)" />
+              <circle cx="107" cy="57" r="3.2" fill="var(--pine-face)" />
+              <circle cx="84" cy="54.8" r="1" fill="#ffffff" opacity="0.82" />
+              <circle cx="106" cy="55.8" r="1" fill="#ffffff" opacity="0.82" />
             </g>
 
             <!-- 表情 B：开心月牙眼 -->
             <g class="pine-eyes-happy">
-              <path d="M79 78 Q86 70 93 78" stroke="var(--pine-face)" stroke-width="3.4" stroke-linecap="round" fill="none" />
-              <path d="M107 78 Q114 70 121 78" stroke="var(--pine-face)" stroke-width="3.4" stroke-linecap="round" fill="none" />
+              <path d="M79 58 Q85 51 91 58" stroke="var(--pine-face)" stroke-width="3.2" stroke-linecap="round" fill="none" />
+              <path d="M101 59 Q107 52 113 59" stroke="var(--pine-face)" stroke-width="3.2" stroke-linecap="round" fill="none" />
             </g>
 
             <!-- 表情 C：安静闭眼 / 会议打盹 -->
             <g class="pine-eyes-sleep">
-              <path d="M79 77 Q86 83 93 77" stroke="var(--pine-face)" stroke-width="3.2" stroke-linecap="round" fill="none" />
-              <path d="M107 77 Q114 83 121 77" stroke="var(--pine-face)" stroke-width="3.2" stroke-linecap="round" fill="none" />
+              <path d="M79 57 Q85 62.5 91 57" stroke="var(--pine-face)" stroke-width="3" stroke-linecap="round" fill="none" />
+              <path d="M101 58 Q107 63.5 113 58" stroke="var(--pine-face)" stroke-width="3" stroke-linecap="round" fill="none" />
             </g>
 
             <!-- 表情 D：伸懒腰打呵欠眯眼+挑眉 -->
             <g class="pine-eyes-yawn">
               <g class="yawn-brows">
-                <path d="M77 65 Q85 57 93 64" stroke="var(--pine-face)" stroke-width="3.8" stroke-linecap="round" fill="none" />
-                <path d="M107 64 Q115 57 123 65" stroke="var(--pine-face)" stroke-width="3.8" stroke-linecap="round" fill="none" />
+                <path d="M77 46 Q84 39 91 45" stroke="var(--pine-face)" stroke-width="3.5" stroke-linecap="round" fill="none" />
+                <path d="M101 45 Q108 39 115 46" stroke="var(--pine-face)" stroke-width="3.5" stroke-linecap="round" fill="none" />
               </g>
-              <path d="M76 77 L93 73.5" stroke="var(--pine-face)" stroke-width="3.3" stroke-linecap="round" fill="none" />
-              <path d="M107 73.5 L124 77" stroke="var(--pine-face)" stroke-width="3.3" stroke-linecap="round" fill="none" />
+              <path d="M77 57.5 L91 54.5" stroke="var(--pine-face)" stroke-width="3.1" stroke-linecap="round" fill="none" />
+              <path d="M101 54.5 L115 57.5" stroke="var(--pine-face)" stroke-width="3.1" stroke-linecap="round" fill="none" />
             </g>
 
-            <!-- 温柔微笑 -->
-            <path class="pine-mouth-smile" d="M92 86 Q100 94 108 86" stroke="var(--pine-face)" stroke-width="3.2" stroke-linecap="round" fill="none" />
+            <!-- 温柔小微笑（原画同款精致 U 型弧线） -->
+            <path class="pine-mouth-smile" d="M90.5 63.5 Q96 70.5 101.5 64" stroke="var(--pine-face)" stroke-width="2.9" stroke-linecap="round" fill="none" />
 
             <!-- 开心张嘴大笑（喝口水淋雨专属） -->
             <g class="pine-mouth-laugh">
-              <path d="M90 83 Q100 86.5 110 83 C111 94.5 106 99.5 100 99.5 C94 99.5 89 94.5 90 83 Z" fill="#d94545" />
-              <ellipse cx="100" cy="95.8" rx="6.2" ry="3.1" fill="#ff8484" />
+              <path d="M87 62 Q96 65 105 62 C106 72.5 101.5 77 96 77 C90.5 77 86 72.5 87 62 Z" fill="#d94545" />
+              <ellipse cx="96" cy="73.8" rx="5.6" ry="2.8" fill="#ff8484" />
             </g>
 
             <!-- 伸懒腰打呵欠大张嘴（4.2s 呼吸感张合动态） -->
             <g class="pine-mouth-yawn">
-              <ellipse cx="100" cy="96" rx="11.5" ry="15" fill="#9e3434" />
-              <path d="M90.5 102 Q100 94 109.5 102 C108 108.5 104.5 111 100 111 C95.5 111 92 108.5 90.5 102 Z" fill="#ec7070" />
+              <ellipse cx="96" cy="74" rx="10.5" ry="14" fill="#9e3434" />
+              <path d="M87.2 79.5 Q96 72 104.8 79.5 C103.5 85.5 100.2 88 96 88 C91.8 88 88.5 85.5 87.2 79.5 Z" fill="#ec7070" />
             </g>
 
             <!-- 头顶微溅水花星点（随松松一起跳跃） -->
             <g class="pine-crown-water">
               <g class="crown-sparks" stroke="#a6e6ff" stroke-width="2" stroke-linecap="round">
-                <line x1="82" y1="31" x2="77" y2="27" />
-                <line x1="118" y1="31" x2="123" y2="27" />
-                <line x1="56" y1="73" x2="50" y2="70" />
-                <line x1="144" y1="73" x2="150" y2="70" />
+                <line x1="78" y1="24" x2="73" y2="20" />
+                <line x1="114" y1="24" x2="119" y2="20" />
+                <line x1="48" y1="68" x2="42" y2="65" />
+                <line x1="142" y1="68" x2="148" y2="65" />
               </g>
             </g>
 
             <!-- 道具：临近休息的小嫩芽 -->
             <g class="pine-prop-sprout">
-              <path d="M100 32 Q100 20 109 16 Q106 26 100 29" fill="#8fe082" />
-              <path d="M100 32 Q99 21 90 18 Q93 27 100 29" fill="#63c778" />
+              <path d="M96 25 Q96 13 105 9 Q102 19 96 22" fill="#8fe082" />
+              <path d="M96 25 Q95 14 86 11 Q89 20 96 22" fill="#63c778" />
             </g>
           </g>
-
-          <!-- 道具：喝口水（改由外部松林小雨云接雨，此处留空） -->
         </g>
 
         <!-- 道具：喝口水的小雨云与落雨（下雨啦，松松高兴微微跳跃，落地溅起小水花） -->
         <g class="pine-prop-rain">
           <g class="rain-cloud">
-            <path d="M71 19 C64 19 59 14 60 8 C61 2 67 -1 73 1 C77 -6 90 -8 98 -3 C106 -8 120 -6 125 1 C132 0 139 5 139 11 C139 16 134 19 128 19 Z" fill="#c7e6f8" opacity="0.96" />
-            <path d="M77 17 C73 17 70 14 71 10 C72 6 77 4 81 6 C86 1 95 0 101 4 C107 1 116 2 120 7 C125 6 129 9 129 13 C129 16 126 17 122 17 Z" fill="#f0f9ff" opacity="0.88" />
+            <path d="M68 15 C61 15 56 10 57 4 C58 -2 64 -5 70 -3 C74 -10 87 -12 95 -7 C103 -12 117 -10 122 -3 C129 -4 136 1 136 7 C136 12 131 15 125 15 Z" fill="#c7e6f8" opacity="0.96" />
+            <path d="M74 13 C70 13 67 10 68 6 C69 2 74 0 78 2 C83 -3 92 -4 98 0 C104 -3 113 -2 117 3 C122 2 126 5 126 9 C126 12 123 13 119 13 Z" fill="#f0f9ff" opacity="0.88" />
           </g>
           <g class="rain-drops" fill="#77d2fc">
-            <path class="rain-drop rd-1" d="M77 22 Q78.8 29 74.5 32.5 Q71.8 29 77 22 Z" />
-            <path class="rain-drop rd-2" d="M92 23 Q93.8 30 89.5 33.5 Q86.8 30 92 23 Z" />
-            <path class="rain-drop rd-3" d="M108 22 Q109.8 29 105.5 32.5 Q102.8 29 108 22 Z" />
-            <path class="rain-drop rd-4" d="M123 23 Q124.8 30 120.5 33.5 Q117.8 30 123 23 Z" />
-            <path class="rain-drop rd-5" d="M44 26 Q46 34 41.2 38 Q38.2 34 44 26 Z" />
-            <path class="rain-drop rd-6" d="M158 26 Q160 34 155.2 38 Q152.2 34 158 26 Z" />
-            <path class="rain-drop rd-7" d="M100 21 Q101.8 28 97.5 31.5 Q94.8 28 100 21 Z" />
-            <path class="rain-drop rd-8" d="M26 46 Q28 54 23.2 58 Q20.2 54 26 46 Z" />
-            <path class="rain-drop rd-9" d="M174 44 Q176 52 171.2 56 Q168.2 52 174 44 Z" />
+            <path class="rain-drop rd-1" d="M74 18 Q75.8 25 71.5 28.5 Q68.8 25 74 18 Z" />
+            <path class="rain-drop rd-2" d="M89 19 Q90.8 26 86.5 29.5 Q83.8 26 89 19 Z" />
+            <path class="rain-drop rd-3" d="M105 18 Q106.8 25 102.5 28.5 Q99.8 25 105 18 Z" />
+            <path class="rain-drop rd-4" d="M120 19 Q121.8 26 117.5 29.5 Q114.8 26 120 19 Z" />
+            <path class="rain-drop rd-5" d="M42 24 Q44 32 39.2 36 Q36.2 32 42 24 Z" />
+            <path class="rain-drop rd-6" d="M156 24 Q158 32 153.2 36 Q150.2 32 156 24 Z" />
+            <path class="rain-drop rd-7" d="M97 17 Q98.8 24 94.5 27.5 Q91.8 24 97 17 Z" />
+            <path class="rain-drop rd-8" d="M25 44 Q27 52 22.2 56 Q19.2 52 25 44 Z" />
+            <path class="rain-drop rd-9" d="M172 42 Q174 50 169.2 54 Q166.2 50 172 42 Z" />
           </g>
         </g>
 
         <!-- 道具：看远处的小白云 -->
         <g class="pine-prop-cloud">
-          <path d="M36 44 C36 38 42 34 47 36 C50 30 60 30 63 36 C68 35 73 39 73 44 C73 48 69 50 65 50 H43 C39 50 36 48 36 44 Z" fill="rgba(255,255,255,0.82)" />
+          <path d="M32 40 C32 34 38 30 43 32 C46 26 56 26 59 32 C64 31 69 35 69 40 C69 44 65 46 61 46 H39 C35 46 32 44 32 40 Z" fill="rgba(255,255,255,0.82)" />
         </g>
 
         <!-- 道具：开会打盹 zzz -->
         <g class="pine-prop-zzz" fill="var(--amber)" font-weight="700">
-          <text class="zzz-1" x="142" y="54" font-size="18">z</text>
-          <text class="zzz-2" x="158" y="38" font-size="13">z</text>
+          <text class="zzz-1" x="140" y="48" font-size="18">z</text>
+          <text class="zzz-2" x="156" y="32" font-size="13">z</text>
         </g>
 
         <!-- 道具：开会静音小徽章 -->
         <g class="pine-prop-mute">
-          <circle cx="48" cy="54" r="14" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.5" />
-          <path d="M44 50 L49 46 V62 L44 58 H41 V50 Z" fill="var(--amber)" />
-          <line x1="52" y1="50" x2="57" y2="58" stroke="var(--amber)" stroke-width="1.8" stroke-linecap="round" />
-          <line x1="57" y1="50" x2="52" y2="58" stroke="var(--amber)" stroke-width="1.8" stroke-linecap="round" />
+          <circle cx="42" cy="48" r="14" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.5" />
+          <path d="M38 44 L43 40 V56 L38 52 H35 V44 Z" fill="var(--amber)" />
+          <line x1="46" y1="44" x2="51" y2="52" stroke="var(--amber)" stroke-width="1.8" stroke-linecap="round" />
+          <line x1="51" y1="44" x2="46" y2="52" stroke="var(--amber)" stroke-width="1.8" stroke-linecap="round" />
         </g>
       </svg>
     `;

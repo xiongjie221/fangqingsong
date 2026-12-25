@@ -55,15 +55,15 @@
     <!-- 开会暂停内联快捷区（2x2 网格，与网页版一致） -->
     <view wx:if="{{phase === 'meeting'}}" class="meeting-drawer">
       <view class="meeting-head">
-        <text>静音暂停时长</text>
+        <text>开会中 · 提醒已静音</text>
         <text class="meeting-resume">{{resumeLabel}}</text>
       </view>
       <view class="meeting-chips">
-        <view class="chip {{meetingMode === 'manual' ? 'is-on' : ''}}" data-mode="manual" bindtap="onMeetingChip">散会手动恢复</view>
-        <view class="chip {{meetingMode === 'min' && meetingMinutes === 30 ? 'is-on' : ''}}" data-mode="min" data-min="30" bindtap="onMeetingChip">30 分钟</view>
-        <view class="chip {{meetingMode === 'min' && meetingMinutes === 60 ? 'is-on' : ''}}" data-mode="min" data-min="60" bindtap="onMeetingChip">1 小时</view>
+        <view class="chip {{meetingMode === 'manual' ? 'is-on' : ''}}" data-mode="manual" bindtap="onMeetingChip">散会再点</view>
+        <view class="chip {{meetingMode === 'min' && meetingMinutes === 30 ? 'is-on' : ''}}" data-mode="min" data-min="30" bindtap="onMeetingChip">30 分钟后</view>
+        <view class="chip {{meetingMode === 'min' && meetingMinutes === 60 ? 'is-on' : ''}}" data-mode="min" data-min="60" bindtap="onMeetingChip">1 小时后</view>
         <picker mode="time" value="{{untilValue}}" bindchange="onUntilPick">
-          <view class="chip {{meetingMode === 'until' ? 'is-on' : ''}}">到指定时刻</view>
+          <view class="chip {{meetingMode === 'until' ? 'is-on' : ''}}">散会时刻</view>
         </picker>
       </view>
     </view>

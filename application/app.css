@@ -981,11 +981,19 @@ body.is-mini .mini-capsule {
 }
 
 .pine-foot-l {
-  transform-origin: 86px 146px;
+  transform-origin: 85px 146px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }
 
 .pine-foot-r {
-  transform-origin: 114px 146px;
+  transform-origin: 111px 146px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.pine-trunk-single {
+  transition: opacity 0.2s ease;
 }
 
 .pine-baby {
@@ -1016,7 +1024,7 @@ body.is-mini .mini-capsule {
 
 .pine-eyes-open {
   opacity: 1;
-  transform-origin: 100px 76px;
+  transform-origin: 96px 56.5px;
 }
 
 /* --- 状态 1：待机 / 专注守护（极度克制，偶发眨眼，绝不扰余光） --- */
@@ -1145,11 +1153,11 @@ body.is-mini .mini-capsule {
 .pine-emoji[data-state="rest-stretch"] .pine-mouth-smile { opacity: 0; }
 .pine-emoji[data-state="rest-stretch"] .pine-mouth-yawn {
   opacity: 1;
-  transform-origin: 100px 95px;
+  transform-origin: 96px 74px;
   animation: restYawnMouth 4.2s ease-in-out infinite;
 }
 .pine-emoji[data-state="rest-stretch"] .yawn-brows {
-  transform-origin: 100px 64px;
+  transform-origin: 96px 45px;
   animation: restYawnBrows 4.2s ease-in-out infinite;
 }
 .pine-emoji[data-state="rest-stretch"] .pine-arm-stretch-l,
@@ -1407,7 +1415,10 @@ body.is-mini .mini-capsule {
 .pine-emoji[data-state="rest-eye"] .pine-eyes-open { opacity: 0; }
 .pine-emoji[data-state="rest-eye"] .pine-eyes-sleep { opacity: 1; }
 
-/* 5f. 走两步 */
+/* 5f. 走两步（唯一隐藏单树干、露出双腿交替迈步的状态） */
+.pine-emoji[data-state="rest-walk"] .pine-trunk-single { opacity: 0; }
+.pine-emoji[data-state="rest-walk"] .pine-foot-l,
+.pine-emoji[data-state="rest-walk"] .pine-foot-r { opacity: 1; }
 .pine-emoji[data-state="rest-walk"] .pine-eyes-open { opacity: 0; }
 .pine-emoji[data-state="rest-walk"] .pine-eyes-happy { opacity: 1; }
 .pine-emoji[data-state="rest-walk"] .pine-arm-l,

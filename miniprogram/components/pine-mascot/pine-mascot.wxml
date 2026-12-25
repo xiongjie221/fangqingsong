@@ -18,6 +18,9 @@
 
   <!-- 主角松松（全部共享 200x200 网页原版 SVG 坐标系，100% 像素级一致） -->
   <view class="svg-layer pine-whole">
+    <!-- 默认单树干（除走两步外所有状态显示） -->
+    <image class="svg-layer pine-trunk-single" src="{{svgs.trunkSingle}}" />
+    <!-- 双腿（仅走两步 rest-walk 显示） -->
     <image class="svg-layer pine-foot-l" src="{{svgs.footL}}" />
     <image class="svg-layer pine-foot-r" src="{{svgs.footR}}" />
 
