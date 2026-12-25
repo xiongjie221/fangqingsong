@@ -1,111 +1,130 @@
-<image class="scene-bg" src="/assets/scene.png" mode="aspectFill" />
+<!-- 网页版同款晨雾松林氛围背景 -->
+<view class="ambient-bg">
+  <view class="orb orb-1"></view>
+  <view class="orb orb-2"></view>
+  <image class="horizon-img" src="{{uiSvgs.horizon}}" mode="scaleToFill" />
+</view>
 
 <view class="page-shell">
-  <!-- 顶部轻工具栏 -->
+  <!-- 顶部工具栏（与网页版 .topbar 一致） -->
   <view class="topbar">
     <view class="brand">
-      <text class="brand-emoji">🌲</text>
+      <image class="brand-dot" src="{{uiSvgs.brandDot}}" />
       <text class="brand-name">放青松</text>
     </view>
     <view class="sound-chip {{audioState.playing ? 'is-on' : ''}}" bindtap="onToggleSound">
-      <text>{{audioState.icon}} {{audioState.label}}{{audioState.playing ? ' · 播放中' : ''}}</text>
+      <text>{{audioState.icon}} {{audioState.label}}{{audioState.playing ? '：开' : ''}}</text>
     </view>
   </view>
 
-  <!-- 主舞台卡片 -->
-  <view class="glass-card stage-card">
-    <view class="status-pill {{phase}}">
+  <!-- 主舞台卡片（与网页版 .stage-card 1:1 对齐） -->
+  <view class="glass-card stage-card phase-{{visualPhase}}">
+    <view class="status-pill {{visualPhase}}">
       <view class="status-dot"></view>
       <text>{{statusText}}</text>
     </view>
 
-    <!-- 进度环 + 动态松松 -->
+    <!-- 透明圆头 SVG 进度环 + 原版动态松松（无白底圆盘遮挡） -->
     <view class="dial-stage" bindtap="onPoke">
       <view class="poke-bubble {{pokeLine ? 'is-show' : ''}}">{{pokeLine}}</view>
-      <view class="dial-ring" style="background: {{ringGradient}};">
-        <view class="dial-inner">
-          <pine-mascot state="{{mainPineState}}" size="normal" />
-        </view>
-      </view>
+      <image class="dial-svg-img" src="{{dialSvg}}" />
+      <pine-mascot state="{{mainPineState}}" size="normal" poked="{{isPoked}}" />
     </view>
 
-    <!-- 弱化秒数的时间展示 -->
+    <!-- 时间显示（弱化秒数，点击可切换精确秒数） -->
     <view class="time-block">
       <view class="time-main" bindtap="onToggleSeconds">
         <text class="time-num">{{timeMain}}</text>
-        <text class="time-unit">{{timeUnit}}</text>
+        <text wx:if="{{timeUnit}}" class="time-unit">{{timeUnit}}</text>
       </view>
       <view class="time-sub">{{timeSub}}</view>
     </view>
 
-    <!-- 核心操作 -->
+    <!-- 核心操作行（与网页版水平居中胶囊组 1:1 对齐） -->
     <view class="actions">
-      <button class="btn {{phase === 'working' ? 'meeting-btn' : 'primary'}}" bindtap="onPrimary">{{primaryLabel}}</button>
-      <button wx:if="{{secondaryLabel}}" class="btn soft" bindtap="onSecondary">{{secondaryLabel}}</button>
-      <button wx:if="{{phase === 'working' || phase === 'meeting'}}" class="btn ghost reset-btn" bindtap="onReset">重置本轮</button>
+      <button class="btn {{phase === 'working' ? 'meeting-btn' : 'primary'}}" bindtap="onPrimary">
+        <image wx:if="{{phase === 'working'}}" class="btn-icon" src="{{uiSvgs.iconMute}}" />
+        <text>{{primaryLabel}}</text>
+      </button>
+      <button wx:if="{{secondaryLabel}}" class="btn secondary-pill" bindtap="onSecondary">{{secondaryLabel}}</button>
+      <button wx:if="{{phase === 'working'}}" class="btn icon-only" bindtap="onReset" aria-label="重置本轮">
+        <image class="btn-icon" src="{{uiSvgs.iconReset}}" />
+      </button>
     </view>
 
-    <!-- 开会暂停内联区 -->
+    <!-- 开会暂停内联快捷区（2x2 网格，与网页版一致） -->
     <view wx:if="{{phase === 'meeting'}}" class="meeting-drawer">
       <view class="meeting-head">
-        <text>开会中 · 提醒已静音</text>
+        <text>静音暂停时长</text>
         <text class="meeting-resume">{{resumeLabel}}</text>
       </view>
       <view class="meeting-chips">
-        <view class="chip {{meetingMode === 'manual' ? 'is-on' : ''}}" data-mode="manual" bindtap="onMeetingChip">散会再点</view>
-        <view class="chip {{meetingMode === 'min' && meetingMinutes === 30 ? 'is-on' : ''}}" data-mode="min" data-min="30" bindtap="onMeetingChip">30 分钟后</view>
-        <view class="chip {{meetingMode === 'min' && meetingMinutes === 60 ? 'is-on' : ''}}" data-mode="min" data-min="60" bindtap="onMeetingChip">1 小时后</view>
+        <view class="chip {{meetingMode === 'manual' ? 'is-on' : ''}}" data-mode="manual" bindtap="onMeetingChip">散会手动恢复</view>
+        <view class="chip {{meetingMode === 'min' && meetingMinutes === 30 ? 'is-on' : ''}}" data-mode="min" data-min="30" bindtap="onMeetingChip">30 分钟</view>
+        <view class="chip {{meetingMode === 'min' && meetingMinutes === 60 ? 'is-on' : ''}}" data-mode="min" data-min="60" bindtap="onMeetingChip">1 小时</view>
         <picker mode="time" value="{{untilValue}}" bindchange="onUntilPick">
-          <view class="chip {{meetingMode === 'until' ? 'is-on' : ''}}">散会时刻</view>
+          <view class="chip {{meetingMode === 'until' ? 'is-on' : ''}}">到指定时刻</view>
         </picker>
       </view>
     </view>
 
-    <!-- 下一站微预告 -->
-    <view class="next-cue-bar">
+    <!-- 下一站微预告（开会态自动隐藏，点击换一个有弹跳预览，与网页版一致） -->
+    <view wx:if="{{phase !== 'meeting'}}" class="next-cue-bar">
       <view class="next-cue-left">
-        <text class="next-cue-word">下一站</text>
-        <text class="next-cue-tag">{{theme.name}}</text>
+        <text>下一站：</text>
+        <text class="next-cue-tag {{swapPop ? 'is-pop' : ''}}">{{theme.name}}</text>
       </view>
       <view class="next-cue-swap" bindtap="onSwapTheme">↻ 换一个</view>
     </view>
   </view>
 
-  <!-- 底部轻反馈 -->
+  <!-- 底部极轻正向回馈（网页版同款绿点 + 署名） -->
   <view class="grove-footer">
     <view class="pinecones" bindtap="onOpenGrove">
+      <view class="cone-dots">
+        <view wx:for="{{dotList}}" wx:key="*this" class="cone-dot"></view>
+      </view>
       <text>{{todayLabel}}</text>
-      <text class="cone-dots">{{coneDots}}</text>
     </view>
     <text class="author-line">作者：熊杰</text>
   </view>
 </view>
 
-<!-- 弹层 1：到点休息提醒 -->
+<!-- 弹层 1：渐进式低侵入「休息提醒」浮卡（与网页版 1:1 对齐：顶栏关闭钮 + 下方双并排次按钮） -->
 <view wx:if="{{showAlert}}" class="overlay" catchtouchmove="noop">
   <view class="dialog-card">
-    <view class="dialog-kicker">放青松 · 该歇一下啦</view>
+    <view class="dialog-head">
+      <view class="dialog-kicker">
+        <text>放青松 · 该歇一下啦</text>
+        <text wx:if="{{previewMode}}" class="preview-badge">预览</text>
+      </view>
+      <view class="close-btn" bindtap="onAlertClose">×</view>
+    </view>
+
     <view class="alert-hero" bindtap="onSwapTheme">
-      <pine-mascot state="rest-{{theme.id}}" size="compact" />
+      <pine-mascot state="rest-{{theme.id}}" size="alert" />
       <view class="alert-title">{{theme.name}}</view>
       <view class="alert-cue">{{theme.cue}}</view>
-      <view class="alert-swap-tip">点一下松松可以换个动作</view>
+      <view class="alert-swap-tip">点一下松松可换一个休息动作</view>
     </view>
-    <view wx:if="{{snoozeCount >= 2}}" class="snooze-nudge">
-      <text>正在开会或赶事情吗？</text>
-      <text class="mini-link" bindtap="onNudgeMeeting">直接开会暂停 30 分钟</text>
+
+    <view wx:if="{{!previewMode && snoozeCount >= 2}}" class="snooze-nudge">
+      <text>正在开会或赶方案？</text>
+      <view class="mini-link" bindtap="onNudgeMeeting">改为开会静音 30 分钟</view>
     </view>
+
     <view class="alert-actions">
-      <button class="btn primary" bindtap="onAlertStart">跟着歇 {{settings.rest}} 分钟</button>
-      <button class="btn soft" bindtap="onAlertSnooze">手头忙，5 分钟后</button>
-      <button class="btn ghost" bindtap="onAlertSkip">跳过这次</button>
+      <button class="btn primary alert-main-btn" bindtap="onAlertStart">跟着歇 {{settings.rest}} 分钟</button>
+      <view class="alert-secondary">
+        <button class="btn soft sec-half" bindtap="onAlertSnooze">手头忙，5 分钟后</button>
+        <button class="btn ghost sec-half" bindtap="onAlertSkip">跳过这次</button>
+      </view>
     </view>
   </view>
 </view>
 
-<!-- 弹层 2：深林沉浸休息剧场（Apple HIG 三段式布局：顶栏 / 视觉主角 / 底部交互坞） -->
+<!-- 弹层 2：深林沉浸休息剧场（隐藏原生 TabBar + 深林顶栏，Apple HIG 三段式布局 1:1 还原网页版） -->
 <view wx:if="{{showRest}}" class="sanctuary {{theme.hasBreath ? 'has-breath' : ''}}" catchtouchmove="noop">
-  <!-- 顶部栏 -->
   <view class="sanctuary-top">
     <view class="sanctuary-pill {{audioState.playing ? 'is-on' : ''}}" bindtap="onToggleSound">
       {{audioState.icon}} {{audioState.label}}：{{audioState.playing ? '开' : '关'}}
@@ -113,20 +132,33 @@
     <view class="sanctuary-pill" bindtap="onSwapTheme">↻ 换个动作</view>
   </view>
 
-  <!-- 中部视觉主角区 -->
   <view class="sanctuary-hero">
     <view class="breath-stage" bindtap="onSwapTheme">
-      <view class="breath-halo {{theme.hasBreath ? breathSeg : ''}}"></view>
-      <pine-mascot state="rest-{{theme.id}}" size="{{theme.hasBreath ? 'compact' : 'hero'}}" breathSeg="{{theme.hasBreath ? breathSeg : ''}}" />
+      <view class="breath-halo {{theme.hasBreath ? breathSeg : ''}}" style="{{haloInlineStyle}}"></view>
+      <pine-mascot state="rest-{{theme.id}}" size="{{theme.hasBreath ? 'compact' : 'hero'}}" breathSeg="{{theme.hasBreath ? breathSeg : ''}}" dark="{{true}}" />
     </view>
 
     <view class="sanctuary-title">{{theme.name}}</view>
     <view class="sanctuary-step">{{restStep}}</view>
 
-    <!-- 闭眼养神：三色同频 4-2-6 呼吸训练波形图 -->
+    <!-- 闭眼养神：100% 网页原版 SVG 三色 4-2-6 呼吸训练波形图（零 Canvas 兼容隐患） -->
     <view wx:if="{{theme.hasBreath}}" class="breath-guide">
       <view class="breath-label {{breathSeg}}">{{breathLabel}}</view>
-      <canvas type="2d" id="breathCanvas" class="breath-canvas" />
+
+      <view class="breath-wave-box">
+        <!-- 1. 完整 4-2-6 三色底轨与 4s/6s 节点虚线 -->
+        <image class="wave-track-img" src="{{trackSvg}}" />
+        <!-- 2. 实时走过的三色高亮曲线与渐变光幕 -->
+        <view class="wave-lit-clip" style="width: {{waveClipPct}}%;">
+          <image class="wave-lit-img" src="{{litSvg}}" />
+        </view>
+        <!-- 3. 垂落引导微线 -->
+        <view class="wave-drop-line" style="left: {{orbXPct}}%; top: {{orbYPct}}%; height: {{dropHPct}}%; background: {{orbDropColor}};"></view>
+        <!-- 4. 随呼吸爬升/平停/缓降的三色呼吸光珠 -->
+        <view class="wave-orb-halo" style="left: {{orbXPct}}%; top: {{orbYPct}}%; width: {{haloSizeRpx}}rpx; height: {{haloSizeRpx}}rpx; background: {{orbHaloColor}};"></view>
+        <view class="wave-orb-core" style="left: {{orbXPct}}%; top: {{orbYPct}}%; background: {{orbCoreColor}}; box-shadow: 0 0 18rpx {{orbDropColor}};"></view>
+      </view>
+
       <view class="breath-tempo">
         <view class="tempo-seg seg-inhale {{breathSeg === 'inhale' ? 'is-on' : ''}}">
           <view class="seg-dot dot-inhale"></view>
@@ -150,7 +182,6 @@
     </view>
   </view>
 
-  <!-- 底部居中对称操作坞 -->
   <view class="sanctuary-dock">
     <view class="sanctuary-clock">{{restClock}}</view>
     <view class="sanctuary-actions">
@@ -171,19 +202,19 @@
   <view class="sanctuary-hero">
     <view class="breath-stage">
       <view class="complete-halo"></view>
-      <pine-mascot state="complete" size="hero" />
+      <pine-mascot state="complete" size="hero" dark="{{true}}" />
     </view>
-    <view class="complete-kicker">充电完成</view>
-    <view class="sanctuary-title">今天第 {{todayCount}} 次放青松完成</view>
+    <view class="complete-kicker">{{previewMode ? '休息结束画面 · 预览' : '充电完成'}}</view>
+    <view class="sanctuary-title">{{previewMode ? '精神回来啦 🌲' : '今天第 ' + todayCount + ' 次放青松完成'}}</view>
     <view class="sanctuary-step">{{completeLine}}</view>
-    <view class="complete-cones">{{coneDots}}</view>
+    <view class="complete-cones">{{coneEmojiStr}}</view>
   </view>
 
   <view class="sanctuary-dock">
-    <view class="complete-auto">{{completeCountdown}} 秒后自动开启下一轮 {{settings.work}} 分钟守护</view>
+    <view class="complete-auto">{{previewMode ? '预览模式，不影响你当前的守护计时' : completeCountdown + ' 秒后自动开启下一轮 ' + settings.work + ' 分钟守护'}}</view>
     <view class="sanctuary-actions">
-      <button class="btn sanctuary-primary" bindtap="onCompleteNext">立刻开启下一轮</button>
-      <button class="btn sanctuary-ghost" bindtap="onCompletePause">先歇会儿</button>
+      <button class="btn sanctuary-primary" bindtap="onCompleteNext">{{previewMode ? '结束预览' : '立刻开启下一轮 ' + settings.work + ' 分钟'}}</button>
+      <button wx:if="{{!previewMode}}" class="btn sanctuary-ghost" bindtap="onCompletePause">先歇会儿</button>
     </view>
   </view>
 </view>

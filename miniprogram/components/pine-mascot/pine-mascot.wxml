@@ -1,150 +1,79 @@
-<view class="pine-box size-{{size}} state-{{state}} {{breathSeg ? 'seg-' + breathSeg : ''}}">
-  <!-- 地面柔影 -->
+<view class="pine-box size-{{size}} state-{{state}} {{breathSeg ? 'seg-' + breathSeg : ''}} {{poked ? 'is-poked' : ''}} {{dark ? 'is-dark' : ''}}">
+  <!-- 地面柔影（与网页版 ellipse cx=102 cy=172 rx=48 ry=9 严格一致） -->
   <view class="pine-shadow"></view>
 
-  <!-- 落地小水花（喝口水淋雨跳跃落地同步溅起） -->
+  <!-- 落地小水花（喝口水淋雨跳跃 52% 触地瞬间同频溅起） -->
   <view class="rain-ground-splash">
     <view class="splash-ripple"></view>
-    <view class="splash-drop splash-l1"></view>
-    <view class="splash-drop splash-l2"></view>
+    <image class="splash-img splash-l1" src="{{splashL}}" />
+    <image class="splash-img splash-l2" src="{{splashL}}" />
     <view class="splash-dot splash-l3"></view>
-    <view class="splash-drop splash-r1"></view>
-    <view class="splash-drop splash-r2"></view>
+    <image class="splash-img splash-r1" src="{{splashR}}" />
+    <image class="splash-img splash-r2" src="{{splashR}}" />
     <view class="splash-dot splash-r3"></view>
   </view>
 
-  <!-- 小红帽小树伙伴（待机/工作/开会陪伴） -->
-  <view class="pine-baby">
-    <view class="baby-trunk"></view>
-    <view class="baby-body"></view>
-    <view class="baby-hat"></view>
-    <view class="baby-eye baby-eye-l"></view>
-    <view class="baby-eye baby-eye-r"></view>
-    <view class="baby-blush baby-blush-l"></view>
-    <view class="baby-blush baby-blush-r"></view>
-    <view class="baby-smile"></view>
-  </view>
+  <!-- 小红帽小树伙伴（100% 网页原版 SVG 矢量） -->
+  <image class="svg-layer pine-baby" src="{{svgs.baby}}" />
 
-  <!-- 主角松松 -->
-  <view class="pine-whole">
-    <!-- 左右小脚 -->
-    <view class="pine-foot pine-foot-l"></view>
-    <view class="pine-foot pine-foot-r"></view>
+  <!-- 主角松松（全部共享 200x200 网页原版 SVG 坐标系，100% 像素级一致） -->
+  <view class="svg-layer pine-whole">
+    <image class="svg-layer pine-foot-l" src="{{svgs.footL}}" />
+    <image class="svg-layer pine-foot-r" src="{{svgs.footR}}" />
 
     <!-- 常规小树枝手臂 -->
-    <view class="pine-arm pine-arm-l">
-      <view class="arm-twig arm-twig-a"></view>
-      <view class="arm-twig arm-twig-b"></view>
-    </view>
-    <view class="pine-arm pine-arm-r">
-      <view class="arm-twig arm-twig-a"></view>
-      <view class="arm-twig arm-twig-b"></view>
-    </view>
+    <image class="svg-layer pine-arm pine-arm-l" src="{{svgs.armL}}" />
+    <image class="svg-layer pine-arm pine-arm-r" src="{{svgs.armR}}" />
 
     <!-- 伸懒腰专属弯曲握拳手臂 -->
-    <view class="pine-stretch-arm pine-stretch-l">
-      <view class="stretch-fist"></view>
-    </view>
-    <view class="pine-stretch-arm pine-stretch-r">
-      <view class="stretch-fist"></view>
-    </view>
+    <image class="svg-layer pine-stretch-arm pine-stretch-l" src="{{svgs.stretchArmL}}" />
+    <image class="svg-layer pine-stretch-arm pine-stretch-r" src="{{svgs.stretchArmR}}" />
 
-    <!-- 蓬松三层云朵松树冠 -->
-    <view class="pine-crown">
-      <view class="crown-tier crown-top"></view>
-      <view class="crown-tier crown-mid"></view>
-      <view class="crown-tier crown-bot"></view>
+    <!-- 蓬松三层云朵松树冠 + 表情层 -->
+    <view class="svg-layer pine-crown">
+      <image class="svg-layer" src="{{svgs.crownBody}}" />
 
-      <!-- 腮红 -->
-      <view class="pine-blush blush-l"></view>
-      <view class="pine-blush blush-r"></view>
-
-      <!-- 表情 A：清澈睁眼 -->
-      <view class="pine-eyes-open">
-        <view class="eye-dot eye-l"><view class="eye-shine"></view></view>
-        <view class="eye-dot eye-r"><view class="eye-shine"></view></view>
+      <!-- 4 套眼睛表情 -->
+      <image class="svg-layer pine-eyes-open" src="{{svgs.eyesOpen}}" />
+      <image class="svg-layer pine-eyes-happy" src="{{svgs.eyesHappy}}" />
+      <image class="svg-layer pine-eyes-sleep" src="{{svgs.eyesSleep}}" />
+      <view class="svg-layer pine-eyes-yawn">
+        <image class="svg-layer yawn-brows" src="{{svgs.yawnBrows}}" />
+        <image class="svg-layer" src="{{svgs.yawnLids}}" />
       </view>
 
-      <!-- 表情 B：开心月牙眼 -->
-      <view class="pine-eyes-happy">
-        <view class="eye-arc eye-arc-l"></view>
-        <view class="eye-arc eye-arc-r"></view>
-      </view>
+      <!-- 3 套嘴巴表情 -->
+      <image class="svg-layer pine-mouth-smile" src="{{svgs.mouthSmile}}" />
+      <image class="svg-layer pine-mouth-laugh" src="{{svgs.mouthLaugh}}" />
+      <image class="svg-layer pine-mouth-yawn" src="{{svgs.mouthYawn}}" />
 
-      <!-- 表情 C：安静闭眼 / 打盹 -->
-      <view class="pine-eyes-sleep">
-        <view class="eye-sleep eye-sleep-l"></view>
-        <view class="eye-sleep eye-sleep-r"></view>
-      </view>
-
-      <!-- 表情 D：伸懒腰打呵欠眯眼+挑眉 -->
-      <view class="pine-eyes-yawn">
-        <view class="yawn-brows">
-          <view class="yawn-brow brow-l"></view>
-          <view class="yawn-brow brow-r"></view>
-        </view>
-        <view class="yawn-lid lid-l"></view>
-        <view class="yawn-lid lid-r"></view>
-      </view>
-
-      <!-- 嘴巴 A：温柔微笑 -->
-      <view class="pine-mouth-smile"></view>
-
-      <!-- 嘴巴 B：开心张嘴大笑（喝口水淋雨） -->
-      <view class="pine-mouth-laugh">
-        <view class="laugh-tongue"></view>
-      </view>
-
-      <!-- 嘴巴 C：打呵欠大张嘴（伸个懒腰动态张合） -->
-      <view class="pine-mouth-yawn">
-        <view class="yawn-tongue"></view>
-      </view>
-
-      <!-- 头顶小嫩芽（临近提醒） -->
-      <view class="pine-prop-sprout">
-        <view class="sprout-leaf sprout-l"></view>
-        <view class="sprout-leaf sprout-r"></view>
-      </view>
-
-      <!-- 头顶微溅星点（喝口水淋雨） -->
-      <view class="crown-sparks">
-        <view class="spark sp-1"></view>
-        <view class="spark sp-2"></view>
-        <view class="spark sp-3"></view>
-        <view class="spark sp-4"></view>
-      </view>
+      <!-- 头顶嫩芽 & 微溅水花星点 -->
+      <image class="svg-layer pine-prop-sprout" src="{{svgs.sprout}}" />
+      <image class="svg-layer crown-sparks" src="{{svgs.sparks}}" />
     </view>
   </view>
 
   <!-- 道具：喝口水的小雨云与斜落雨滴 -->
-  <view class="pine-prop-rain">
-    <view class="rain-cloud">
-      <view class="rc-puff rc-p1"></view>
-      <view class="rc-puff rc-p2"></view>
-      <view class="rc-puff rc-p3"></view>
-      <view class="rc-base"></view>
-    </view>
-    <view class="rain-drop rd-1"></view>
-    <view class="rain-drop rd-2"></view>
-    <view class="rain-drop rd-3"></view>
-    <view class="rain-drop rd-4"></view>
-    <view class="rain-drop rd-5"></view>
-    <view class="rain-drop rd-6"></view>
-    <view class="rain-drop rd-7"></view>
-    <view class="rain-drop rd-8"></view>
-    <view class="rain-drop rd-9"></view>
+  <view class="svg-layer pine-prop-rain">
+    <image class="svg-layer rain-cloud" src="{{svgs.rainCloud}}" />
+    <image class="rain-drop rd-1" src="{{svgs.teardrop}}" />
+    <image class="rain-drop rd-2" src="{{svgs.teardrop}}" />
+    <image class="rain-drop rd-3" src="{{svgs.teardrop}}" />
+    <image class="rain-drop rd-4" src="{{svgs.teardrop}}" />
+    <image class="rain-drop rd-5" src="{{svgs.teardrop}}" />
+    <image class="rain-drop rd-6" src="{{svgs.teardrop}}" />
+    <image class="rain-drop rd-7" src="{{svgs.teardrop}}" />
+    <image class="rain-drop rd-8" src="{{svgs.teardrop}}" />
+    <image class="rain-drop rd-9" src="{{svgs.teardrop}}" />
   </view>
 
   <!-- 道具：看远处小白云 -->
-  <view class="pine-prop-cloud">
-    <view class="fc-puff fc-p1"></view>
-    <view class="fc-puff fc-p2"></view>
-    <view class="fc-base"></view>
-  </view>
+  <image class="svg-layer pine-prop-cloud" src="{{svgs.farCloud}}" />
 
-  <!-- 道具：开会打盹 zzz -->
+  <!-- 道具：开会静音徽章 + zzz -->
+  <image class="svg-layer pine-prop-mute" src="{{svgs.muteBadge}}" />
   <view class="pine-prop-zzz">
     <text class="zzz zzz-1">z</text>
-    <text class="zzz zzz-2">Z</text>
+    <text class="zzz zzz-2">z</text>
   </view>
 </view>

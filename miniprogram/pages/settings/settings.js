@@ -1,9 +1,11 @@
 const guard = require('../../core/engine');
 const store = require('../../core/store');
 const audio = require('../../core/audio');
+const { UI_SVGS } = require('../../core/svg-assets');
 
 Page({
   data: {
+    uiSvgs: UI_SVGS,
     settings: { work: 25, rest: 5, vibrate: true, keepScreenOn: false, soundScene: 'birds', ambientVol: 60 },
     audioState: audio.getState(),
     clearArmed: false,
@@ -16,6 +18,7 @@ Page({
   },
 
   onShow() {
+    wx.showTabBar({ animation: false, fail() {} });
     const s = Object.assign({}, guard.engine.settings);
     audio.init(s.soundScene, s.ambientVol);
     this.setData({ settings: s, audioState: audio.getState(), clearArmed: false });
@@ -48,13 +51,21 @@ Page({
     this.setData({ settings: Object.assign({}, guard.engine.settings) });
   },
 
+  onSelectPreset(event) {
+    const work = Number(event.currentTarget.dataset.work);
+    const rest = Number(event.currentTarget.dataset.rest);
+    guard.applySettings({ work, rest });
+    this.setData({ settings: Object.assign({}, guard.engine.settings) });
+    wx.showToast({ title: `已切换节奏：每 ${work} 分钟休息 ${rest} 分钟`, icon: 'none' });
+  },
+
   onStep(event) {
     const { field, delta } = event.currentTarget.dataset;
     const limits = field === 'work' ? [1, 120] : [1, 30];
     const next = store.clampInt(guard.engine.settings[field] + Number(delta), limits[0], limits[1], guard.engine.settings[field]);
     guard.applySettings({ [field]: next });
     this.setData({ settings: Object.assign({}, guard.engine.settings) });
-    wx.showToast({ title: '下一轮守护开始生效', icon: 'none', duration: 1200 });
+    wx.showToast({ title: '节奏已更新，下一轮生效', icon: 'none', duration: 1200 });
   },
 
   onSwitch(event) {
@@ -66,10 +77,18 @@ Page({
     }
   },
 
+  onPreviewAlert() {
+    const app = getApp();
+    if (app && app.globalData) {
+      app.globalData.triggerPreviewAlert = true;
+    }
+    wx.switchTab({ url: '/pages/index/index' });
+  },
+
   onClear() {
     if (!this.data.clearArmed) {
       this.setData({ clearArmed: true });
-      this.armTimer = setTimeout(() => this.setData({ clearArmed: false }), 3000);
+      this.armTimer = setTimeout(() => this.setData({ clearArmed: false }), 3500);
       return;
     }
     if (this.armTimer) clearTimeout(this.armTimer);

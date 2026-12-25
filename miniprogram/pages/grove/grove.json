@@ -1,3 +1,6 @@
 {
-  "navigationBarTitleText": "松林小记"
+  "navigationBarTitleText": "松林小记",
+  "usingComponents": {
+    "pine-mascot": "/components/pine-mascot/pine-mascot"
+  }
 }

@@ -1,29 +1,37 @@
-<image class="scene-bg" src="/assets/scene.png" mode="aspectFill" />
+<view class="ambient-bg">
+  <view class="orb orb-1"></view>
+  <view class="orb orb-2"></view>
+  <image class="horizon-img" src="{{uiSvgs.horizon}}" mode="scaleToFill" />
+</view>
 
 <view class="page-shell">
+  <!-- 本周松林小记（与网页版 7 日圆角徽章网格 1:1 对齐） -->
   <view class="glass-card grove-card">
-    <view class="grove-title">本周松林小记</view>
-    <view class="grove-note">不考核你工作了多久，只替你珍藏好好照顾自己的每一次</view>
+    <view class="grove-kicker">本周松林小记（只记你好好休息的次数）</view>
 
-    <view class="grove-summary">
-      <view class="grove-num">{{weekTotal}}</view>
-      <view class="grove-num-label">本周放青松次数</view>
-      <view class="grove-warm">{{warmNote}}</view>
-    </view>
+    <view class="grove-summary-box">
+      <view class="grove-summary-top">
+        <text class="grove-summary-num">本周已放青松 {{weekTotal}} 次</text>
+        <text class="grove-warm-note">{{warmNote}}</text>
+      </view>
 
-    <view class="grove-days">
-      <view wx:for="{{days}}" wx:key="key" class="grove-day {{item.isToday ? 'is-today' : ''}}">
-        <view class="day-cones">{{item.cones}}</view>
-        <view class="day-count">{{item.count > 0 ? item.count + ' 次' : '—'}}</view>
-        <view class="day-label">{{item.label}}</view>
+      <view class="grove-week">
+        <view wx:for="{{days}}" wx:key="key" class="grove-day {{item.isToday ? 'is-today' : ''}}">
+          <view class="grove-badge {{item.count > 0 ? 'has-rest' : ''}}">
+            {{item.count > 0 ? item.count : '·'}}
+          </view>
+          <text class="grove-day-lbl">{{item.label}}</text>
+        </view>
       </view>
     </view>
   </view>
 
+  <!-- 动态松松陪伴卡 -->
   <view class="glass-card grove-hero">
-    <image class="grove-chill" src="/assets/chill.png" mode="aspectFit" />
+    <pine-mascot state="idle" size="compact" />
     <view class="grove-hero-text">歇一歇，不耽误赶路 🌲</view>
+    <view class="grove-hero-sub">不考核你工作了多久，只替你珍藏照顾自己的每一次</view>
   </view>
 
-  <view class="author-line">作者：熊杰</view>
+  <view class="author-line">放青松 2.0 · 数据仅保存在本机 · 作者：熊杰</view>
 </view>

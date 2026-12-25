@@ -1,4 +1,8 @@
-<image class="scene-bg" src="/assets/scene.png" mode="aspectFill" />
+<view class="ambient-bg">
+  <view class="orb orb-1"></view>
+  <view class="orb orb-2"></view>
+  <image class="horizon-img" src="{{uiSvgs.horizon}}" mode="scaleToFill" />
+</view>
 
 <view class="page-shell">
   <!-- 大自然冥想背景音 -->
@@ -33,14 +37,31 @@
     </view>
   </view>
 
-  <!-- 守护节奏 -->
+  <!-- 提醒节奏（含网页版同款 3 组预设卡片 + 自定义调节） -->
   <view class="glass-card set-card">
-    <view class="set-title">守护节奏</view>
+    <view class="set-title">提醒节奏</view>
+    <view class="scene-row preset-row">
+      <view class="scene-btn {{settings.work === 25 && settings.rest === 5 ? 'is-on' : ''}}"
+        data-work="25" data-rest="5" bindtap="onSelectPreset">
+        <text class="scene-name">25 / 5</text>
+        <text class="scene-sub">经典节律</text>
+      </view>
+      <view class="scene-btn {{settings.work === 45 && settings.rest === 8 ? 'is-on' : ''}}"
+        data-work="45" data-rest="8" bindtap="onSelectPreset">
+        <text class="scene-name">45 / 8</text>
+        <text class="scene-sub">深度心流</text>
+      </view>
+      <view class="scene-btn {{settings.work === 15 && settings.rest === 3 ? 'is-on' : ''}}"
+        data-work="15" data-rest="3" bindtap="onSelectPreset">
+        <text class="scene-name">15 / 3</text>
+        <text class="scene-sub">轻快启动</text>
+      </view>
+    </view>
 
     <view class="set-row">
       <view class="set-label">
-        <text>专注时长</text>
-        <text class="set-hint">每轮守护多少分钟后提醒休息</text>
+        <text>间隔（分）</text>
+        <text class="set-hint">每轮守护多久提醒休息</text>
       </view>
       <view class="stepper">
         <view class="step-btn" data-field="work" data-delta="-5" bindtap="onStep">−</view>
@@ -51,7 +72,7 @@
 
     <view class="set-row">
       <view class="set-label">
-        <text>休息时长</text>
+        <text>休息（分）</text>
         <text class="set-hint">跟着松松放松多久</text>
       </view>
       <view class="stepper">
@@ -60,6 +81,11 @@
         <view class="step-btn" data-field="rest" data-delta="1" bindtap="onStep">＋</view>
       </view>
     </view>
+  </view>
+
+  <!-- 提醒偏好与预览 -->
+  <view class="glass-card set-card">
+    <view class="set-title">提醒偏好</view>
 
     <view class="set-row">
       <view class="set-label">
@@ -72,22 +98,21 @@
     <view class="set-row">
       <view class="set-label">
         <text>守护时屏幕常亮</text>
-        <text class="set-hint">挂在桌面当小钟时不熄屏</text>
+        <text class="set-hint">放桌边当小钟时不熄屏</text>
       </view>
       <switch checked="{{settings.keepScreenOn}}" color="#316f4c" data-field="keepScreenOn" bindchange="onSwitch" />
     </view>
-  </view>
 
-  <view class="glass-card set-card">
-    <view class="set-title">数据与隐私</view>
-    <view class="about-text">无需登录，所有数据只保存在这台手机本地，不上传任何服务器。我们只记录你好好休息的次数，不考核工作时长。</view>
-    <button class="btn soft danger-btn" bindtap="onClear">{{clearArmed ? '再点一次确认清空' : '清空松林小记'}}</button>
+    <view class="settings-foot">
+      <button class="btn soft" bindtap="onPreviewAlert">预览休息提醒</button>
+      <button class="btn {{clearArmed ? 'danger-btn' : 'ghost'}}" bindtap="onClear">{{clearArmed ? '再次点击确认清空' : '清空小记'}}</button>
+    </view>
   </view>
 
   <view class="glass-card set-card about-card">
     <image class="about-icon" src="/assets/app-icon.png" mode="aspectFit" />
     <view class="about-name">放青松 2.0</view>
     <view class="about-slogan">专注的节奏，从学会停下来开始</view>
-    <view class="author-line">作者：熊杰</view>
+    <view class="author-line">数据仅保存在本机 · 作者：熊杰</view>
   </view>
 </view>
