@@ -1,903 +1,2339 @@
 (() => {
   'use strict';
 
-  const KEY = 'fangqingsong.v1';
+  const STORAGE_KEY = 'fangqingsong.v2';
+  const CIRCUMFERENCE = 2 * Math.PI * 92; // r=92 -> ~578.05
+
+  // 6 个零决策成本休息微动作（带专属微引导步骤与结束鼓励语）
   const THEMES = [
-    { id: 'stretch', name: '伸个懒腰', cue: '放下鼠标，站起来伸个懒腰' },
-    { id: 'water', name: '喝口水', cue: '起身接杯水，小口慢慢喝' },
-    { id: 'far', name: '看远处', cue: '望向窗外最远的地方，让眼睛歇 20 秒' },
-    { id: 'shoulder', name: '转转肩颈', cue: '肩膀慢慢向后画圈，脖子左右轻转' },
-    { id: 'eye', name: '闭眼养神', cue: '闭上眼，掌心搓热轻轻敷在眼上' },
-    { id: 'walk', name: '走两步', cue: '离开座位走一小圈，看看窗外的松树' },
+    {
+      id: 'stretch',
+      name: '伸个懒腰',
+      cue: '放下鼠标，站起来把双臂高高举过头顶',
+      doneLine: '背脊舒展开了，僵硬的肩膀轻轻松松',
+      steps: [
+        '放下鼠标，双脚踩稳地面慢慢站起来',
+        '十指交叉举过头顶，像刚醒来一样舒展背部',
+        '缓缓放下双臂，把肩膀自然沉下来',
+      ],
+    },
+    {
+      id: 'water',
+      name: '喝口水',
+      cue: '起身接杯温水，小口慢慢喝润润喉咙',
+      doneLine: '补足了水分，整个人都清爽起来啦',
+      steps: [
+        '拿起身边的杯子，没有水就起身去接一杯',
+        '小口慢慢喝两口温水，感受喉咙放松下来',
+        '趁站着顺便活动一下脚踝再坐回工位',
+      ],
+    },
+    {
+      id: 'far',
+      name: '看远处',
+      cue: '望向窗外最远的地方，给眼睛 20 秒彻底松绑',
+      doneLine: '眼睛脱离屏幕歇了一会儿，看字更清亮啦',
+      hasEyeTimer: true,
+      steps: [
+        '把视线从屏幕移开，望向窗外最远的建筑或树梢',
+        '保持远眺并轻轻眨几次眼，让睫状肌彻底松开',
+        '太棒了，让视线在远处再多停留一会儿吧',
+      ],
+    },
+    {
+      id: 'shoulder',
+      name: '转转肩颈',
+      cue: '双肩慢慢向后画大圈，脖子轻柔左右舒展',
+      doneLine: '肩颈松软了不少，把紧绷都甩掉啦',
+      steps: [
+        '双肩向上轻轻耸起，再慢慢向后画圆沉下去',
+        '下巴微收，头轻轻倒向左侧，感受右颈拉伸',
+        '换另一侧轻柔拉伸，动作慢一点，不用用力',
+      ],
+    },
+    {
+      id: 'eye',
+      name: '闭眼养神',
+      cue: '轻轻闭上眼，跟着呼吸光环把紧绷吐出去',
+      doneLine: '呼吸慢下来了，眼睛和大脑都轻盈了不少',
+      hasBreath: true,
+      steps: [
+        '把掌心搓热，轻轻虚盖在闭上的眼睛上',
+        '跟着三色波形：薄荷青吸气 · 暖金屏息 · 湖蓝呼气',
+        '什么都不用想，这几分钟只属于你自己',
+      ],
+    },
+    {
+      id: 'walk',
+      name: '走两步',
+      cue: '离开工位慢走一小圈，让久坐的腰背透透气',
+      doneLine: '活动开筋骨，血气通畅精神满格',
+      steps: [
+        '离开椅子，在屋里或走廊慢悠悠走上一小圈',
+        '走的时候顺手甩甩手腕，别低头看手机哦',
+        '顺路看看窗外天色，再神清气爽地回来',
+      ],
+    },
   ];
-  const DEFAULT_SETTINGS = { work: 25, short: 5, long: 15, cycle: 4, notify: true, sound: false, autoBreak: false };
 
-  const el = {};
-  ['clock', 'status-dot', 'status-text', 'rhythm', 'pause-note', 'round', 'btn-primary', 'btn-pause',
-    'buddy-wrap', 'dial-arc', 'today-work', 'today-rest', 'bars-timer', 'bars-log',
-    'coverflow', 'cf-stage', 'cf-prev', 'cf-next', 'cf-name', 'cf-cue', 'cf-dots', 'btn-shuffle',
-    'day-label', 'day-prev', 'day-next', 'log-work', 'log-rest', 'log-list', 'log-empty',
-    'week-total', 'week-days', 'set-work', 'set-short', 'set-long', 'set-cycle',
-    'set-notify', 'set-sound', 'set-auto-break', 'btn-clear', 'btn-test-remind', 'btn-goto-log',
-    'overlay-break', 'break-title', 'break-cue', 'break-start', 'break-full', 'break-snooze', 'break-skip', 'break-close',
-    'break-img', 'calm-img',
-    'overlay-pause', 'pause-mode-duration', 'pause-mode-until', 'pause-body-duration', 'pause-body-until',
-    'pause-chips', 'pause-custom', 'pause-until', 'pause-resume-note', 'pause-cancel', 'pause-confirm', 'pause-close',
-    'overlay-calm', 'calm-title', 'calm-cue', 'calm-clock', 'calm-done', 'calm-exit',
-    'toast', 'storage-warning', 'tab-timer', 'tab-log', 'tab-settings', 'page-timer', 'page-log', 'page-settings',
-  ].forEach((id) => { el[id.replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = document.getElementById(id); });
+  const POKE_LINES = {
+    idle: ['点下方开启，我来替你记着歇息', '今天也别坐太久呀 🌲', '准备好了随时叫我'],
+    working: ['我在安静守着呢，专心忙你的', '肩膀悄悄沉下来一点哦', '别戳啦，快到点我就叫你放风', '记得偶尔眨眨眼 👀'],
+    nudge: ['马上就能歇一下啦，先存个档吧', '最后半分钟，准备伸懒腰~'],
+    meeting: ['嘘…我乖乖静音等你散会', '开会辛苦啦，散会记得点我回来', 'zZz…会议勿扰模式中'],
+    resting: ['再多松弛一会儿，工作跑不掉的', '点我可以换个休息动作哦'],
+  };
 
+  const DEFAULT_SETTINGS = {
+    work: 25,
+    rest: 5,
+    notify: true,
+    sound: false,
+    autoStart: false,
+    soundScene: 'birds', // 'birds' | 'insects' | 'rain'
+    ambientVol: 60,
+  };
+
+  const SOUND_SCENES = {
+    birds: { label: '晨林鸟鸣', icon: '🌲', src: './assets/audio/birds.mp3?v=14' },
+    insects: { label: '夏夜虫鸣', icon: '🌙', src: './assets/audio/insects.mp3?v=14' },
+    rain: { label: '松林细雨', icon: '🌧️', src: './assets/audio/rain.mp3?v=14' },
+  };
+
+  // ---------- 可编程分层动态「松松 Emoji」SVG 工厂 ----------
+  function createPineSVG(sizeClass = '') {
+    return `
+      <svg class="pine-emoji ${sizeClass}" viewBox="0 0 200 200" aria-hidden="true">
+        <!-- 地面柔影 -->
+        <ellipse cx="102" cy="172" rx="48" ry="9" fill="var(--pine-ground)" />
+
+        <!-- 小红帽小树伙伴（工作/待机时安静陪伴） -->
+        <g class="pine-baby" filter="url(#crayon-soft)">
+          <rect x="151" y="144" width="14" height="22" rx="5" fill="var(--pine-trunk)" transform="rotate(-14 158 155)" />
+          <path d="M158 104 C168 104 174 113 171 122 C180 126 182 140 172 148 C164 153 147 151 141 143 C135 135 139 124 146 121 C144 112 150 104 158 104 Z" fill="var(--pine-baby)" />
+          <!-- 小红帽 -->
+          <path d="M159 95 C166 93 174 99 175 107 C171 110 163 108 157 104 C155 101 156 96 159 95 Z" fill="var(--pine-hat)" />
+          <circle cx="152" cy="126" r="2.2" fill="var(--pine-face)" />
+          <circle cx="163" cy="129" r="2.2" fill="var(--pine-face)" />
+          <path d="M154.5 133 Q157 136 160 134" stroke="var(--pine-face)" stroke-width="2" fill="none" stroke-linecap="round" />
+          <circle cx="148" cy="130" r="3" fill="var(--pine-blush)" opacity="0.6" />
+          <circle cx="166" cy="133" r="3" fill="var(--pine-blush)" opacity="0.6" />
+        </g>
+
+        <!-- 主角松松 -->
+        <g class="pine-whole">
+          <!-- 左右树干小脚（走两步时交替迈腿） -->
+          <g class="pine-foot-l" filter="url(#crayon-soft)">
+            <rect x="76" y="142" width="18" height="26" rx="7" fill="var(--pine-trunk)" />
+          </g>
+          <g class="pine-foot-r" filter="url(#crayon-soft)">
+            <rect x="106" y="142" width="18" height="26" rx="7" fill="var(--pine-trunk-dark)" />
+          </g>
+
+          <!-- 左右小树枝手臂 -->
+          <g class="pine-arm-l">
+            <path d="M56 104 C40 98 30 88 22 76" stroke="var(--pine-trunk)" stroke-width="5.5" stroke-linecap="round" fill="none" />
+            <path d="M22 76 L15 72 M22 76 L20 67 M22 76 L28 70" stroke="var(--pine-trunk)" stroke-width="3.6" stroke-linecap="round" />
+          </g>
+          <g class="pine-arm-r">
+            <path d="M144 104 C160 98 170 88 178 76" stroke="var(--pine-trunk)" stroke-width="5.5" stroke-linecap="round" fill="none" />
+            <path d="M178 76 L185 72 M178 76 L180 67 M178 76 L172 70" stroke="var(--pine-trunk)" stroke-width="3.6" stroke-linecap="round" />
+          </g>
+
+          <!-- 蓬松三层云朵松树冠 -->
+          <g class="pine-crown">
+            <path
+              filter="url(#crayon-soft)"
+              d="M100 32
+                 C126 32 142 49 137 70
+                 C154 78 158 102 143 116
+                 C156 128 150 150 124 152
+                 H76
+                 C50 150 44 128 57 116
+                 C42 102 46 78 63 70
+                 C58 49 74 32 100 32 Z"
+              fill="url(#pineGrad)"
+            />
+
+            <!-- 腮红 -->
+            <ellipse cx="77" cy="86" rx="8.5" ry="5.5" fill="var(--pine-blush)" opacity="0.62" />
+            <ellipse cx="123" cy="86" rx="8.5" ry="5.5" fill="var(--pine-blush)" opacity="0.62" />
+
+            <!-- 表情 A：清澈睁眼（支持眨眼与远眺） -->
+            <g class="pine-eyes-open">
+              <circle cx="86" cy="76" r="3.8" fill="var(--pine-face)" />
+              <circle cx="114" cy="76" r="3.8" fill="var(--pine-face)" />
+              <circle cx="84.8" cy="74.6" r="1.2" fill="#ffffff" opacity="0.85" />
+              <circle cx="112.8" cy="74.6" r="1.2" fill="#ffffff" opacity="0.85" />
+            </g>
+
+            <!-- 表情 B：开心月牙眼 -->
+            <g class="pine-eyes-happy">
+              <path d="M79 78 Q86 70 93 78" stroke="var(--pine-face)" stroke-width="3.4" stroke-linecap="round" fill="none" />
+              <path d="M107 78 Q114 70 121 78" stroke="var(--pine-face)" stroke-width="3.4" stroke-linecap="round" fill="none" />
+            </g>
+
+            <!-- 表情 C：安静闭眼 / 会议打盹 -->
+            <g class="pine-eyes-sleep">
+              <path d="M79 77 Q86 83 93 77" stroke="var(--pine-face)" stroke-width="3.2" stroke-linecap="round" fill="none" />
+              <path d="M107 77 Q114 83 121 77" stroke="var(--pine-face)" stroke-width="3.2" stroke-linecap="round" fill="none" />
+            </g>
+
+            <!-- 温柔微笑 -->
+            <path d="M92 86 Q100 94 108 86" stroke="var(--pine-face)" stroke-width="3.2" stroke-linecap="round" fill="none" />
+
+            <!-- 道具：临近休息的小嫩芽 -->
+            <g class="pine-prop-sprout">
+              <path d="M100 32 Q100 20 109 16 Q106 26 100 29" fill="#8fe082" />
+              <path d="M100 32 Q99 21 90 18 Q93 27 100 29" fill="#63c778" />
+            </g>
+          </g>
+
+          <!-- 道具：喝口水（改由外部松林小雨云接雨，此处留空） -->
+        </g>
+
+        <!-- 道具：喝口水的小雨云与落雨（下雨啦，松松开心摇摆喝水） -->
+        <g class="pine-prop-rain">
+          <g class="rain-cloud">
+            <path d="M72 22 C65 22 60 17 61 11 C62 5 68 2 74 4 C78 -3 90 -5 98 0 C105 -5 119 -3 124 4 C131 3 138 8 138 14 C138 19 133 22 127 22 Z" fill="#c7e5f7" opacity="0.94" />
+            <path d="M78 20 C74 20 71 17 72 13 C73 9 78 7 82 9 C86 4 95 3 101 7 C107 4 116 5 120 10 C125 9 129 12 129 16 C129 19 126 20 122 20 Z" fill="#eef8ff" opacity="0.78" />
+          </g>
+          <g class="rain-drops" fill="#6acaf7">
+            <path class="rain-drop rd-1" d="M75 25 Q78.2 32 75 36.5 Q71.8 32 75 25 Z" />
+            <path class="rain-drop rd-2" d="M91 26 Q94.2 33 91 37.5 Q87.8 33 91 26 Z" />
+            <path class="rain-drop rd-3" d="M108 25 Q111.2 32 108 36.5 Q104.8 32 108 25 Z" />
+            <path class="rain-drop rd-4" d="M124 26 Q127.2 33 124 37.5 Q120.8 33 124 26 Z" />
+            <path class="rain-drop rd-5" d="M60 31 Q63 37.5 60 41.5 Q57 37.5 60 31 Z" />
+            <path class="rain-drop rd-6" d="M139 31 Q142 37.5 139 41.5 Q136 37.5 139 31 Z" />
+            <path class="rain-drop rd-7" d="M100 24 Q103 31 100 35 Q97 31 100 24 Z" />
+          </g>
+        </g>
+
+        <!-- 道具：看远处的小白云 -->
+        <g class="pine-prop-cloud">
+          <path d="M36 44 C36 38 42 34 47 36 C50 30 60 30 63 36 C68 35 73 39 73 44 C73 48 69 50 65 50 H43 C39 50 36 48 36 44 Z" fill="rgba(255,255,255,0.82)" />
+        </g>
+
+        <!-- 道具：开会打盹 zzz -->
+        <g class="pine-prop-zzz" fill="var(--amber)" font-weight="700">
+          <text class="zzz-1" x="142" y="54" font-size="18">z</text>
+          <text class="zzz-2" x="158" y="38" font-size="13">z</text>
+        </g>
+
+        <!-- 道具：开会静音小徽章 -->
+        <g class="pine-prop-mute">
+          <circle cx="48" cy="54" r="14" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.5" />
+          <path d="M44 50 L49 46 V62 L44 58 H41 V50 Z" fill="var(--amber)" />
+          <line x1="52" y1="50" x2="57" y2="58" stroke="var(--amber)" stroke-width="1.8" stroke-linecap="round" />
+          <line x1="57" y1="50" x2="52" y2="58" stroke="var(--amber)" stroke-width="1.8" stroke-linecap="round" />
+        </g>
+      </svg>
+    `;
+  }
+
+  // ---------- DOM 引用 ----------
+  const $ = (id) => document.getElementById(id);
+  const el = {
+    stageCard: $('stage-card'),
+    statusText: $('status-text'),
+    dialStage: $('dial-stage'),
+    dialArc: $('dial-arc'),
+    pokeBubble: $('poke-bubble'),
+    leafBurst: $('leaf-burst'),
+    mainPineMount: $('main-pine-mount'),
+    miniPineMount: $('mini-pine-mount'),
+    alertPineMount: $('alert-pine-mount'),
+    sanctuaryPineMount: $('sanctuary-pine-mount'),
+    timeMain: $('time-main'),
+    timeSub: $('time-sub'),
+    btnPrimary: $('btn-primary'),
+    btnSecondary: $('btn-secondary'),
+    btnReset: $('btn-reset'),
+    meetingDrawer: $('meeting-drawer'),
+    meetingChips: $('meeting-chips'),
+    meetingUntilRow: $('meeting-until-row'),
+    meetingUntilInput: $('meeting-until-input'),
+    meetingResumePreview: $('meeting-resume-preview'),
+    nextCueBar: $('next-cue-bar'),
+    nextCueName: $('next-cue-name'),
+    btnSwapCue: $('btn-swap-cue'),
+    btnOpenGrove: $('btn-open-grove'),
+    todayRestLabel: $('today-rest-label'),
+    coneDots: $('cone-dots'),
+    btnAmbient: $('btn-ambient'),
+    btnMini: $('btn-mini'),
+    btnSettings: $('btn-settings'),
+    miniTime: $('mini-time'),
+    miniStatus: $('mini-status'),
+    miniAction: $('mini-action'),
+    miniExpand: $('mini-expand'),
+    overlayAlert: $('overlay-alert'),
+    alertPreviewBadge: $('alert-preview-badge'),
+    alertClose: $('alert-close'),
+    alertPineSwap: $('alert-pine-swap'),
+    alertTitle: $('alert-title'),
+    alertCue: $('alert-cue'),
+    snoozeNudge: $('snooze-nudge'),
+    btnNudgeMeeting: $('btn-nudge-meeting'),
+    alertStart: $('alert-start'),
+    alertSnooze: $('alert-snooze'),
+    alertSkip: $('alert-skip'),
+    sanctuary: $('sanctuary'),
+    sanctuaryActive: $('sanctuary-active'),
+    sanctuaryComplete: $('sanctuary-complete'),
+    celebrateLeaves: $('celebrate-leaves'),
+    completePineMount: $('complete-pine-mount'),
+    completeKicker: $('complete-kicker'),
+    completeTitle: $('complete-title'),
+    completeSub: $('complete-sub'),
+    completeCones: $('complete-cones'),
+    completeAutoNote: $('complete-auto-note'),
+    completeNext: $('complete-next'),
+    completePause: $('complete-pause'),
+    sanctuaryBadge: $('sanctuary-badge'),
+    sanctuarySound: $('sanctuary-sound'),
+    sanctuarySwap: $('sanctuary-swap'),
+    sanctuaryPineBtn: $('sanctuary-pine-btn'),
+    breathHalo: $('breath-halo'),
+    sanctuaryTitle: $('sanctuary-title'),
+    sanctuaryStep: $('sanctuary-step'),
+    microGuide: $('micro-guide'),
+    microGuideLabel: $('micro-guide-label'),
+    breathWaveWrap: $('breath-wave-wrap'),
+    waveTrack: $('wave-track'),
+    waveArea: $('wave-area'),
+    waveMain: $('wave-main'),
+    waveDrop: $('wave-drop'),
+    waveOrbHalo: $('wave-orb-halo'),
+    waveOrb: $('wave-orb'),
+    breathTempo: $('breath-tempo'),
+    microTrack: $('micro-track'),
+    microFill: $('micro-fill'),
+    sanctuaryClock: $('sanctuary-clock'),
+    sanctuaryDone: $('sanctuary-done'),
+    sanctuaryMin: $('sanctuary-min'),
+    overlaySettings: $('overlay-settings'),
+    settingsClose: $('settings-close'),
+    groveWeekTotal: $('grove-week-total'),
+    groveWarmNote: $('grove-warm-note'),
+    groveWeek: $('grove-week'),
+    soundscapeRow: $('soundscape-row'),
+    btnSoundToggleSettings: $('btn-sound-toggle-settings'),
+    setAmbientVol: $('set-ambient-vol'),
+    presetRow: $('preset-row'),
+    setWork: $('set-work'),
+    setRest: $('set-rest'),
+    setNotify: $('set-notify'),
+    notifyStatus: $('notify-status'),
+    setSound: $('set-sound'),
+    btnTestChime: $('btn-test-chime'),
+    setAutostart: $('set-autostart'),
+    autostartSub: $('autostart-sub'),
+    btnPreviewAlert: $('btn-preview-alert'),
+    btnClearData: $('btn-clear-data'),
+    toast: $('toast'),
+  };
+
+  // 挂载 5 处动态松松角色
+  el.mainPineMount.innerHTML = createPineSVG();
+  el.miniPineMount.innerHTML = createPineSVG('is-small');
+  el.alertPineMount.innerHTML = createPineSVG();
+  el.sanctuaryPineMount.innerHTML = createPineSVG('is-hero');
+  el.completePineMount.innerHTML = createPineSVG('is-hero');
+
+  const pines = {
+    main: el.mainPineMount.querySelector('.pine-emoji'),
+    mini: el.miniPineMount.querySelector('.pine-emoji'),
+    alert: el.alertPineMount.querySelector('.pine-emoji'),
+    sanctuary: el.sanctuaryPineMount.querySelector('.pine-emoji'),
+    complete: el.completePineMount.querySelector('.pine-emoji'),
+  };
+  pines.complete.dataset.state = 'alert';
+
+  // ---------- 应用状态 ----------
   let settings = { ...DEFAULT_SETTINGS };
-  let history = {};
-  let logs = {};
-  let phase = 'idle';
+  let restDays = {}; // { 'YYYY-MM-DD': count }
+  let phase = 'idle'; // 'idle' | 'working' | 'meeting' | 'alert' | 'resting' | 'snoozed'
   let remaining = settings.work * 60000;
   let endsAt = 0;
-  let resumeAt = 0;
-  let pausedFrom = 'work';
-  let breakKind = 'short';
-  let testMode = false;
-  let logOffset = 0;
-  let audioCtx = null;
+  let resumeAt = 0; // 0 表示开会手动恢复
+  let meetingMode = 'manual'; // 'manual' | 'min' | 'until'
+  let meetingMinutes = 30;
+  let snoozeCount = 0;
+  let showExactSeconds = false;
+  let previewMode = false;
+  let previewRestRemaining = 0;
+  let sanctuaryStartedAt = 0;
+  let eyeChimePlayed = false;
+  let waveRafId = 0;
+  let completeCountdownTimer = null;
+  let completeSecondsLeft = 0;
+  let completeWasPreview = false;
+  let clearArmTimer = null;
   let toastTimer = null;
-  let pauseMode = 'duration';
-  let pauseMinutes = 30;
-  let storageOK = true;
-  let calmFromTest = false;
-  let calmTestRemaining = 0;
-  let cfIndex = Math.floor(Math.random() * THEMES.length);
-  let cfCards = [];
-  let cfDots = [];
+  let pokeTimer = null;
+  let swapPreviewTimer = null;
+  let swapPreviewActive = false;
 
+  // 智能挑选贴合当前时段的休息动作（零决策成本）
+  function smartInitialThemeIndex() {
+    const h = new Date().getHours();
+    if (h < 12) return Math.random() < 0.5 ? 1 : 2; // 上午：喝口水 / 看远处
+    if (h < 17) return Math.random() < 0.5 ? 0 : 3; // 下午：伸懒腰 / 转肩颈
+    return Math.random() < 0.5 ? 4 : 5; // 傍晚：闭眼养神 / 走两步
+  }
+  let themeIndex = smartInitialThemeIndex();
+
+  // ---------- 工具函数 ----------
   const pad = (n) => String(n).padStart(2, '0');
-  const dateKey = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const dateKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const todayKey = () => dateKey(new Date());
+  const currentTheme = () => THEMES[themeIndex];
 
-  function fmtClock(ms) {
-    const total = Math.max(0, Math.ceil(ms / 1000));
-    return pad(Math.floor(total / 60)) + ':' + pad(total % 60);
-  }
-
-  function fmtDur(seconds) {
-    if (seconds <= 0) return '0 分钟';
-    if (seconds < 60) return '不到 1 分钟';
-    const h = Math.floor(seconds / 3600);
-    const m = Math.round((seconds % 3600) / 60);
-    if (h > 0) return h + ' 小时' + (m > 0 ? ' ' + m + ' 分' : '');
-    return m + ' 分钟';
-  }
-
-  function fmtTime(ts) {
-    const d = new Date(ts);
-    return pad(d.getHours()) + ':' + pad(d.getMinutes());
-  }
-
-  function theme() {
-    return THEMES[cfIndex];
-  }
-
-  function rollTheme() {
-    let next = cfIndex;
-    while (next === cfIndex) next = Math.floor(Math.random() * THEMES.length);
-    setCfIndex(next);
-  }
-
-  function buildCoverflow() {
-    el.cfStage.textContent = '';
-    el.cfDots.textContent = '';
-    cfCards = [];
-    cfDots = [];
-    THEMES.forEach((t, index) => {
-      const card = document.createElement('div');
-      card.className = 'cf-card';
-      const img = document.createElement('img');
-      img.src = './assets/theme-' + t.id + '.png';
-      img.alt = t.name;
-      img.draggable = false;
-      card.appendChild(img);
-      const label = document.createElement('span');
-      label.className = 'cf-label';
-      label.textContent = t.name;
-      card.appendChild(label);
-      card.addEventListener('click', () => setCfIndex(index));
-      el.cfStage.appendChild(card);
-      cfCards.push(card);
-      const dot = document.createElement('span');
-      dot.className = 'cf-dot';
-      el.cfDots.appendChild(dot);
-      cfDots.push(dot);
-    });
-    layoutCoverflow();
-  }
-
-  function setCfIndex(index) {
-    cfIndex = (index + THEMES.length) % THEMES.length;
-    layoutCoverflow();
-  }
-
-  function layoutCoverflow() {
-    const count = THEMES.length;
-    const narrow = el.coverflow.clientWidth < 480;
-    const step = narrow ? 74 : 150;
-    cfCards.forEach((card, index) => {
-      let offset = index - cfIndex;
-      if (offset > count / 2) offset -= count;
-      if (offset < -count / 2) offset += count;
-      const abs = Math.abs(offset);
-      const x = offset * step;
-      const scale = abs === 0 ? 1 : Math.max(0.62, 0.82 - (abs - 1) * 0.12);
-      const rotate = offset === 0 ? 0 : (offset < 0 ? 38 : -38);
-      const z = 100 - abs;
-      card.style.transform = 'perspective(900px) translateX(' + x + 'px) translateZ(' + (abs === 0 ? 60 : -abs * 90) + 'px) rotateY(' + rotate + 'deg) scale(' + scale + ')';
-      card.style.zIndex = String(z);
-      card.style.opacity = abs > (narrow ? 1 : 2) ? '0' : String(1 - abs * 0.18);
-      card.style.pointerEvents = abs > (narrow ? 1 : 2) ? 'none' : 'auto';
-      card.classList.toggle('is-center', abs === 0);
-    });
-    cfDots.forEach((dot, index) => dot.classList.toggle('is-on', index === cfIndex));
-    const t = THEMES[cfIndex];
-    el.cfName.textContent = t.name;
-    el.cfCue.textContent = t.cue;
-  }
-
-  function day(key) {
-    if (!history[key]) history[key] = { work: 0, rest: 0, pomodoros: 0 };
-    return history[key];
-  }
-
-  // ---------- 存储 ----------
-
-  function save() {
-    try {
-      window.localStorage.setItem(KEY, JSON.stringify({
-        settings, history, logs,
-        runtime: { phase, remaining, endsAt, resumeAt, pausedFrom, breakKind, savedDate: todayKey() },
-      }));
-      storageOK = true;
-    } catch {
-      storageOK = false;
-    }
-    el.storageWarning.hidden = storageOK;
-  }
-
-  function load() {
-    let data = null;
-    try {
-      const raw = window.localStorage.getItem(KEY);
-      if (raw) data = JSON.parse(raw);
-    } catch {
-      storageOK = false;
-      el.storageWarning.hidden = false;
-      return;
-    }
-    if (!data || typeof data !== 'object') return;
-    if (data.settings && typeof data.settings === 'object') {
-      settings = { ...DEFAULT_SETTINGS, ...data.settings };
-      settings.work = clampInt(settings.work, 1, 180, 25);
-      settings.short = clampInt(settings.short, 1, 60, 5);
-      settings.long = clampInt(settings.long, 1, 90, 15);
-      settings.cycle = clampInt(settings.cycle, 2, 8, 4);
-    }
-    if (data.history && typeof data.history === 'object') history = data.history;
-    if (data.logs && typeof data.logs === 'object') logs = data.logs;
-    remaining = settings.work * 60000;
-    const rt = data.runtime;
-    if (!rt || rt.savedDate !== todayKey()) return;
-    breakKind = rt.breakKind === 'long' ? 'long' : 'short';
-    pausedFrom = rt.pausedFrom === 'rest' ? 'rest' : 'work';
-    const now = Date.now();
-    if (rt.phase === 'working' && Number.isFinite(rt.endsAt)) {
-      if (rt.endsAt > now) {
-        phase = 'working';
-        endsAt = rt.endsAt;
-        remaining = endsAt - now;
-        openLogIfNeeded('work', now - (settings.work * 60000 - remaining));
-      } else {
-        closeOpenLog(rt.endsAt);
-        credit('work', Math.max(0, Math.round((rt.endsAt - (now - remaining)) / 1000)));
-        enterBreakPending(false);
-      }
-    } else if (rt.phase === 'resting' && Number.isFinite(rt.endsAt)) {
-      if (rt.endsAt > now) {
-        phase = 'resting';
-        endsAt = rt.endsAt;
-        remaining = endsAt - now;
-        openLogIfNeeded('rest', now - (breakSeconds() * 1000 - remaining));
-      } else {
-        closeOpenLog(rt.endsAt);
-        credit('rest', breakSeconds());
-        finishRest(true);
-      }
-    } else if (rt.phase === 'paused' && Number.isFinite(rt.resumeAt) && Number.isFinite(rt.remaining)) {
-      remaining = Math.max(1000, rt.remaining);
-      if (rt.resumeAt > now) {
-        phase = 'paused';
-        resumeAt = rt.resumeAt;
-      } else {
-        resumeFromPause(true);
-      }
-    } else if (rt.phase === 'break' ) {
-      phase = 'break';
-    } else if (rt.phase === 'snoozed' && Number.isFinite(rt.resumeAt)) {
-      if (rt.resumeAt > now) {
-        phase = 'snoozed';
-        resumeAt = rt.resumeAt;
-      } else {
-        enterBreakPending(false);
-      }
-    }
-  }
-
-  function clampInt(value, min, max, fallback) {
-    const n = Math.round(Number(value));
+  function clampInt(v, min, max, fallback) {
+    const n = Math.round(Number(v));
     if (!Number.isFinite(n)) return fallback;
     return Math.min(max, Math.max(min, n));
   }
 
-  // ---------- 记录 ----------
-
-  function credit(kind, seconds) {
-    if (seconds <= 0) return;
-    const d = day(todayKey());
-    d[kind] += seconds;
+  function fmtClock(ms) {
+    const sec = Math.max(0, Math.ceil(ms / 1000));
+    return `${pad(Math.floor(sec / 60))}:${pad(sec % 60)}`;
   }
 
-  function openLogIfNeeded(kind, startTs) {
-    const key = todayKey();
-    if (!logs[key]) logs[key] = [];
-    const list = logs[key];
-    const last = list[list.length - 1];
-    if (last && last.open && last.kind === kind) return;
-    if (last && last.open) last.end = startTs;
-    list.push({ kind, start: startTs, end: 0, open: true });
+  function fmtTimeOfDay(ts) {
+    const d = new Date(ts);
+    return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
   }
 
-  function closeOpenLog(endTs) {
-    const list = logs[todayKey()];
-    if (!list) return;
-    const last = list[list.length - 1];
-    if (last && last.open) {
-      last.end = Math.max(last.start, endTs);
-      delete last.open;
+  function fmtResumeLabel(ts) {
+    if (!ts) return '散会后手动恢复';
+    const d = new Date(ts);
+    const dayWord = dateKey(d) === todayKey() ? '今天' : '明天';
+    return `${dayWord} ${fmtTimeOfDay(ts)} 自动恢复`;
+  }
+
+  function updateDaytimeTheme() {
+    const h = new Date().getHours();
+    document.documentElement.dataset.daytime = h >= 16 && h < 19 ? 'dusk' : 'day';
+  }
+
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.toast.classList.remove('is-show'), 2600);
+  }
+
+  // ---------- 持久化 ----------
+  function save() {
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          settings,
+          restDays,
+          themeIndex,
+          runtime: {
+            phase,
+            remaining,
+            endsAt,
+            resumeAt,
+            meetingMode,
+            meetingMinutes,
+            snoozeCount,
+            savedDate: todayKey(),
+          },
+        })
+      );
+    } catch {
+      /* 隐私模式静默忽略 */
     }
   }
 
-  function settleWork(now) {
-    if (phase !== 'working') return;
-    const left = Math.max(0, endsAt - now);
-    const used = Math.round((remaining - left) / 1000);
-    if (used > 0) credit('work', used);
-    closeOpenLog(Math.min(now, endsAt));
-    remaining = left;
-  }
-
-  function settleRest(now) {
-    if (phase !== 'resting') return;
-    const left = Math.max(0, endsAt - now);
-    const used = Math.round((remaining - left) / 1000);
-    if (used > 0) credit('rest', used);
-    closeOpenLog(Math.min(now, endsAt));
-    remaining = left;
-  }
-
-  function breakSeconds() {
-    return (breakKind === 'long' ? settings.long : settings.short) * 60;
-  }
-
-  // ---------- 状态流转 ----------
-
-  function startWork() {
-    const now = Date.now();
-    if (phase === 'working') return;
-    if (phase === 'idle' || phase === 'break' || phase === 'snoozed') {
+  function load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (data.settings) {
+        settings = { ...DEFAULT_SETTINGS, ...data.settings };
+        settings.work = clampInt(settings.work, 1, 120, 25);
+        settings.rest = clampInt(settings.rest, 1, 30, 5);
+        settings.ambientVol = clampInt(settings.ambientVol, 10, 100, 60);
+        if (!SOUND_SCENES[settings.soundScene]) settings.soundScene = 'birds';
+      }
+      if (data.restDays && typeof data.restDays === 'object') restDays = data.restDays;
+      if (Number.isInteger(data.themeIndex) && data.themeIndex >= 0 && data.themeIndex < THEMES.length) {
+        themeIndex = data.themeIndex;
+      }
       remaining = settings.work * 60000;
+
+      const rt = data.runtime;
+      if (!rt || rt.savedDate !== todayKey()) return;
+      meetingMode = rt.meetingMode || 'manual';
+      meetingMinutes = clampInt(rt.meetingMinutes, 5, 240, 30);
+      snoozeCount = clampInt(rt.snoozeCount, 0, 10, 0);
+
+      const now = Date.now();
+      if (rt.phase === 'working' && Number.isFinite(rt.endsAt)) {
+        if (rt.endsAt > now) {
+          phase = 'working';
+          endsAt = rt.endsAt;
+          remaining = endsAt - now;
+        } else {
+          enterAlert(false);
+        }
+      } else if (rt.phase === 'resting' && Number.isFinite(rt.endsAt)) {
+        if (rt.endsAt > now) {
+          phase = 'resting';
+          endsAt = rt.endsAt;
+          remaining = endsAt - now;
+        } else {
+          completeRest(true);
+        }
+      } else if (rt.phase === 'meeting') {
+        remaining = Math.max(1000, Number.isFinite(rt.remaining) ? rt.remaining : settings.work * 60000);
+        if (rt.resumeAt > 0 && rt.resumeAt <= now) {
+          resumeFromMeeting(true);
+        } else {
+          phase = 'meeting';
+          resumeAt = rt.resumeAt || 0;
+        }
+      } else if (rt.phase === 'snoozed' && Number.isFinite(rt.resumeAt)) {
+        if (rt.resumeAt > now) {
+          phase = 'snoozed';
+          resumeAt = rt.resumeAt;
+        } else {
+          enterAlert(false);
+        }
+      } else if (rt.phase === 'alert') {
+        phase = 'alert';
+        remaining = settings.rest * 60000;
+      }
+    } catch {
+      /* 忽略损坏数据 */
     }
+  }
+
+  // ---------- 大自然真实实录音频引擎（优先播纯净高通降噪实录 MP3，缺失时自动降级 Web Audio） ----------
+  let audioCtx = null;
+  let natureEngine = null;
+  let activeAudio = null;
+  let activeAudioFade = null;
+  let engineSeq = 0;
+  let windOn = false;
+
+  function getTargetAudioVol() {
+    return Math.min(1, Math.max(0.05, (settings.ambientVol / 100) * 0.85));
+  }
+
+  function cancelAudioFade() {
+    if (activeAudioFade) {
+      cancelAnimationFrame(activeAudioFade);
+      activeAudioFade = null;
+    }
+  }
+
+  function fadeAudioElement(audio, fromVol, toVol, durationMs, onDone) {
+    cancelAudioFade();
+    const start = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - start) / durationMs);
+      const v = fromVol + (toVol - fromVol) * p;
+      try { audio.volume = Math.min(1, Math.max(0, v)); } catch {}
+      if (p < 1) {
+        activeAudioFade = requestAnimationFrame(step);
+      } else {
+        activeAudioFade = null;
+        if (onDone) onDone();
+      }
+    };
+    activeAudioFade = requestAnimationFrame(step);
+  }
+
+  async function ensureAudioAsync() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') {
+      try { await audioCtx.resume(); } catch {}
+    }
+    return audioCtx;
+  }
+
+  function ensureAudio() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+
+  function playChime(force = false) {
+    if (!force && !settings.sound) return;
+    try {
+      const ctx = ensureAudio();
+      const note = (freq, delay, dur) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        const t = ctx.currentTime + delay;
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.11, t + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.05);
+      };
+      note(528, 0, 0.7);
+      note(660, 0.22, 0.9);
+    } catch {
+      /* 无音频环境静默 */
+    }
+  }
+
+  // 休息结束专属提示音：柔和上扬的森林风铃四音琶音（C5 -> E5 -> G5 -> C6）
+  function playCompleteChime() {
+    try {
+      const ctx = ensureAudio();
+      const notes = [
+        { f: 523.25, t: 0, d: 1.0, g: 0.09 },
+        { f: 659.25, t: 0.16, d: 1.05, g: 0.095 },
+        { f: 783.99, t: 0.32, d: 1.15, g: 0.1 },
+        { f: 1046.5, t: 0.5, d: 1.55, g: 0.105 },
+      ];
+      notes.forEach(({ f, t, d, g }) => {
+        const osc = ctx.createOscillator();
+        const overtone = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const overGain = ctx.createGain();
+        osc.type = 'sine';
+        overtone.type = 'triangle';
+        osc.frequency.value = f;
+        overtone.frequency.value = f * 2;
+        const t0 = ctx.currentTime + t;
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(g, t0 + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+        overGain.gain.setValueAtTime(0.0001, t0);
+        overGain.gain.exponentialRampToValueAtTime(g * 0.2, t0 + 0.02);
+        overGain.gain.exponentialRampToValueAtTime(0.0001, t0 + d * 0.55);
+        osc.connect(gain).connect(ctx.destination);
+        overtone.connect(overGain).connect(ctx.destination);
+        osc.start(t0);
+        overtone.start(t0);
+        osc.stop(t0 + d + 0.06);
+        overtone.stop(t0 + d + 0.06);
+      });
+    } catch {
+      /* 静默降级 */
+    }
+  }
+
+  // 生成无缝循环的丝绒布朗噪（-6dB/oct 自然衰减，零“电视雪花”高频刺耳底噪）
+  function createVelvetNoiseBuffer(ctx, type = 'brown', seconds = 6) {
+    const size = ctx.sampleRate * seconds;
+    const buffer = ctx.createBuffer(2, size, ctx.sampleRate);
+    const fadeLen = Math.floor(ctx.sampleRate * 0.4);
+
+    for (let ch = 0; ch < 2; ch++) {
+      const out = buffer.getChannelData(ch);
+      if (type === 'brown') {
+        let last = 0;
+        for (let i = 0; i < size; i++) {
+          const w = Math.random() * 2 - 1;
+          last = (last + 0.022 * w) / 1.022;
+          out[i] = last * 1.45;
+        }
+      } else {
+        // 极柔粉红噪（仅用于极低电平细雨质感）
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < size; i++) {
+          const w = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + w * 0.0555179;
+          b1 = 0.99332 * b1 + w * 0.0750759;
+          b2 = 0.96900 * b2 + w * 0.1538520;
+          b3 = 0.86650 * b3 + w * 0.3104856;
+          b4 = 0.55000 * b4 + w * 0.5329522;
+          b5 = -0.7616 * b5 - w * 0.0168980;
+          out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.055;
+          b6 = w * 0.115926;
+        }
+      }
+      // 首尾 0.4s 等功率交叉淡变，彻底消除循环咔哒声
+      for (let i = 0; i < fadeLen; i++) {
+        const t = i / fadeLen;
+        out[i] = out[i] * t + out[size - fadeLen + i] * (1 - t);
+      }
+    }
+    return buffer;
+  }
+
+  // 创建 24dB/oct 双级丝滑低通滤波器（彻底滤除刺耳高频嘶声）
+  function createWarmFilterChain(ctx, cutoffHz, highpassHz = 55) {
+    const hp = ctx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = highpassHz;
+
+    const lp1 = ctx.createBiquadFilter();
+    lp1.type = 'lowpass';
+    lp1.frequency.value = cutoffHz;
+    lp1.Q.value = 0.5;
+
+    const lp2 = ctx.createBiquadFilter();
+    lp2.type = 'lowpass';
+    lp2.frequency.value = cutoffHz * 1.15;
+    lp2.Q.value = 0.5;
+
+    hp.connect(lp1).connect(lp2);
+    return { input: hp, output: lp2, lp1, lp2 };
+  }
+
+  // 🌲 柔和林间鸟鸣（木笛般清润圆润，经温润低通与双声道混响，绝不刺耳）
+  function triggerBirdCall(ctx, dest) {
+    const now = ctx.currentTime + 0.04;
+    const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+    const toneLp = ctx.createBiquadFilter();
+    toneLp.type = 'lowpass';
+    toneLp.frequency.value = 2600;
+    toneLp.Q.value = 0.6;
+
+    if (pan) {
+      pan.pan.value = Math.random() * 1.3 - 0.65;
+      toneLp.connect(pan).connect(dest);
+    } else {
+      toneLp.connect(dest);
+    }
+
+    const kind = Math.random();
+    if (kind < 0.45) {
+      // 清润山雀二~三连轻啼（温润中高频 1550-2150Hz）
+      const notes = Math.random() < 0.5 ? 2 : 3;
+      const base = 1550 + Math.random() * 550;
+      for (let i = 0; i < notes; i++) {
+        const t0 = now + i * (0.16 + Math.random() * 0.05);
+        const dur = 0.14 + Math.random() * 0.05;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(base * (i === 1 ? 1.15 : 1), t0);
+        osc.frequency.exponentialRampToValueAtTime(base * (i === 1 ? 0.96 : 1.22), t0 + dur);
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.linearRampToValueAtTime(0.075, t0 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(gain).connect(toneLp);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.04);
+      }
+    } else if (kind < 0.78) {
+      // 柔和林间画眉短吟（优雅弧线滑音）
+      const t0 = now;
+      const dur = 0.42;
+      const f1 = 1380 + Math.random() * 480;
+      const osc = ctx.createOscillator();
+      const vib = ctx.createOscillator();
+      const vibGain = ctx.createGain();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(f1, t0);
+      osc.frequency.exponentialRampToValueAtTime(f1 * 1.22, t0 + 0.16);
+      osc.frequency.exponentialRampToValueAtTime(f1 * 0.9, t0 + dur);
+      vib.frequency.value = 18;
+      vibGain.gain.value = 18;
+      vib.connect(vibGain).connect(osc.frequency);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.linearRampToValueAtTime(0.07, t0 + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(gain).connect(toneLp);
+      osc.start(t0);
+      vib.start(t0);
+      osc.stop(t0 + dur + 0.05);
+      vib.stop(t0 + dur + 0.05);
+    } else {
+      // 远山布谷/林鸽（温暖空灵木笛音色）
+      const freqs = [659.25, 523.25];
+      freqs.forEach((f, idx) => {
+        const t0 = now + idx * 0.38;
+        const dur = idx === 0 ? 0.28 : 0.52;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, t0);
+        osc.frequency.exponentialRampToValueAtTime(f * 0.97, t0 + dur);
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.linearRampToValueAtTime(0.085, t0 + 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(gain).connect(toneLp);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.06);
+      });
+    }
+  }
+
+  // 🌙 夏夜温润虫鸣（护耳 2800-3350Hz 圆润双正弦微颤，零高频刺耳嘶声）
+  function triggerInsectChirp(ctx, dest) {
+    const now = ctx.currentTime + 0.04;
+    const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+    const target = pan || dest;
+    if (pan) {
+      pan.pan.value = Math.random() * 1.4 - 0.7;
+      pan.connect(dest);
+    }
+    const baseFreq = 2850 + Math.random() * 480;
+    const pulses = 4 + Math.floor(Math.random() * 3);
+    const osc = ctx.createOscillator();
+    const osc2 = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = 'sine';
+    osc2.type = 'sine';
+    osc.frequency.value = baseFreq;
+    osc2.frequency.value = baseFreq * 1.006;
+
+    gain.gain.setValueAtTime(0.0001, now);
+    for (let i = 0; i < pulses; i++) {
+      const pStart = now + i * 0.075;
+      gain.gain.linearRampToValueAtTime(0.052, pStart + 0.02);
+      gain.gain.linearRampToValueAtTime(0.003, pStart + 0.062);
+    }
+    const endAt = now + pulses * 0.075 + 0.07;
+    gain.gain.linearRampToValueAtTime(0.0001, endAt);
+
+    osc.connect(gain);
+    osc2.connect(gain);
+    gain.connect(target);
+    osc.start(now);
+    osc2.start(now);
+    osc.stop(endAt + 0.05);
+    osc2.stop(endAt + 0.05);
+  }
+
+  // 🌧️ 屋檐温润水滴（圆润木琴水珠感）
+  function triggerRainDrop(ctx, dest) {
+    const now = ctx.currentTime + 0.03;
+    const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+    const target = pan || dest;
+    if (pan) {
+      pan.pan.value = Math.random() * 1.3 - 0.65;
+      pan.connect(dest);
+    }
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const f = 580 + Math.random() * 520;
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(f, now);
+    osc.frequency.exponentialRampToValueAtTime(f * 1.38, now + 0.075);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.065, now + 0.014);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+    osc.connect(gain).connect(target);
+    osc.start(now);
+    osc.stop(now + 0.18);
+  }
+
+  // 极柔和冥想颂钵微鸣（点缀雨声与晨林，彻底提升冥想质感）
+  function triggerSingingBowl(ctx, dest, freq = 392.0) {
+    const now = ctx.currentTime + 0.05;
+    const osc1 = ctx.createOscillator();
+    const osc2 = ctx.createOscillator();
+    const g1 = ctx.createGain();
+    const g2 = ctx.createGain();
+    osc1.type = 'sine';
+    osc2.type = 'sine';
+    osc1.frequency.value = freq;
+    osc2.frequency.value = freq * 2.756; // 颂钵自然泛音比
+
+    g1.gain.setValueAtTime(0.0001, now);
+    g1.gain.linearRampToValueAtTime(0.045, now + 0.25);
+    g1.gain.exponentialRampToValueAtTime(0.0001, now + 4.8);
+
+    g2.gain.setValueAtTime(0.0001, now);
+    g2.gain.linearRampToValueAtTime(0.012, now + 0.12);
+    g2.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+
+    osc1.connect(g1).connect(dest);
+    osc2.connect(g2).connect(dest);
+    osc1.start(now);
+    osc2.start(now);
+    osc1.stop(now + 5.0);
+    osc2.stop(now + 2.6);
+  }
+
+  // 柔和空灵的晨光风铃/竖琴泛音（替代持续低频嗡嗡底噪，纯净无底噪）
+  function triggerMorningBell(ctx, dest, freq) {
+    const now = ctx.currentTime + 0.04;
+    const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+    const target = pan || dest;
+    if (pan) {
+      pan.pan.value = Math.random() * 1.1 - 0.55;
+      pan.connect(dest);
+    }
+    const osc = ctx.createOscillator();
+    const overtone = ctx.createOscillator();
+    const g1 = ctx.createGain();
+    const g2 = ctx.createGain();
+    osc.type = 'sine';
+    overtone.type = 'sine';
+    osc.frequency.value = freq;
+    overtone.frequency.value = freq * 2;
+
+    g1.gain.setValueAtTime(0.0001, now);
+    g1.gain.linearRampToValueAtTime(0.032, now + 0.14);
+    g1.gain.exponentialRampToValueAtTime(0.0001, now + 3.6);
+
+    g2.gain.setValueAtTime(0.0001, now);
+    g2.gain.linearRampToValueAtTime(0.008, now + 0.08);
+    g2.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+
+    osc.connect(g1).connect(target);
+    overtone.connect(g2).connect(target);
+    osc.start(now);
+    overtone.start(now);
+    osc.stop(now + 3.8);
+    overtone.stop(now + 2.0);
+  }
+
+  function stopNatureEngine(immediate = false) {
+    // 1. 停止真实录音 HTML5 Audio
+    if (activeAudio) {
+      const aud = activeAudio;
+      activeAudio = null;
+      cancelAudioFade();
+      const dispose = () => {
+        try { aud.pause(); } catch {}
+        try { aud.currentTime = 0; } catch {}
+        try { aud.removeAttribute('src'); } catch {}
+      };
+      if (immediate) {
+        dispose();
+      } else {
+        const curVol = typeof aud.volume === 'number' ? aud.volume : 0.5;
+        fadeAudioElement(aud, curVol, 0.001, 380, dispose);
+      }
+    }
+
+    // 2. 停止备用 Web Audio 合成引擎
+    if (!natureEngine) return;
+    const eng = natureEngine;
+    eng.active = false;
+    natureEngine = null;
+    eng.timers.forEach((id) => clearTimeout(id));
+    try {
+      const t = eng.ctx.currentTime;
+      eng.master.gain.cancelScheduledValues(t);
+      eng.master.gain.setValueAtTime(eng.master.gain.value, t);
+      eng.master.gain.linearRampToValueAtTime(0.0001, t + (immediate ? 0.08 : 0.55));
+      setTimeout(() => {
+        eng.nodes.forEach((n) => {
+          try { if (n.stop) n.stop(); } catch {}
+          try { if (n.disconnect) n.disconnect(); } catch {}
+        });
+        try { eng.master.disconnect(); } catch {}
+      }, immediate ? 110 : 620);
+    } catch {}
+  }
+
+  function startNatureEngine(scene) {
+    const mySeq = ++engineSeq;
+    stopNatureEngine(true);
+
+    const info = SOUND_SCENES[scene] || SOUND_SCENES.birds;
+    const audio = new Audio(info.src);
+    audio.loop = true;
+    audio.preload = 'auto';
+    audio.setAttribute('playsinline', '');
+    try { audio.volume = 0.01; } catch {}
+    activeAudio = audio;
+
+    let fellBack = false;
+    const fallbackToSynth = () => {
+      if (fellBack || mySeq !== engineSeq || !windOn) return;
+      fellBack = true;
+      if (activeAudio === audio) {
+        activeAudio = null;
+        cancelAudioFade();
+      }
+      try { audio.pause(); } catch {}
+      startSynthFallback(scene, mySeq).catch(() => {});
+    };
+
+    audio.addEventListener('error', fallbackToSynth, { once: true });
+
+    // 必须在点击手势同步栈内直接调用 play()，确保 Safari / iOS / 微信正常发声
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      return playPromise.then(() => {
+        if (mySeq !== engineSeq || activeAudio !== audio) {
+          try { audio.pause(); } catch {}
+          return;
+        }
+        fadeAudioElement(audio, 0.01, getTargetAudioVol(), 550);
+      }).catch((err) => {
+        if (mySeq !== engineSeq || !windOn) return;
+        // 仅在音频文件缺失/解码失败时自动降级到无底噪备用合成音
+        if (err && err.name !== 'AbortError') {
+          fallbackToSynth();
+        }
+      });
+    }
+
+    fadeAudioElement(audio, 0.01, getTargetAudioVol(), 550);
+    return Promise.resolve();
+  }
+
+  async function startSynthFallback(scene, mySeq) {
+    const ctx = await ensureAudioAsync();
+    if (mySeq !== engineSeq || !windOn) return;
+
+    const master = ctx.createGain();
+    const targetVol = (settings.ambientVol / 100) * 0.85;
+    master.gain.setValueAtTime(0.0001, ctx.currentTime);
+    master.gain.linearRampToValueAtTime(Math.max(0.04, targetVol), ctx.currentTime + 0.85);
+
+    // 全局高通 180Hz + 低通 3600Hz 洁净窗：彻底消灭低频嗡嗡声与高频刺耳嘶声
+    const masterHp = ctx.createBiquadFilter();
+    masterHp.type = 'highpass';
+    masterHp.frequency.value = 180;
+    masterHp.Q.value = 0.5;
+
+    const masterCeiling = ctx.createBiquadFilter();
+    masterCeiling.type = 'lowpass';
+    masterCeiling.frequency.value = 3600;
+    masterCeiling.Q.value = 0.5;
+    master.connect(masterHp).connect(masterCeiling).connect(ctx.destination);
+
+    // 立体声柔和林间空间混响（双延迟交叉，自然空灵）
+    const reverbBus = ctx.createGain();
+    reverbBus.gain.value = 0.92;
+    const delayA = ctx.createDelay(1.0);
+    const delayB = ctx.createDelay(1.0);
+    const fbA = ctx.createGain();
+    const fbB = ctx.createGain();
+    const revLp = ctx.createBiquadFilter();
+    delayA.delayTime.value = 0.24;
+    delayB.delayTime.value = 0.37;
+    fbA.gain.value = 0.26;
+    fbB.gain.value = 0.22;
+    revLp.type = 'lowpass';
+    revLp.frequency.value = 2400;
+
+    reverbBus.connect(master);
+    reverbBus.connect(delayA);
+    reverbBus.connect(delayB);
+    delayA.connect(revLp);
+    delayB.connect(revLp);
+    revLp.connect(master);
+    delayA.connect(fbA).connect(delayB);
+    delayB.connect(fbB).connect(delayA);
+
+    const nodes = [masterHp, masterCeiling, reverbBus, delayA, delayB, fbA, fbB, revLp];
+    const timers = [];
+    const eng = { ctx, master, nodes, timers, active: true, scene };
+    natureEngine = eng;
+
+    if (scene === 'birds') {
+      // 1a. 彻底零底噪、零低频嗡嗡声：以纯净清晨静谧为画布，配轻柔五声音阶晨光竖琴余韵
+      const morningScale = [523.25, 587.33, 659.25, 783.99, 880.0];
+      timers.push(setTimeout(() => { if (eng.active) triggerMorningBell(ctx, reverbBus, 523.25); }, 350));
+      const scheduleBell = () => {
+        if (!eng.active) return;
+        const gap = 3600 + Math.random() * 3400;
+        timers.push(setTimeout(() => {
+          if (!eng.active) return;
+          const f = morningScale[Math.floor(Math.random() * morningScale.length)];
+          triggerMorningBell(ctx, reverbBus, f);
+          scheduleBell();
+        }, gap));
+      };
+      scheduleBell();
+
+      // 1b. 柔和清润林间鸟鸣（木笛质感 + 空间混响，清澈干净）
+      timers.push(setTimeout(() => { if (eng.active) triggerBirdCall(ctx, reverbBus); }, 160));
+      const scheduleBird = () => {
+        if (!eng.active) return;
+        const gap = 1600 + Math.random() * 2400;
+        timers.push(setTimeout(() => {
+          if (!eng.active) return;
+          triggerBirdCall(ctx, reverbBus);
+          if (Math.random() < 0.38) {
+            timers.push(setTimeout(() => { if (eng.active) triggerBirdCall(ctx, reverbBus); }, 580 + Math.random() * 480));
+          }
+          scheduleBird();
+        }, gap));
+      };
+      scheduleBird();
+    } else if (scene === 'insects') {
+      // 2a. 零低频嗡嗡声：纯净静谧夏夜画布 + 偶发极轻夜空柔音
+      const nightScale = [440.0, 493.88, 587.33, 659.25];
+      const scheduleNightTone = () => {
+        if (!eng.active) return;
+        const gap = 4500 + Math.random() * 4000;
+        timers.push(setTimeout(() => {
+          if (!eng.active) return;
+          const f = nightScale[Math.floor(Math.random() * nightScale.length)];
+          triggerMorningBell(ctx, reverbBus, f);
+          scheduleNightTone();
+        }, gap));
+      };
+      timers.push(setTimeout(() => { if (eng.active) triggerMorningBell(ctx, reverbBus, 440.0); }, 600));
+      scheduleNightTone();
+
+      // 2b. 温润护耳夏夜蟋蟀合唱（左右草丛错落轻鸣）
+      timers.push(setTimeout(() => { if (eng.active) triggerInsectChirp(ctx, reverbBus); }, 160));
+      const scheduleBug = () => {
+        if (!eng.active) return;
+        const gap = 950 + Math.random() * 1550;
+        timers.push(setTimeout(() => {
+          if (!eng.active) return;
+          triggerInsectChirp(ctx, reverbBus);
+          scheduleBug();
+        }, gap));
+      };
+      scheduleBug();
+    } else {
+      // 3a. 窗边屋檐感温润细雨（切掉 220Hz 以下低频轰鸣，保留丝滑柔雨）
+      const rainWarm = ctx.createBufferSource();
+      rainWarm.buffer = createVelvetNoiseBuffer(ctx, 'brown', 6);
+      rainWarm.loop = true;
+      const warmChain = createWarmFilterChain(ctx, 560, 220);
+      const rainWarmGain = ctx.createGain();
+      rainWarmGain.gain.value = 0.22;
+      rainWarm.connect(warmChain.input);
+      warmChain.output.connect(rainWarmGain).connect(master);
+      rainWarm.start();
+
+      // 3b. 极柔细雨空气质感
+      const rainMist = ctx.createBufferSource();
+      rainMist.buffer = createVelvetNoiseBuffer(ctx, 'pink', 6);
+      rainMist.loop = true;
+      const mistChain = createWarmFilterChain(ctx, 1300, 480);
+      const rainMistGain = ctx.createGain();
+      rainMistGain.gain.value = 0.075;
+      rainMist.connect(mistChain.input);
+      mistChain.output.connect(rainMistGain).connect(master);
+      rainMist.start();
+      nodes.push(rainWarm, rainMist);
+
+      // 3c. 清润屋檐雨滴 + 偶发温柔颂钵余韵
+      timers.push(setTimeout(() => { if (eng.active) triggerRainDrop(ctx, reverbBus); }, 150));
+      const scheduleDrop = () => {
+        if (!eng.active) return;
+        const gap = 650 + Math.random() * 1350;
+        timers.push(setTimeout(() => {
+          if (!eng.active) return;
+          triggerRainDrop(ctx, reverbBus);
+          scheduleDrop();
+        }, gap));
+      };
+      scheduleDrop();
+
+      const bowlNotes = [329.63, 392.0, 440.0, 523.25];
+      const scheduleBowl = () => {
+        if (!eng.active) return;
+        const gap = 6500 + Math.random() * 5000;
+        timers.push(setTimeout(() => {
+          if (!eng.active) return;
+          const f = bowlNotes[Math.floor(Math.random() * bowlNotes.length)];
+          triggerSingingBowl(ctx, reverbBus, f);
+          scheduleBowl();
+        }, gap));
+      };
+      timers.push(setTimeout(() => { if (eng.active) triggerSingingBowl(ctx, reverbBus, 392.0); }, 1600));
+      scheduleBowl();
+    }
+  }
+
+  function syncSoundUI() {
+    const info = SOUND_SCENES[settings.soundScene] || SOUND_SCENES.birds;
+    el.btnAmbient.classList.toggle('is-on', windOn);
+    el.btnAmbient.setAttribute('aria-pressed', String(windOn));
+    el.btnAmbient.title = windOn ? `正在播放：${info.label}（点击关闭）` : `开启大自然背景音：${info.label}`;
+
+    el.sanctuarySound.classList.toggle('is-on', windOn);
+    el.sanctuarySound.textContent = windOn ? `${info.icon} ${info.label}：开` : `${info.icon} ${info.label}：关`;
+
+    el.btnSoundToggleSettings.textContent = windOn ? `关闭${info.label}` : `开启${info.label}`;
+    el.btnSoundToggleSettings.className = windOn ? 'btn primary' : 'btn soft';
+    el.setAmbientVol.value = settings.ambientVol;
+
+    Array.from(el.soundscapeRow.children).forEach((btn) => {
+      const isSelected = btn.dataset.scene === settings.soundScene;
+      btn.classList.toggle('is-on', isSelected);
+      btn.classList.toggle('is-playing', isSelected && windOn);
+    });
+  }
+
+  function toggleAmbientWind() {
+    if (windOn) {
+      engineSeq += 1;
+      stopNatureEngine(false);
+      windOn = false;
+      syncSoundUI();
+      toast('已关闭大自然背景音');
+      return;
+    }
+
+    windOn = true;
+    syncSoundUI();
+    startNatureEngine(settings.soundScene).catch(() => {
+      windOn = false;
+      syncSoundUI();
+      toast('当前浏览器暂不支持背景音播放');
+    });
+    const info = SOUND_SCENES[settings.soundScene];
+    toast(`已开启：${info.icon} ${info.label}`);
+  }
+
+  function switchSoundScene(scene) {
+    if (!SOUND_SCENES[scene]) return;
+    settings.soundScene = scene;
+    windOn = true;
+    save();
+    syncSoundUI();
+    startNatureEngine(scene).catch(() => {});
+    const info = SOUND_SCENES[scene];
+    toast(`已切换至：${info.icon} ${info.label}`);
+  }
+
+  function updateAmbientVolume(val) {
+    settings.ambientVol = clampInt(val, 10, 100, 60);
+    save();
+    const targetVol = getTargetAudioVol();
+    if (activeAudio && windOn) {
+      cancelAudioFade();
+      try { activeAudio.volume = targetVol; } catch {}
+    }
+    if (natureEngine && windOn) {
+      natureEngine.master.gain.setTargetAtTime(Math.max(0.04, targetVol), natureEngine.ctx.currentTime, 0.08);
+    }
+  }
+
+  // ---------- 系统通知 ----------
+  function requestNotify() {
+    if (!settings.notify || !('Notification' in window)) return;
+    if (Notification.permission === 'default') {
+      Notification.requestPermission().then(updateNotifyStatus).catch(() => {});
+    }
+  }
+
+  function sendNotification(title, body) {
+    if (!settings.notify || !('Notification' in window)) return;
+    if (Notification.permission !== 'granted') return;
+    try {
+      new Notification(title, { body, tag: 'fangqingsong-v2', silent: !settings.sound });
+    } catch {}
+  }
+
+  function updateNotifyStatus() {
+    if (!('Notification' in window)) {
+      el.notifyStatus.textContent = '当前环境不支持系统通知';
+      return;
+    }
+    const perm = Notification.permission;
+    if (perm === 'granted') el.notifyStatus.textContent = '已授权，切到后台也能轻声提醒';
+    else if (perm === 'denied') el.notifyStatus.textContent = '浏览器已拦截通知，请在系统设置开启';
+    else el.notifyStatus.textContent = '页面在后台也能轻声提醒你';
+  }
+
+  // ---------- 核心状态流转（自动循环守护） ----------
+  function startGuard(resetFull = true) {
+    const now = Date.now();
+    if (resetFull) remaining = settings.work * 60000;
     phase = 'working';
     endsAt = now + remaining;
-    openLogIfNeeded('work', now);
+    resumeAt = 0;
+    snoozeCount = 0;
+    hideAlert();
+    closeSanctuary();
     requestNotify();
-    hideBreak();
     save();
     render();
   }
 
-  function completeWork() {
+  function enterMeetingPause() {
     const now = Date.now();
-    settleWork(now);
-    day(todayKey()).pomodoros += 1;
-    breakKind = day(todayKey()).pomodoros % settings.cycle === 0 ? 'long' : 'short';
-    enterBreakPending(true);
+    if (phase === 'working') {
+      remaining = Math.max(1000, endsAt - now);
+    } else if (phase === 'resting') {
+      remaining = settings.work * 60000;
+      closeSanctuary();
+    } else if (phase === 'idle' || phase === 'alert' || phase === 'snoozed') {
+      remaining = settings.work * 60000;
+    }
+    phase = 'meeting';
+    meetingMode = 'manual';
+    resumeAt = 0;
+    snoozeCount = 0;
+    hideAlert();
+    syncMeetingChips();
+    save();
+    render();
+    toast('已静音暂停，安心开会去吧 🔕');
   }
 
-  function enterBreakPending(shouldNotify) {
-    phase = 'break';
-    remaining = breakSeconds() * 1000;
+  function setMeetingAutoResume(mode, minutes = 30) {
+    meetingMode = mode;
+    if (mode === 'manual') {
+      resumeAt = 0;
+    } else if (mode === 'min') {
+      meetingMinutes = minutes;
+      resumeAt = Date.now() + minutes * 60000;
+    } else if (mode === 'until') {
+      if (!el.meetingUntilInput.value) {
+        const d = new Date(Date.now() + 60 * 60000);
+        el.meetingUntilInput.value = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+      resumeAt = parseUntilTime(el.meetingUntilInput.value);
+    }
+    syncMeetingChips();
+    save();
+    render();
+  }
+
+  function parseUntilTime(str) {
+    const parts = (str || '').split(':');
+    if (parts.length !== 2) return 0;
+    const t = new Date();
+    t.setHours(parseInt(parts[0], 10), parseInt(parts[1], 10), 0, 0);
+    if (t.getTime() <= Date.now()) t.setDate(t.getDate() + 1);
+    return t.getTime();
+  }
+
+  function syncMeetingChips() {
+    el.meetingUntilRow.hidden = meetingMode !== 'until';
+    Array.from(el.meetingChips.children).forEach((chip) => {
+      const m = chip.dataset.mode;
+      const isMatch =
+        m === meetingMode && (m !== 'min' || Number(chip.dataset.min) === meetingMinutes);
+      chip.classList.toggle('is-on', isMatch);
+    });
+    el.meetingResumePreview.textContent = fmtResumeLabel(resumeAt);
+  }
+
+  function resumeFromMeeting(silent = false) {
+    phase = 'working';
+    endsAt = Date.now() + Math.max(1000, remaining);
+    resumeAt = 0;
+    meetingMode = 'manual';
+    if (!silent) toast('散会啦，继续替你守着 🌲');
+    save();
+    render();
+  }
+
+  function enterAlert(shouldNotify = true) {
+    phase = 'alert';
+    remaining = settings.rest * 60000;
+    previewMode = false;
     if (shouldNotify) {
-      ping();
-      notify('放青松 · 到点了', theme().name + '：' + theme().cue);
+      playChime();
+      sendNotification('放青松 · 该歇一下啦', `${currentTheme().name}：${currentTheme().cue}`);
     }
+    openAlertModal(false);
     save();
     render();
-    if (settings.autoBreak && shouldNotify) {
-      startRest(false);
-    } else {
-      showBreak(false);
-    }
   }
 
-  function startRest(fullscreen) {
+  function startRest(openImmersive = true) {
     const now = Date.now();
-    if (phase !== 'break' && phase !== 'resting') return;
-    if (phase === 'break') remaining = breakSeconds() * 1000;
     phase = 'resting';
+    remaining = settings.rest * 60000;
     endsAt = now + remaining;
-    openLogIfNeeded('rest', now);
-    hideBreak();
+    sanctuaryStartedAt = now;
+    eyeChimePlayed = false;
+    snoozeCount = 0;
+    previewMode = false;
+    hideAlert();
     save();
     render();
-    if (fullscreen) openCalm();
+    if (openImmersive) openSanctuary(false);
   }
 
-  function finishRest(silent) {
+  const MINI_PINE_SVG =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 L16.8 9.2 H14.2 L18.5 15 H15.2 L19.6 20 H4.4 L8.8 15 H5.5 L9.8 9.2 H7.2 Z" fill="currentColor"/><rect x="10.7" y="19.6" width="2.6" height="3" rx="0.9" fill="#9a7254"/></svg>';
+
+  function spawnCelebrateLeaves() {
+    el.celebrateLeaves.textContent = '';
+    const colors = ['#5ee0a8', '#f2d685', '#7ec6e8', '#8ce399'];
+    for (let i = 0; i < 14; i++) {
+      const pine = document.createElement('span');
+      pine.className = 'c-leaf';
+      pine.innerHTML = MINI_PINE_SVG;
+      pine.style.left = `${8 + Math.random() * 84}%`;
+      pine.style.color = colors[i % colors.length];
+      pine.style.setProperty('--dur', `${3.2 + Math.random() * 2.2}s`);
+      pine.style.setProperty('--delay', `${(Math.random() * 0.9).toFixed(2)}s`);
+      pine.style.setProperty('--dx', `${Math.round(Math.random() * 120 - 60)}px`);
+      pine.style.setProperty('--rot', `${Math.round(40 + Math.random() * 90) * (i % 2 === 0 ? 1 : -1)}deg`);
+      el.celebrateLeaves.appendChild(pine);
+    }
+  }
+
+  function clearCompleteCountdown() {
+    if (completeCountdownTimer) {
+      clearInterval(completeCountdownTimer);
+      completeCountdownTimer = null;
+    }
+  }
+
+  function showRestComplete(isPreview = false) {
+    clearCompleteCountdown();
+    stopBreathWaveLoop();
+    completeWasPreview = isPreview;
+
+    const finishedTheme = currentTheme();
+    const todayCount = restDays[todayKey()] || 0;
+    const displayCount = isPreview ? Math.max(1, todayCount + 1) : todayCount;
+
+    el.sanctuary.hidden = false;
+    syncModalBodyLock();
+    el.sanctuaryActive.hidden = true;
+    el.sanctuaryComplete.hidden = false;
+    el.sanctuarySwap.hidden = true;
+
+    el.completeKicker.textContent = isPreview ? '休息结束画面 · 预览' : '充电完成';
+    el.completeTitle.textContent = isPreview
+      ? '精神回来啦 🌲'
+      : `今天第 ${displayCount} 次放青松完成`;
+    el.completeSub.textContent = finishedTheme.doneLine || '精神回来了，肩膀和眼睛谢谢你';
+
+    el.completeCones.textContent = '';
+    const coneNum = Math.min(8, Math.max(1, displayCount));
+    for (let i = 0; i < coneNum; i++) {
+      const span = document.createElement('span');
+      span.className = 'complete-cone' + (i === coneNum - 1 ? ' is-new' : '');
+      span.textContent = '🌲';
+      el.completeCones.appendChild(span);
+    }
+
+    spawnCelebrateLeaves();
+    playCompleteChime();
+
+    if (isPreview) {
+      el.completeAutoNote.textContent = '预览模式，不影响你当前的守护计时';
+      el.completeNext.textContent = '结束预览';
+      el.completePause.hidden = true;
+      return;
+    }
+
+    el.completeNext.textContent = `立刻开启下一轮 ${settings.work} 分钟`;
+    el.completePause.hidden = false;
+    completeSecondsLeft = 6;
+    el.completeAutoNote.textContent = `${completeSecondsLeft} 秒后自动开启下一轮 ${settings.work} 分钟守护`;
+    completeCountdownTimer = setInterval(() => {
+      completeSecondsLeft -= 1;
+      if (completeSecondsLeft <= 0) {
+        finishCompleteAndStartNext();
+      } else {
+        el.completeAutoNote.textContent = `${completeSecondsLeft} 秒后自动开启下一轮 ${settings.work} 分钟守护`;
+      }
+    }, 1000);
+  }
+
+  function finishCompleteAndStartNext() {
+    clearCompleteCountdown();
+    if (completeWasPreview) {
+      closeSanctuary();
+      toast('预览结束，当前计时未受影响');
+      return;
+    }
+    swapTheme(false);
+    startGuard(true);
+    toast(`已自动开启下一轮 ${settings.work} 分钟守护 🌲`);
+  }
+
+  function completeRest(silent = false) {
+    // 只记善待自己好好休息的次数
+    const key = todayKey();
+    restDays[key] = (restDays[key] || 0) + 1;
+
+    if (silent) {
+      swapTheme(false);
+      closeSanctuary();
+      phase = 'working';
+      remaining = settings.work * 60000;
+      endsAt = Date.now() + remaining;
+      save();
+      render();
+      return;
+    }
+
+    // 自然完成或点击“歇好了”：先呈现温暖结束画面 + 风铃结束音，随后自动衔接下一轮
     phase = 'idle';
     remaining = settings.work * 60000;
-    closeCalm();
-    if (!silent) {
-      ping();
-      notify('放青松 · 休息好了', '精神回来了，开始下一个番茄吧');
-      toast('休息好了，松松陪你继续 🌲');
-    }
+    sendNotification('放青松 · 休息完成啦', `${currentTheme().doneLine}，准备进入下一轮守护`);
     save();
     render();
+    showRestComplete(false);
   }
 
-  function completeRest() {
-    settleRest(Date.now());
-    finishRest(false);
+  function snoozeAlert() {
+    hideAlert();
+    snoozeCount += 1;
+    phase = 'snoozed';
+    resumeAt = Date.now() + 5 * 60000;
+    save();
+    render();
+    toast('好，5 分钟后再轻声提醒你');
   }
 
   function skipBreak() {
-    hideBreak();
-    closeCalm();
-    if (phase === 'resting') settleRest(Date.now());
-    phase = 'idle';
-    remaining = settings.work * 60000;
-    save();
-    render();
+    hideAlert();
+    snoozeCount = 0;
+    swapTheme(false);
+    // 跳过也自动衔接下一轮 25 分钟守护
+    startGuard(true);
+    toast(`跳过这次，已自动进入下一轮 ${settings.work} 分钟守护`);
   }
 
-  function snooze() {
-    hideBreak();
-    phase = 'snoozed';
-    resumeAt = Date.now() + 5 * 60000;
-    remaining = settings.work * 60000;
-    toast('好，5 分钟后再提醒你');
+  function swapTheme(showToast = false) {
+    themeIndex = (themeIndex + 1) % THEMES.length;
+    const t = currentTheme();
+    syncThemeUI();
+    if (!el.sanctuary.hidden) {
+      sanctuaryStartedAt = Date.now();
+      eyeChimePlayed = false;
+      updateSanctuaryGuide();
+    } else if (showToast) {
+      // 主页面点击「换一个」时给出清晰即时的双反馈：标签弹跳高亮 + 松松短时演绎新动作 1.6s
+      el.nextCueName.classList.remove('is-pop');
+      void el.nextCueName.offsetWidth;
+      el.nextCueName.classList.add('is-pop');
+
+      swapPreviewActive = true;
+      pines.main.dataset.state = `rest-${t.id}`;
+      pines.main.classList.remove('is-poked');
+      void pines.main.offsetWidth;
+      pines.main.classList.add('is-poked');
+      clearTimeout(swapPreviewTimer);
+      swapPreviewTimer = setTimeout(() => {
+        swapPreviewActive = false;
+        el.nextCueName.classList.remove('is-pop');
+        renderTimeAndDial();
+      }, 1600);
+    }
     save();
-    render();
+    if (showToast) toast(`下一站已换为：${t.name}`);
   }
 
-  function pauseUntil(ts) {
-    const now = Date.now();
-    if (phase === 'working') { settleWork(now); pausedFrom = 'work'; }
-    else if (phase === 'resting') { settleRest(now); pausedFrom = 'rest'; }
-    else if (phase === 'break' || phase === 'snoozed') { pausedFrom = 'work'; remaining = settings.work * 60000; }
-    else if (phase === 'paused') { /* 重设恢复时间 */ }
-    else { pausedFrom = 'work'; remaining = settings.work * 60000; }
-    phase = 'paused';
-    resumeAt = ts;
-    hideBreak();
-    closeCalm();
-    toast('已暂停，' + resumeLabel(ts) + ' 自动恢复');
-    save();
-    render();
+  // ---------- 弹层与剧场控制 ----------
+  function syncModalBodyLock() {
+    const anyOpen =
+      !el.overlayAlert.hidden || !el.overlaySettings.hidden || !el.sanctuary.hidden;
+    document.body.classList.toggle('is-modal-open', anyOpen);
   }
 
-  function resumeFromPause(silent) {
-    if (pausedFrom === 'rest' && remaining > 0) {
-      phase = 'resting';
-      endsAt = Date.now() + remaining;
-      openLogIfNeeded('rest', Date.now());
+  function openAlertModal(isPreview) {
+    previewMode = isPreview;
+    el.alertPreviewBadge.hidden = !isPreview;
+    el.snoozeNudge.hidden = isPreview || snoozeCount < 2;
+    el.alertStart.textContent = `跟着歇 ${settings.rest} 分钟`;
+    syncThemeUI();
+    el.overlayAlert.hidden = false;
+    syncModalBodyLock();
+    el.overlayAlert.querySelector('.dialog-card').focus();
+  }
+
+  function hideAlert() {
+    el.overlayAlert.hidden = true;
+    previewMode = false;
+    syncModalBodyLock();
+  }
+
+  function openSanctuary(isPreview) {
+    clearCompleteCountdown();
+    previewMode = isPreview;
+    el.sanctuaryActive.hidden = false;
+    el.sanctuaryComplete.hidden = true;
+    el.sanctuarySwap.hidden = false;
+    if (isPreview) {
+      previewRestRemaining = settings.rest * 60000;
+      sanctuaryStartedAt = Date.now();
+      eyeChimePlayed = false;
+      el.sanctuaryBadge.textContent = '放青松 · 休息预览（不影响当前计时）';
     } else {
-      phase = 'working';
-      endsAt = Date.now() + remaining;
-      openLogIfNeeded('work', Date.now());
+      el.sanctuaryBadge.textContent = '放青松 · 休息时间';
     }
-    resumeAt = 0;
-    if (!silent) toast('回来了，接着原来的倒计时');
-    save();
-    render();
+    syncThemeUI();
+    updateSanctuaryGuide();
+    el.sanctuary.hidden = false;
+    syncModalBodyLock();
+    renderTimeAndDial();
   }
 
-  function resumeLabel(ts) {
-    const d = new Date(ts);
-    const dayWord = dateKey(d) === todayKey() ? '今天' : '明天';
-    return dayWord + ' ' + fmtTime(ts);
+  function closeSanctuary() {
+    clearCompleteCountdown();
+    el.sanctuary.hidden = true;
+    el.sanctuaryActive.hidden = false;
+    el.sanctuaryComplete.hidden = true;
+    el.sanctuarySwap.hidden = false;
+    previewMode = false;
+    completeWasPreview = false;
+    stopBreathWaveLoop();
+    syncModalBodyLock();
   }
 
-  // ---------- 心跳 ----------
-
-  function tick() {
-    const now = Date.now();
-    if (phase === 'working') {
-      if (now >= endsAt) completeWork();
-      else { remaining = endsAt - now; renderClock(); }
-    } else if (phase === 'resting') {
-      if (now >= endsAt) completeRest();
-      else { remaining = endsAt - now; renderClock(); }
-    } else if (phase === 'paused' && now >= resumeAt) {
-      resumeFromPause(false);
-    } else if (phase === 'snoozed' && now >= resumeAt) {
-      enterBreakPending(true);
-    } else if (phase === 'paused' || phase === 'snoozed') {
-      renderStatus();
+  function openSettings() {
+    renderSettingsPanel();
+    el.overlaySettings.hidden = false;
+    syncModalBodyLock();
+    const card = el.overlaySettings.querySelector('.settings-card');
+    if (card) {
+      card.scrollTop = 0;
+      card.focus();
     }
   }
 
-  // ---------- 通知与声音 ----------
+  function closeSettings() {
+    el.overlaySettings.hidden = true;
+    resetClearButton();
+    syncModalBodyLock();
+  }
 
-  function requestNotify() {
-    if (!settings.notify) return;
-    if (!('Notification' in window)) return;
-    if (Notification.permission === 'default') {
-      try { Notification.requestPermission(); } catch { /* 忽略 */ }
+  // ---------- 渲染同步 ----------
+  function isNudgePhase() {
+    return phase === 'working' && remaining <= 30000 && remaining > 0;
+  }
+
+  function syncThemeUI() {
+    const t = currentTheme();
+    el.nextCueName.textContent = t.name;
+    el.alertTitle.textContent = t.name;
+    el.alertCue.textContent = t.cue;
+    el.sanctuaryTitle.textContent = t.name;
+
+    // 提醒与休息态的松松直接表演当前休息动作的动态 Emoji！
+    pines.alert.dataset.state = `rest-${t.id}`;
+    pines.sanctuary.dataset.state = `rest-${t.id}`;
+    el.breathHalo.classList.toggle('is-breathing', Boolean(t.hasBreath));
+    el.sanctuary.classList.toggle('has-breath', Boolean(t.hasBreath));
+  }
+
+  // ---------- 60fps 严格同频 4-2-6 呼吸训练波形图 ----------
+  // x: 20 -> 340 共 320px 对应完整 12 秒周期：
+  // 0~4s 吸气爬升 (20 -> 126.7) | 4~6s 屏息平顶 (126.7 -> 180) | 6~12s 呼气缓降 (180 -> 340)
+  const WAVE_X0 = 20;
+  const WAVE_W = 320;
+  const WAVE_BASE_Y = 86;
+  const WAVE_AMP = 62;
+
+  function breathElevation(t) {
+    const c = ((t % 12) + 12) % 12;
+    if (c < 4) return 0.5 - 0.5 * Math.cos((c / 4) * Math.PI);
+    if (c < 6) return 1;
+    return 0.5 + 0.5 * Math.cos(((c - 6) / 6) * Math.PI);
+  }
+
+  function buildFullWaveTrack() {
+    let d = '';
+    const steps = 120;
+    for (let i = 0; i <= steps; i++) {
+      const t = (i / steps) * 12;
+      const x = WAVE_X0 + (t / 12) * WAVE_W;
+      const y = WAVE_BASE_Y - breathElevation(t) * WAVE_AMP;
+      d += `${i === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)} `;
     }
+    el.waveTrack.setAttribute('d', d);
+  }
+  buildFullWaveTrack();
+
+  const BREATH_COLORS = {
+    inhale: {
+      orb: '#dcffec',
+      halo: 'rgba(94, 224, 168, 0.36)',
+      drop: '#5ee0a8',
+      bgHalo: 'radial-gradient(circle, rgba(94, 224, 168, 0.30) 0%, rgba(94, 224, 168, 0.06) 64%, transparent 74%)',
+    },
+    hold: {
+      orb: '#fff8db',
+      halo: 'rgba(242, 214, 133, 0.38)',
+      drop: '#f2d685',
+      bgHalo: 'radial-gradient(circle, rgba(242, 214, 133, 0.28) 0%, rgba(242, 214, 133, 0.05) 64%, transparent 74%)',
+    },
+    exhale: {
+      orb: '#e0f5ff',
+      halo: 'rgba(126, 198, 232, 0.34)',
+      drop: '#7ec6e8',
+      bgHalo: 'radial-gradient(circle, rgba(126, 198, 232, 0.28) 0%, rgba(126, 198, 232, 0.05) 64%, transparent 74%)',
+    },
+  };
+
+  function resetBreathVisuals() {
+    el.breathHalo.style.transform = '';
+    el.breathHalo.style.opacity = '';
+    el.breathHalo.style.background = '';
+    delete el.microGuideLabel.dataset.seg;
+    const pineWhole = pines.sanctuary.querySelector('.pine-whole');
+    if (pineWhole) pineWhole.style.transform = '';
   }
 
-  function notify(title, body) {
-    if (!settings.notify) return;
-    if (!('Notification' in window) || Notification.permission !== 'granted') return;
-    try { new Notification(title, { body, tag: 'fangqingsong' }); } catch { /* 忽略 */ }
-  }
+  function renderBreathWaveFrame() {
+    const elapsedSec = Math.max(0, (Date.now() - sanctuaryStartedAt) / 1000);
+    const cycle = elapsedSec % 12;
+    const hNow = breathElevation(cycle);
+    const curX = WAVE_X0 + (cycle / 12) * WAVE_W;
+    const curY = WAVE_BASE_Y - hNow * WAVE_AMP;
 
-  function ping() {
-    if (!settings.sound) return;
-    try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const play = (freq, at) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.0001, audioCtx.currentTime + at);
-        gain.gain.exponentialRampToValueAtTime(0.12, audioCtx.currentTime + at + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + at + 0.5);
-        osc.connect(gain).connect(audioCtx.destination);
-        osc.start(audioCtx.currentTime + at);
-        osc.stop(audioCtx.currentTime + at + 0.55);
-      };
-      play(660, 0);
-      play(880, 0.24);
-    } catch { /* 无音频环境时静默 */ }
-  }
-
-  function toast(text) {
-    el.toast.textContent = text;
-    el.toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2600);
-  }
-
-  // ---------- 渲染 ----------
-
-  function renderClock() {
-    el.clock.textContent = fmtClock(remaining);
-    el.calmClock.textContent = fmtClock(calmFromTest ? calmTestRemaining : remaining);
-    const total = phase === 'resting' ? breakSeconds() * 1000
-      : phase === 'break' ? breakSeconds() * 1000
-      : phase === 'paused' || phase === 'snoozed' ? (pausedFrom === 'rest' ? breakSeconds() * 1000 : settings.work * 60000)
-      : settings.work * 60000;
-    const frac = total > 0 ? Math.max(0, Math.min(1, remaining / total)) : 1;
-    el.dialArc.style.strokeDashoffset = String(Math.round(553 * (1 - frac)));
-    document.title = (phase === 'working' || phase === 'resting')
-      ? fmtClock(remaining) + ' · 放青松' : '放青松';
-  }
-
-  function renderStatus() {
-    const dot = el.statusDot;
-    dot.className = 'status-dot';
-    el.pauseNote.hidden = true;
-    if (phase === 'working') {
-      dot.classList.add('working');
-      el.statusText.textContent = '专注中 · 下次休息';
-      el.btnPrimary.textContent = '专注中…';
-      el.btnPrimary.disabled = true;
-      el.btnPause.textContent = '暂停计时';
-      el.buddyWrap.dataset.mood = 'working';
-    } else if (phase === 'break') {
-      el.statusText.textContent = '到点了，该休息啦';
-      el.btnPrimary.textContent = '开始休息';
-      el.btnPrimary.disabled = false;
-      el.btnPause.textContent = '暂停计时';
-      el.buddyWrap.dataset.mood = 'rest';
-    } else if (phase === 'resting') {
-      dot.classList.add('resting');
-      el.statusText.textContent = '休息中 · 松松陪你';
-      el.btnPrimary.textContent = '休息中…';
-      el.btnPrimary.disabled = true;
-      el.btnPause.textContent = '暂停计时';
-      el.buddyWrap.dataset.mood = 'rest';
-    } else if (phase === 'paused') {
-      dot.classList.add('paused');
-      el.statusText.textContent = '已暂停 · 忙你的';
-      el.pauseNote.hidden = false;
-      el.pauseNote.textContent = resumeLabel(resumeAt) + ' 自动恢复，接着原来的倒计时';
-      el.btnPrimary.textContent = '立即恢复';
-      el.btnPrimary.disabled = false;
-      el.btnPause.textContent = '调整暂停';
-      el.buddyWrap.dataset.mood = 'sleep';
-    } else if (phase === 'snoozed') {
-      el.statusText.textContent = '稍后提醒';
-      el.pauseNote.hidden = false;
-      el.pauseNote.textContent = fmtTime(resumeAt) + ' 再提醒你休息';
-      el.btnPrimary.textContent = '现在就休息';
-      el.btnPrimary.disabled = false;
-      el.btnPause.textContent = '暂停计时';
-      el.buddyWrap.dataset.mood = 'idle';
+    let seg = 'inhale';
+    if (cycle < 4) {
+      seg = 'inhale';
+      el.microGuideLabel.textContent = `慢慢吸气 · ${Math.ceil(4 - cycle)} 秒`;
+    } else if (cycle < 6) {
+      seg = 'hold';
+      el.microGuideLabel.textContent = `轻轻屏息 · ${Math.ceil(6 - cycle)} 秒`;
     } else {
-      el.statusText.textContent = '下次休息';
-      el.btnPrimary.textContent = '开始专注';
-      el.btnPrimary.disabled = false;
-      el.btnPause.textContent = '暂停计时';
-      el.buddyWrap.dataset.mood = 'idle';
+      seg = 'exhale';
+      el.microGuideLabel.textContent = `缓缓呼出 · ${Math.ceil(12 - cycle)} 秒`;
     }
-    const done = day(todayKey()).pomodoros;
-    el.round.textContent = phase === 'resting' || phase === 'break'
-      ? '第 ' + done + ' 个番茄完成 · ' + (breakKind === 'long' ? '长休息' : '短休息')
-      : '今天第 ' + (done + 1) + ' 个番茄' + (done > 0 ? ' · 已完成 ' + done + ' 个' : '');
-  }
+    const palette = BREATH_COLORS[seg];
+    el.microGuideLabel.dataset.seg = seg;
 
-  function renderBars(container) {
-    container.textContent = '';
-    const rows = [];
-    let max = 1;
-    for (let i = 6; i >= 0; i -= 1) {
-      const d = new Date();
-      d.setDate(d.getDate() - i);
-      const key = dateKey(d);
-      const seconds = (history[key] && history[key].work) || 0;
-      max = Math.max(max, seconds);
-      rows.push({ key, label: i === 0 ? '今天' : (d.getMonth() + 1) + '/' + d.getDate(), seconds, today: i === 0 });
+    // 1. 绘制从 0s 到当前时刻 cycle 的精准点亮路径与光幕
+    const sampleCount = Math.max(2, Math.ceil((cycle / 12) * 100));
+    let activePath = '';
+    for (let i = 0; i <= sampleCount; i++) {
+      const t = (i / sampleCount) * cycle;
+      const x = WAVE_X0 + (t / 12) * WAVE_W;
+      const y = WAVE_BASE_Y - breathElevation(t) * WAVE_AMP;
+      activePath += `${i === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)} `;
     }
-    rows.forEach((row) => {
-      const col = document.createElement('div');
-      col.className = 'bar-col' + (row.today ? ' is-today' : '');
-      const track = document.createElement('div');
-      track.className = 'bar-track';
-      const bar = document.createElement('div');
-      bar.className = 'bar' + (row.today ? ' today' : '') + (row.seconds === 0 ? ' zero' : '');
-      bar.style.height = Math.max(4, Math.round((row.seconds / max) * 100)) + '%';
-      bar.title = row.label + ' · ' + fmtDur(row.seconds);
-      track.appendChild(bar);
-      const label = document.createElement('span');
-      label.className = 'bar-label';
-      label.textContent = row.label;
-      col.appendChild(track);
-      col.appendChild(label);
-      container.appendChild(col);
+    const areaPath = `${activePath}L${curX.toFixed(1)} ${WAVE_BASE_Y + 4} L${WAVE_X0} ${WAVE_BASE_Y + 4} Z`;
+
+    el.waveMain.setAttribute('d', activePath);
+    el.waveArea.setAttribute('d', areaPath);
+
+    // 2. 光珠 + 垂线严格落在当前波形点上并切换对应阶段色阶
+    el.waveOrb.setAttribute('cx', curX.toFixed(1));
+    el.waveOrb.setAttribute('cy', curY.toFixed(1));
+    el.waveOrb.style.fill = palette.orb;
+    el.waveOrb.style.filter = `drop-shadow(0 0 10px ${palette.drop})`;
+
+    el.waveOrbHalo.setAttribute('cx', curX.toFixed(1));
+    el.waveOrbHalo.setAttribute('cy', curY.toFixed(1));
+    el.waveOrbHalo.setAttribute('r', (11 + hNow * 9).toFixed(1));
+    el.waveOrbHalo.style.fill = palette.halo;
+
+    el.waveDrop.setAttribute('x1', curX.toFixed(1));
+    el.waveDrop.setAttribute('y1', curY.toFixed(1));
+    el.waveDrop.setAttribute('x2', curX.toFixed(1));
+    el.waveDrop.setAttribute('y2', String(WAVE_BASE_Y + 2));
+    el.waveDrop.setAttribute('stroke', palette.drop);
+
+    // 3. 100% 毫秒级同步松松与背景光环的呼吸起伏与色阶！
+    const haloScale = 0.72 + hNow * 0.46;
+    const haloOpacity = 0.36 + hNow * 0.6;
+    el.breathHalo.style.transform = `scale(${haloScale.toFixed(3)})`;
+    el.breathHalo.style.opacity = haloOpacity.toFixed(3);
+    el.breathHalo.style.background = palette.bgHalo;
+
+    const pineWhole = pines.sanctuary.querySelector('.pine-whole');
+    if (pineWhole) {
+      const pScale = 0.96 + hNow * 0.09;
+      pineWhole.style.transform = `scale(${pScale.toFixed(3)})`;
+    }
+
+    // 4. 精确同步底部三段色标高亮
+    Array.from(el.breathTempo.children).forEach((node) => {
+      node.classList.toggle('is-active', node.dataset.seg === seg);
     });
   }
 
-  function renderToday() {
-    const d = day(todayKey());
-    el.todayWork.textContent = fmtDur(d.work);
-    el.todayRest.textContent = fmtDur(d.rest);
-    renderBars(el.barsTimer);
-  }
-
-  function renderLog() {
-    const d = new Date();
-    d.setDate(d.getDate() + logOffset);
-    const key = dateKey(d);
-    el.dayLabel.textContent = (logOffset === 0 ? '今天 · ' : '') + (d.getMonth() + 1) + '月' + d.getDate() + '日';
-    el.dayNext.disabled = logOffset >= 0;
-    const rec = history[key] || { work: 0, rest: 0 };
-    el.logWork.textContent = fmtDur(rec.work);
-    el.logRest.textContent = fmtDur(rec.rest);
-    const list = (logs[key] || []).filter((item) => item.open || item.end - item.start >= 60000).slice(-60);
-    el.logList.textContent = '';
-    el.logEmpty.hidden = list.length > 0;
-    list.forEach((item) => {
-      const li = document.createElement('li');
-      li.className = 'log-item';
-      const time = document.createElement('span');
-      time.className = 'log-time';
-      time.textContent = item.open ? fmtTime(item.start) : fmtTime(item.start) + ' – ' + fmtTime(item.end);
-      const kind = document.createElement('span');
-      kind.className = 'log-kind' + (item.kind === 'rest' ? ' rest' : '');
-      const dot = document.createElement('span');
-      dot.className = 'dot';
-      kind.appendChild(dot);
-      kind.appendChild(document.createTextNode(item.kind === 'rest' ? '休息' : '工作'));
-      const dur = document.createElement('span');
-      dur.className = 'log-dur';
-      if (item.open) {
-        const live = document.createElement('span');
-        live.className = 'log-live';
-        live.textContent = '记录中';
-        kind.appendChild(live);
-        dur.textContent = fmtDur(Math.round((Date.now() - item.start) / 1000));
-      } else {
-        dur.textContent = fmtDur(Math.round((item.end - item.start) / 1000));
+  function startBreathWaveLoop() {
+    if (waveRafId) return;
+    const loop = () => {
+      if (el.sanctuary.hidden || !currentTheme().hasBreath) {
+        waveRafId = 0;
+        resetBreathVisuals();
+        return;
       }
-      li.appendChild(time);
-      li.appendChild(kind);
-      li.appendChild(dur);
-      el.logList.appendChild(li);
-    });
-    renderBars(el.barsLog);
-    let total = 0;
-    let days = 0;
-    for (let i = 6; i >= 0; i -= 1) {
-      const dd = new Date();
-      dd.setDate(dd.getDate() - i);
-      const r = history[dateKey(dd)];
-      if (r && r.work > 0) { total += r.work; days += 1; }
-    }
-    el.weekTotal.textContent = fmtDur(total);
-    el.weekDays.textContent = days + ' / 7 天';
+      renderBreathWaveFrame();
+      waveRafId = requestAnimationFrame(loop);
+    };
+    waveRafId = requestAnimationFrame(loop);
   }
 
-  function renderSettings() {
-    el.setWork.value = settings.work;
-    el.setShort.value = settings.short;
-    el.setLong.value = settings.long;
-    el.setCycle.value = settings.cycle;
-    el.setNotify.checked = settings.notify;
-    el.setSound.checked = settings.sound;
-    el.setAutoBreak.checked = settings.autoBreak;
-    el.rhythm.textContent = '每 ' + settings.work + ' 分钟休息 ' + settings.short + ' 分钟 · 每 ' + settings.cycle + ' 个番茄长休 ' + settings.long + ' 分钟';
+  function stopBreathWaveLoop() {
+    if (waveRafId) {
+      cancelAnimationFrame(waveRafId);
+      waveRafId = 0;
+    }
+    resetBreathVisuals();
+  }
+
+  function updateSanctuaryGuide() {
+    const t = currentTheme();
+    const elapsedSec = Math.max(0, (Date.now() - sanctuaryStartedAt) / 1000);
+
+    // 步骤文案按进度柔和轮换
+    const stepIdx = Math.min(t.steps.length - 1, Math.floor(elapsedSec / 25) % t.steps.length);
+    el.sanctuaryStep.textContent = t.steps[stepIdx];
+
+    if (t.hasBreath) {
+      // 4s 吸气 · 2s 停顿 · 6s 呼气 — 流动波形图
+      el.microGuide.hidden = false;
+      el.breathWaveWrap.hidden = false;
+      el.microTrack.hidden = true;
+      renderBreathWaveFrame();
+      startBreathWaveLoop();
+    } else if (t.hasEyeTimer) {
+      // 20-20-20 护眼 20 秒远眺倒数
+      stopBreathWaveLoop();
+      el.microGuide.hidden = false;
+      el.breathWaveWrap.hidden = true;
+      el.microTrack.hidden = false;
+      if (elapsedSec < 20) {
+        const left = Math.ceil(20 - elapsedSec);
+        el.microGuideLabel.textContent = `远眺护眼倒数 · 还剩 ${left} 秒`;
+        el.microFill.style.width = `${Math.round((elapsedSec / 20) * 100)}%`;
+      } else {
+        el.microGuideLabel.textContent = '20 秒远眺完成，眼睛舒服多啦 ✨';
+        el.microFill.style.width = '100%';
+        if (!eyeChimePlayed) {
+          eyeChimePlayed = true;
+          playChime();
+        }
+      }
+    } else {
+      stopBreathWaveLoop();
+      el.microGuide.hidden = true;
+      el.breathWaveWrap.hidden = true;
+      el.microTrack.hidden = true;
+    }
+  }
+
+  function renderTimeAndDial() {
+    const visualPhase = isNudgePhase() ? 'nudge' : phase;
+    el.stageCard.dataset.phase = visualPhase;
+
+    // 同步松松主界面 & 迷你胶囊表情态（若正在主卡短时预览切换动作则保留预览态）
+    const pineState =
+      visualPhase === 'resting'
+        ? `rest-${currentTheme().id}`
+        : visualPhase === 'snoozed'
+          ? 'working'
+          : visualPhase;
+    if (!swapPreviewActive) pines.main.dataset.state = pineState;
+    pines.mini.dataset.state = pineState;
+
+    // 计算时间显示（核心：工作态弱化秒数跳动，减少焦虑）
+    const minsLeft = Math.max(1, Math.ceil(remaining / 60000));
+    const nearEnd = remaining <= 60000;
+
+    if (phase === 'idle') {
+      el.timeMain.innerHTML = `${settings.work}<span class="unit">分钟</span>`;
+      el.miniTime.textContent = `${settings.work} 分钟`;
+      document.title = '放青松';
+    } else if (phase === 'working') {
+      if (showExactSeconds || nearEnd) {
+        el.timeMain.textContent = fmtClock(remaining);
+      } else {
+        el.timeMain.innerHTML = `约 ${minsLeft}<span class="unit">分钟</span>`;
+      }
+      el.miniTime.textContent = nearEnd ? fmtClock(remaining) : `约 ${minsLeft}m`;
+      document.title = isNudgePhase()
+        ? '✨ 快歇会儿 · 放青松'
+        : `🌲 ${minsLeft}m · 放青松`;
+    } else if (phase === 'meeting') {
+      el.timeMain.textContent = '静音中';
+      el.miniTime.textContent = '开会静音';
+      document.title = '🔕 开会暂停 · 放青松';
+    } else if (phase === 'snoozed') {
+      const sLeft = Math.max(0, resumeAt - Date.now());
+      el.timeMain.textContent = fmtClock(sLeft);
+      el.miniTime.textContent = `延后 ${fmtClock(sLeft)}`;
+      document.title = '⏳ 稍后休息 · 放青松';
+    } else if (phase === 'alert') {
+      el.timeMain.textContent = '到点啦';
+      el.miniTime.textContent = '该歇一下';
+      document.title = '🌲 该歇一下啦 · 放青松';
+    } else if (phase === 'resting') {
+      const rClock = fmtClock(remaining);
+      el.timeMain.textContent = rClock;
+      el.miniTime.textContent = `休息 ${rClock}`;
+      document.title = `🌲 ${rClock} 休息中 · 放青松`;
+    }
+
+    // 沉浸剧场时钟
+    el.sanctuaryClock.textContent = fmtClock(previewMode ? previewRestRemaining : remaining);
+
+    // 进度环
+    const total =
+      phase === 'resting' || phase === 'alert'
+        ? settings.rest * 60000
+        : settings.work * 60000;
+    const frac =
+      phase === 'idle' ? 1 : total > 0 ? Math.max(0, Math.min(1, remaining / total)) : 1;
+    el.dialArc.style.strokeDasharray = String(CIRCUMFERENCE);
+    el.dialArc.style.strokeDashoffset = String(Math.round(CIRCUMFERENCE * (1 - frac)));
   }
 
   function render() {
-    renderClock();
-    renderStatus();
-    renderToday();
-    if (!el.pageLog.hidden) renderLog();
-    renderSettings();
-  }
+    renderTimeAndDial();
+    syncThemeUI();
 
-  // ---------- 弹层 ----------
+    el.meetingDrawer.hidden = phase !== 'meeting';
+    el.nextCueBar.hidden = phase === 'meeting';
 
-  function showBreak(isTest) {
-    testMode = isTest;
-    if (!isTest) rollTheme();
-    const t = theme();
-    el.breakTitle.textContent = t.name;
-    el.breakCue.textContent = t.cue;
-    el.breakImg.src = './assets/theme-' + t.id + '.png';
-    el.breakSnooze.textContent = '5 分钟后';
-    el.overlayBreak.hidden = false;
-  }
+    // 仅在守护工作态允许点击时间切换秒数，避免静音/待机态出现误导性提示
+    if (phase === 'working') {
+      el.timeMain.setAttribute('role', 'button');
+      el.timeMain.setAttribute('tabindex', '0');
+      el.timeMain.title = '点击切换精确秒数显示';
+    } else {
+      el.timeMain.removeAttribute('role');
+      el.timeMain.removeAttribute('tabindex');
+      el.timeMain.removeAttribute('title');
+    }
 
-  function hideBreak() {
-    el.overlayBreak.hidden = true;
-    testMode = false;
-  }
+    if (phase === 'idle') {
+      el.statusText.textContent = `每 ${settings.work} 分钟提醒休息 ${settings.rest} 分钟`;
+      el.timeSub.textContent = '开启后自动循环，不用反复手动打卡';
+      el.btnPrimary.className = 'btn primary';
+      el.btnPrimary.textContent = '开启今日守护';
+      el.btnSecondary.hidden = true;
+      el.btnReset.hidden = true;
+      el.miniStatus.textContent = '点击开启今日守护';
+      el.miniAction.textContent = '开启';
+    } else if (phase === 'working') {
+      if (isNudgePhase()) {
+        el.statusText.textContent = '快到休息时间 · 顺手保存一下';
+        el.timeSub.textContent = '30 秒后松松会来提醒你歇会儿';
+        el.miniStatus.textContent = '马上休息，顺手保存';
+      } else {
+        el.statusText.textContent = '守护中 · 安心忙你的';
+        el.timeSub.textContent = showExactSeconds ? '点时间可切回柔和分钟显示' : '后提醒你歇一下 · 点时间可看秒数';
+        el.miniStatus.textContent = `下一站：${currentTheme().name}`;
+      }
+      el.btnPrimary.className = 'btn meeting-btn';
+      el.btnPrimary.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64A9 9 0 0 1 20.77 15"/><path d="M6.16 6.16a9 9 0 1 0 12.68 12.68"/><line x1="2" y1="2" x2="22" y2="22"/></svg>开会暂停`;
+      el.btnSecondary.hidden = false;
+      el.btnSecondary.textContent = '现在歇一下';
+      el.btnReset.hidden = false;
+      el.miniAction.textContent = '开会暂停';
+    } else if (phase === 'meeting') {
+      el.statusText.textContent = '开会勿扰 · 已静音';
+      el.timeSub.textContent = resumeAt ? fmtResumeLabel(resumeAt) : '放心开会，散会后点下方继续';
+      el.btnPrimary.className = 'btn primary';
+      el.btnPrimary.textContent = '散会了，继续守护';
+      el.btnSecondary.hidden = true;
+      el.btnReset.hidden = true;
+      el.miniStatus.textContent = resumeAt ? fmtResumeLabel(resumeAt) : '散会后点击恢复';
+      el.miniAction.textContent = '恢复';
+      syncMeetingChips();
+    } else if (phase === 'snoozed') {
+      el.statusText.textContent = '稍后再提醒';
+      el.timeSub.textContent = `${fmtTimeOfDay(resumeAt)} 再轻声叫你休息`;
+      el.btnPrimary.className = 'btn primary';
+      el.btnPrimary.textContent = '现在就去歇一下';
+      el.btnSecondary.hidden = false;
+      el.btnSecondary.textContent = '开会暂停';
+      el.btnReset.hidden = true;
+      el.miniStatus.textContent = '稍后提醒休息';
+      el.miniAction.textContent = '去休息';
+    } else if (phase === 'alert') {
+      el.statusText.textContent = '到点啦 · 该歇一下';
+      el.timeSub.textContent = `${currentTheme().name}：${currentTheme().cue}`;
+      el.btnPrimary.className = 'btn primary';
+      el.btnPrimary.textContent = `跟着歇 ${settings.rest} 分钟`;
+      el.btnSecondary.hidden = false;
+      el.btnSecondary.textContent = '5 分钟后';
+      el.btnReset.hidden = true;
+      el.miniStatus.textContent = currentTheme().name;
+      el.miniAction.textContent = '去休息';
+    } else if (phase === 'resting') {
+      el.statusText.textContent = `休息中 · ${currentTheme().name}`;
+      el.timeSub.textContent = currentTheme().cue;
+      el.btnPrimary.className = 'btn primary';
+      el.btnPrimary.textContent = '展开沉浸休息画面';
+      el.btnSecondary.hidden = false;
+      el.btnSecondary.textContent = '歇好了';
+      el.btnReset.hidden = true;
+      el.miniStatus.textContent = currentTheme().name;
+      el.miniAction.textContent = '展开休息';
+    }
 
-  function openCalm() {
-    const t = theme();
-    el.calmTitle.textContent = t.name;
-    el.calmCue.textContent = t.cue;
-    el.calmImg.src = './assets/theme-' + t.id + '.png';
-    if (calmFromTest) calmTestRemaining = breakSeconds() * 1000;
-    el.overlayCalm.hidden = false;
-    renderClock();
-    if (document.documentElement.requestFullscreen) {
-      document.documentElement.requestFullscreen().catch(() => { /* 宿主禁止时仅铺满页面 */ });
+    // 底部极轻正向回馈（松果小点）
+    const todayCount = restDays[todayKey()] || 0;
+    el.todayRestLabel.textContent =
+      todayCount > 0 ? `今天已放青松 ${todayCount} 次` : '今天还没歇过';
+    el.coneDots.textContent = '';
+    const dotsToShow = Math.min(todayCount, 8);
+    for (let i = 0; i < dotsToShow; i++) {
+      const d = document.createElement('span');
+      d.className = 'cone-dot';
+      el.coneDots.appendChild(d);
     }
   }
 
-  function closeCalm() {
-    el.overlayCalm.hidden = true;
-    if (document.fullscreenElement && document.exitFullscreen) {
-      document.exitFullscreen().catch(() => { /* 忽略 */ });
+  function renderSettingsPanel() {
+    el.setWork.value = settings.work;
+    el.setRest.value = settings.rest;
+    el.setNotify.checked = settings.notify;
+    el.setSound.checked = settings.sound;
+    el.setAutostart.checked = settings.autoStart;
+    if (el.autostartSub) {
+      el.autostartSub.textContent = `每天打开浏览器直接开始 ${settings.work} 分钟循环`;
     }
-  }
+    updateNotifyStatus();
+    syncSoundUI();
 
-  function openPause() {
-    pauseMode = 'duration';
-    pauseMinutes = 30;
-    el.pauseCustom.value = '';
-    const until = new Date(Date.now() + 60 * 60000);
-    el.pauseUntil.value = pad(until.getHours()) + ':' + pad(until.getMinutes());
-    syncPauseUI();
-    el.overlayPause.hidden = false;
-  }
-
-  function pauseTargetTs() {
-    if (pauseMode === 'duration') {
-      const custom = parseInt(el.pauseCustom.value, 10);
-      const minutes = Number.isFinite(custom) && custom > 0 ? Math.min(720, custom) : pauseMinutes;
-      return Date.now() + minutes * 60000;
-    }
-    const parts = (el.pauseUntil.value || '').split(':');
-    if (parts.length !== 2) return 0;
-    const target = new Date();
-    target.setHours(parseInt(parts[0], 10), parseInt(parts[1], 10), 0, 0);
-    if (target.getTime() <= Date.now()) target.setDate(target.getDate() + 1);
-    return target.getTime();
-  }
-
-  function syncPauseUI() {
-    el.pauseModeDuration.classList.toggle('is-on', pauseMode === 'duration');
-    el.pauseModeUntil.classList.toggle('is-on', pauseMode === 'until');
-    el.pauseBodyDuration.hidden = pauseMode !== 'duration';
-    el.pauseBodyUntil.hidden = pauseMode !== 'until';
-    Array.from(el.pauseChips.children).forEach((chip) => {
-      chip.classList.toggle('is-on', pauseMode === 'duration' && !el.pauseCustom.value && Number(chip.dataset.min) === pauseMinutes);
+    // 同步预设高亮
+    Array.from(el.presetRow.children).forEach((btn) => {
+      const match =
+        Number(btn.dataset.work) === settings.work &&
+        Number(btn.dataset.rest) === settings.rest;
+      btn.classList.toggle('is-on', match);
     });
-    const ts = pauseTargetTs();
-    el.pauseResumeNote.textContent = ts > 0 ? '⏱ ' + resumeLabel(ts) + ' 恢复计时' : '⏱ 选一个恢复时间';
+
+    // 本周松林小记（只记休息次数）
+    el.groveWeek.textContent = '';
+    let weekSum = 0;
+    const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      const k = dateKey(d);
+      const c = restDays[k] || 0;
+      weekSum += c;
+
+      const col = document.createElement('div');
+      col.className = 'grove-day' + (i === 0 ? ' is-today' : '');
+      const badge = document.createElement('div');
+      badge.className = 'grove-badge' + (c > 0 ? ' has-rest' : '');
+      badge.textContent = c > 0 ? String(c) : '·';
+      badge.title = `${d.getMonth() + 1}月${d.getDate()}日：放青松 ${c} 次`;
+      const lbl = document.createElement('span');
+      lbl.textContent = i === 0 ? '今' : weekdays[d.getDay()];
+      col.appendChild(badge);
+      col.appendChild(lbl);
+      el.groveWeek.appendChild(col);
+    }
+    el.groveWeekTotal.textContent = `本周已放青松 ${weekSum} 次`;
+    el.groveWarmNote.textContent =
+      weekSum >= 10 ? '节奏很棒，照顾好自己 ✨' : weekSum > 0 ? '每一次停下来都很值得' : '从今天第一颗小松果开始吧';
   }
 
-  // ---------- 页签 ----------
+  // ---------- 戳一戳松松互动彩蛋 ----------
+  function pokePine() {
+    pines.main.classList.remove('is-poked');
+    void pines.main.offsetWidth;
+    pines.main.classList.add('is-poked');
 
-  function switchTab(name) {
-    const map = { timer: [el.tabTimer, el.pageTimer], log: [el.tabLog, el.pageLog], settings: [el.tabSettings, el.pageSettings] };
-    Object.entries(map).forEach(([key, [tab, page]]) => {
-      const on = key === name;
-      tab.classList.toggle('is-on', on);
-      tab.setAttribute('aria-selected', String(on));
-      page.hidden = !on;
-    });
-    if (name === 'log') renderLog();
-    if (name === 'timer') renderToday();
+    // 飘出 3 棵迷你小松树
+    el.leafBurst.textContent = '';
+    for (let i = 0; i < 3; i++) {
+      const pine = document.createElement('span');
+      pine.className = 'leaf-particle';
+      pine.innerHTML = MINI_PINE_SVG;
+      const angle = -130 + i * 45 + (Math.random() * 20 - 10);
+      const dist = 46 + Math.random() * 24;
+      pine.style.setProperty('--lx', `${Math.round(Math.cos((angle * Math.PI) / 180) * dist)}px`);
+      pine.style.setProperty('--ly', `${Math.round(Math.sin((angle * Math.PI) / 180) * dist)}px`);
+      pine.style.setProperty('--lr', `${Math.round(Math.random() * 50 - 25)}deg`);
+      el.leafBurst.appendChild(pine);
+    }
+
+    const bucket = isNudgePhase()
+      ? POKE_LINES.nudge
+      : POKE_LINES[phase] || POKE_LINES.working;
+    const text = bucket[Math.floor(Math.random() * bucket.length)];
+    el.pokeBubble.textContent = text;
+    el.pokeBubble.classList.add('is-show');
+    clearTimeout(pokeTimer);
+    pokeTimer = setTimeout(() => el.pokeBubble.classList.remove('is-show'), 2300);
   }
 
-  // ---------- 事件 ----------
+  // ---------- 心跳 ----------
+  let lastNudgeState = false;
+  function tick() {
+    const now = Date.now();
+    if (phase === 'working') {
+      remaining = Math.max(0, endsAt - now);
+      const nudging = isNudgePhase();
+      if (nudging !== lastNudgeState) {
+        lastNudgeState = nudging;
+        render();
+      }
+      if (remaining <= 0) {
+        lastNudgeState = false;
+        enterAlert(true);
+      } else {
+        renderTimeAndDial();
+      }
+    } else if (phase === 'resting') {
+      remaining = Math.max(0, endsAt - now);
+      if (remaining <= 0) {
+        completeRest(false);
+      } else {
+        renderTimeAndDial();
+        if (!el.sanctuary.hidden) updateSanctuaryGuide();
+      }
+    } else if (phase === 'meeting' && resumeAt > 0 && now >= resumeAt) {
+      resumeFromMeeting(false);
+    } else if (phase === 'snoozed') {
+      if (now >= resumeAt) {
+        enterAlert(true);
+      } else {
+        renderTimeAndDial();
+      }
+    } else if (previewMode && !el.sanctuary.hidden && !el.sanctuaryActive.hidden) {
+      previewRestRemaining = Math.max(0, previewRestRemaining - 250);
+      renderTimeAndDial();
+      updateSanctuaryGuide();
+      if (previewRestRemaining <= 0) showRestComplete(true);
+    }
+  }
 
+  // ---------- 事件绑定 ----------
   el.btnPrimary.addEventListener('click', () => {
-    if (phase === 'idle') startWork();
-    else if (phase === 'break') startRest(false);
-    else if (phase === 'paused') resumeFromPause(false);
-    else if (phase === 'snoozed') { phase = 'break'; startRest(false); }
+    if (phase === 'idle') startGuard(true);
+    else if (phase === 'working') enterMeetingPause();
+    else if (phase === 'meeting') resumeFromMeeting(false);
+    else if (phase === 'snoozed') startRest(true);
+    else if (phase === 'alert') startRest(true);
+    else if (phase === 'resting') openSanctuary(false);
   });
 
-  el.btnPause.addEventListener('click', openPause);
-  el.btnTestRemind.addEventListener('click', () => showBreak(true));
-  el.btnShuffle.addEventListener('click', rollTheme);
-  el.cfPrev.addEventListener('click', () => setCfIndex(cfIndex - 1));
-  el.cfNext.addEventListener('click', () => setCfIndex(cfIndex + 1));
-  el.coverflow.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowLeft') { event.preventDefault(); setCfIndex(cfIndex - 1); }
-    if (event.key === 'ArrowRight') { event.preventDefault(); setCfIndex(cfIndex + 1); }
+  el.btnSecondary.addEventListener('click', () => {
+    if (phase === 'idle' || phase === 'working' || phase === 'meeting') startRest(true);
+    else if (phase === 'snoozed') enterMeetingPause();
+    else if (phase === 'alert') snoozeAlert();
+    else if (phase === 'resting') completeRest(false);
   });
-  el.btnGotoLog.addEventListener('click', () => switchTab('log'));
-  el.tabTimer.addEventListener('click', () => switchTab('timer'));
-  el.tabLog.addEventListener('click', () => switchTab('log'));
-  el.tabSettings.addEventListener('click', () => switchTab('settings'));
 
-  el.breakStart.addEventListener('click', () => {
-    if (testMode) { hideBreak(); toast('这只是预览，计时不受影响'); return; }
-    startRest(false);
+  el.btnReset.addEventListener('click', () => {
+    startGuard(true);
+    toast(`已重置为新的 ${settings.work} 分钟守护`);
   });
-  el.breakFull.addEventListener('click', () => {
-    if (testMode) { calmFromTest = true; hideBreak(); openCalm(); return; }
-    calmFromTest = false;
+
+  el.timeMain.addEventListener('click', () => {
+    if (phase !== 'working') return;
+    showExactSeconds = !showExactSeconds;
+    render();
+  });
+
+  el.dialStage.addEventListener('click', pokePine);
+  el.dialStage.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') pokePine();
+  });
+
+  el.btnSwapCue.addEventListener('click', () => swapTheme(true));
+
+  // 开会快捷芯片
+  el.meetingChips.addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    const mode = chip.dataset.mode;
+    if (mode === 'min') setMeetingAutoResume('min', Number(chip.dataset.min));
+    else setMeetingAutoResume(mode);
+  });
+
+  el.meetingUntilInput.addEventListener('input', () => {
+    if (meetingMode === 'until') {
+      resumeAt = parseUntilTime(el.meetingUntilInput.value);
+      syncMeetingChips();
+      save();
+      render();
+    }
+  });
+
+  // 顶栏工具
+  el.btnAmbient.addEventListener('click', toggleAmbientWind);
+  el.btnMini.addEventListener('click', () => document.body.classList.toggle('is-mini'));
+  el.miniExpand.addEventListener('click', () => document.body.classList.remove('is-mini'));
+  el.miniAction.addEventListener('click', () => el.btnPrimary.click());
+  el.btnSettings.addEventListener('click', openSettings);
+  el.btnOpenGrove.addEventListener('click', openSettings);
+
+  // 提醒弹层
+  el.alertPineSwap.addEventListener('click', () => swapTheme(false));
+  el.alertStart.addEventListener('click', () => {
+    if (previewMode) {
+      hideAlert();
+      openSanctuary(true);
+      return;
+    }
     startRest(true);
   });
-  el.breakSnooze.addEventListener('click', () => {
-    if (testMode) { hideBreak(); toast('这只是预览，计时不受影响'); return; }
-    snooze();
+  el.alertSnooze.addEventListener('click', () => {
+    if (previewMode) {
+      hideAlert();
+      toast('预览已关闭，不影响当前计时');
+      return;
+    }
+    snoozeAlert();
   });
-  el.breakSkip.addEventListener('click', () => {
-    if (testMode) { hideBreak(); return; }
+  el.alertSkip.addEventListener('click', () => {
+    if (previewMode) {
+      hideAlert();
+      return;
+    }
     skipBreak();
-    toast('好，跳过这次休息，继续专注');
-    startWork();
   });
-  el.breakClose.addEventListener('click', () => {
-    if (testMode) hideBreak();
-    else snooze();
+  el.alertClose.addEventListener('click', () => {
+    if (previewMode) {
+      hideAlert();
+      return;
+    }
+    snoozeAlert();
   });
-
-  el.pauseModeDuration.addEventListener('click', () => { pauseMode = 'duration'; syncPauseUI(); });
-  el.pauseModeUntil.addEventListener('click', () => { pauseMode = 'until'; syncPauseUI(); });
-  el.pauseChips.addEventListener('click', (event) => {
-    const chip = event.target.closest('.chip');
-    if (!chip) return;
-    pauseMinutes = Number(chip.dataset.min);
-    el.pauseCustom.value = '';
-    syncPauseUI();
-  });
-  el.pauseCustom.addEventListener('input', syncPauseUI);
-  el.pauseUntil.addEventListener('input', syncPauseUI);
-  el.pauseCancel.addEventListener('click', () => { el.overlayPause.hidden = true; });
-  el.pauseClose.addEventListener('click', () => { el.overlayPause.hidden = true; });
-  el.pauseConfirm.addEventListener('click', () => {
-    const ts = pauseTargetTs();
-    if (!(ts > Date.now())) { toast('先选一个有效的恢复时间'); return; }
-    el.overlayPause.hidden = true;
-    pauseUntil(ts);
+  el.btnNudgeMeeting.addEventListener('click', () => {
+    enterMeetingPause();
+    setMeetingAutoResume('min', 30);
+    toast('已转为开会静音 30 分钟，安心开会 🔕');
   });
 
-  el.calmDone.addEventListener('click', () => {
-    if (calmFromTest) { calmFromTest = false; closeCalm(); toast('这只是预览，计时不受影响'); return; }
-    if (phase === 'resting') { settleRest(Date.now()); }
-    finishRest(true);
-    toast('休息好了，开始下一个番茄吧');
-    startWork();
+  // 沉浸休息剧场
+  el.sanctuarySound.addEventListener('click', toggleAmbientWind);
+  el.sanctuarySwap.addEventListener('click', () => swapTheme(false));
+  el.sanctuaryPineBtn.addEventListener('click', () => swapTheme(false));
+  el.sanctuaryDone.addEventListener('click', () => {
+    if (previewMode) {
+      showRestComplete(true);
+      return;
+    }
+    completeRest(false);
   });
-  el.calmExit.addEventListener('click', () => { calmFromTest = false; closeCalm(); });
+  el.completeNext.addEventListener('click', finishCompleteAndStartNext);
+  el.completePause.addEventListener('click', () => {
+    clearCompleteCountdown();
+    swapTheme(false);
+    closeSanctuary();
+    render();
+    toast('好，先歇会儿，准备好再点开启守护');
+  });
+  el.sanctuaryMin.addEventListener('click', () => {
+    closeSanctuary();
+    if (phase === 'resting') toast('已在后台继续休息倒计时');
+  });
 
-  el.dayPrev.addEventListener('click', () => { logOffset = Math.max(-30, logOffset - 1); renderLog(); });
-  el.dayNext.addEventListener('click', () => { logOffset = Math.min(0, logOffset + 1); renderLog(); });
+  // 设置面板
+  el.settingsClose.addEventListener('click', closeSettings);
+  el.overlaySettings.addEventListener('click', (e) => {
+    if (e.target === el.overlaySettings) closeSettings();
+  });
 
-  const bindNumber = (input, key, min, max) => {
+  el.soundscapeRow.addEventListener('click', (e) => {
+    const btn = e.target.closest('.preset-btn');
+    if (!btn) return;
+    switchSoundScene(btn.dataset.scene);
+  });
+  el.btnSoundToggleSettings.addEventListener('click', toggleAmbientWind);
+  el.setAmbientVol.addEventListener('input', (e) => updateAmbientVolume(e.target.value));
+
+  el.presetRow.addEventListener('click', (e) => {
+    const btn = e.target.closest('.preset-btn');
+    if (!btn) return;
+    settings.work = Number(btn.dataset.work);
+    settings.rest = Number(btn.dataset.rest);
+    if (phase === 'idle') remaining = settings.work * 60000;
+    save();
+    renderSettingsPanel();
+    render();
+    toast(`已切换节奏：每 ${settings.work} 分钟休息 ${settings.rest} 分钟`);
+  });
+
+  const bindNum = (input, key, min, max) => {
     input.addEventListener('change', () => {
       settings[key] = clampInt(input.value, min, max, DEFAULT_SETTINGS[key]);
       input.value = settings[key];
       if (phase === 'idle' && key === 'work') remaining = settings.work * 60000;
       save();
+      renderSettingsPanel();
       render();
-      toast('节奏已更新，下一段倒计时生效');
+      toast('节奏已更新，下一轮生效');
     });
   };
-  bindNumber(el.setWork, 'work', 1, 180);
-  bindNumber(el.setShort, 'short', 1, 60);
-  bindNumber(el.setLong, 'long', 1, 90);
-  bindNumber(el.setCycle, 'cycle', 2, 8);
+  bindNum(el.setWork, 'work', 1, 120);
+  bindNum(el.setRest, 'rest', 1, 30);
 
   el.setNotify.addEventListener('change', () => {
     settings.notify = el.setNotify.checked;
-    if (settings.notify) {
-      requestNotify();
-      if ('Notification' in window && Notification.permission === 'denied') {
-        toast('浏览器已拒绝通知权限，请在系统设置里允许');
-      }
-    }
+    if (settings.notify) requestNotify();
     save();
+    updateNotifyStatus();
   });
+
   el.setSound.addEventListener('change', () => {
     settings.sound = el.setSound.checked;
     save();
-    if (settings.sound) ping();
+    if (settings.sound) playChime(true);
   });
-  el.setAutoBreak.addEventListener('change', () => { settings.autoBreak = el.setAutoBreak.checked; save(); });
 
-  el.btnClear.addEventListener('click', () => {
-    if (!window.confirm('确定清空全部记录吗？计时节奏设置会保留。')) return;
-    history = {};
-    logs = {};
-    if (phase === 'working' || phase === 'resting') {
-      openLogIfNeeded(phase === 'working' ? 'work' : 'rest', Date.now() - 1000);
-    }
+  el.btnTestChime.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    playChime(true);
+  });
+
+  el.setAutostart.addEventListener('change', () => {
+    settings.autoStart = el.setAutostart.checked;
     save();
-    render();
-    toast('记录已清空');
   });
 
-  document.addEventListener('keydown', (event) => {
-    if (event.code !== 'Space') return;
-    const tag = (event.target.tagName || '').toLowerCase();
-    if (tag === 'input' || tag === 'textarea' || tag === 'button') return;
-    if (!el.overlayPause.hidden || !el.overlayBreak.hidden || !el.overlayCalm.hidden) return;
-    event.preventDefault();
-    if (phase === 'working' || phase === 'resting') openPause();
-    else el.btnPrimary.click();
+  el.btnPreviewAlert.addEventListener('click', () => {
+    closeSettings();
+    openAlertModal(true);
   });
 
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
-  window.addEventListener('beforeunload', save);
-  window.addEventListener('resize', layoutCoverflow);
+  // 内联两步清空确认（零浏览器原生 confirm 弹窗！）
+  function resetClearButton() {
+    clearTimeout(clearArmTimer);
+    el.btnClearData.dataset.armed = '';
+    el.btnClearData.className = 'btn ghost';
+    el.btnClearData.textContent = '清空小记';
+  }
 
-  // ---------- 启动 ----------
-
-  load();
-  buildCoverflow();
-  render();
-  if (phase === 'break') showBreak(false);
-  setInterval(tick, 250);
-  setInterval(() => {
-    if (phase === 'working') {
-      settleWork(Date.now());
-    } else if (phase === 'resting') {
-      settleRest(Date.now());
-    } else {
+  el.btnClearData.addEventListener('click', () => {
+    if (el.btnClearData.dataset.armed !== '1') {
+      el.btnClearData.dataset.armed = '1';
+      el.btnClearData.className = 'btn danger-soft';
+      el.btnClearData.textContent = '再次点击确认清空';
+      clearTimeout(clearArmTimer);
+      clearArmTimer = setTimeout(resetClearButton, 3500);
       return;
     }
+    restDays = {};
+    resetClearButton();
     save();
-    renderToday();
-    if (!el.pageLog.hidden && logOffset === 0) renderLog();
-  }, 15000);
+    renderSettingsPanel();
+    render();
+    toast('松林小记已清空');
+  });
+
+  // 键盘快捷键：Esc 关闭弹层，Space 快速开会暂停 / 开启 / 恢复
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (!el.overlaySettings.hidden) { closeSettings(); return; }
+      if (!el.overlayAlert.hidden) {
+        if (previewMode) hideAlert();
+        else snoozeAlert();
+        return;
+      }
+      if (!el.sanctuary.hidden) { closeSanctuary(); return; }
+      return;
+    }
+
+    if (e.code !== 'Space') return;
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'button') return;
+    if (!el.overlaySettings.hidden || !el.overlayAlert.hidden || !el.sanctuary.hidden) return;
+    e.preventDefault();
+    el.btnPrimary.click();
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) tick();
+  });
+  window.addEventListener('beforeunload', save);
+
+  // ---------- 启动 ----------
+  updateDaytimeTheme();
+  load();
+  syncSoundUI();
+  if (phase === 'idle' && settings.autoStart) {
+    startGuard(true);
+  } else {
+    render();
+    if (phase === 'alert') openAlertModal(false);
+  }
+  setInterval(tick, 250);
+  setInterval(updateDaytimeTheme, 600000);
 })();

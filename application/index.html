@@ -6,8 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>放青松</title>
   <link rel="icon" type="image/svg+xml" href="./assets/app-icon.svg" />
-  <link rel="apple-touch-icon" href="./assets/app-icon.svg" />
-  <link rel="stylesheet" href="./app-v2.css?v=8" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/app-icon.png" />
+  <meta property="og:title" content="放青松" />
+  <meta property="og:description" content="一款为职场人设计的桌面休息守护应用，每隔 25 分钟温柔提醒你起身放松，开会时可一键静音暂停。" />
+  <meta property="og:image" content="./assets/app-icon.png" />
+  <link rel="stylesheet" href="./app.css?v=16" />
 </head>
 
 <body>
@@ -219,94 +222,102 @@
     </div>
 
     <div class="sanctuary-inner" id="sanctuary-active">
-      <div class="breath-stage" id="sanctuary-pine-btn" role="button" tabindex="0" title="点一下松松换个休息动作">
-        <div class="breath-halo" id="breath-halo"></div>
-        <div id="sanctuary-pine-mount"></div>
-      </div>
+      <div class="sanctuary-hero">
+        <div class="breath-stage" id="sanctuary-pine-btn" role="button" tabindex="0" title="点一下松松换个休息动作">
+          <div class="breath-halo" id="breath-halo"></div>
+          <div id="sanctuary-pine-mount"></div>
+        </div>
 
-      <h2 class="sanctuary-title" id="sanctuary-title">伸个懒腰</h2>
-      <p class="sanctuary-step" id="sanctuary-step">放下鼠标，站起来把双臂高高举过头顶</p>
+        <h2 class="sanctuary-title" id="sanctuary-title">伸个懒腰</h2>
+        <p class="sanctuary-step" id="sanctuary-step">放下鼠标，站起来把双臂高高举过头顶</p>
 
-      <!-- 专属微引导（闭眼养神：4-2-6 三色同步呼吸训练波形图 / 看远处：20 秒护眼倒数） -->
-      <div class="micro-guide" id="micro-guide" hidden>
-        <span class="micro-guide-label" id="micro-guide-label" data-seg="inhale">慢慢吸气 · 4 秒</span>
-        <div class="breath-wave-wrap" id="breath-wave-wrap" hidden>
-          <svg class="breath-wave-svg" viewBox="0 0 360 108" aria-hidden="true">
-            <defs>
-              <!-- 坐标锁定的三段呼吸色阶（0-4s 薄荷青 / 4-6s 暖琥珀 / 6-12s 宁静湖蓝） -->
-              <linearGradient id="waveTrackGrad" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="340" y2="0">
-                <stop offset="0%" stop-color="#5ee0a8" stop-opacity="0.3" />
-                <stop offset="31%" stop-color="#5ee0a8" stop-opacity="0.3" />
-                <stop offset="35%" stop-color="#f0d484" stop-opacity="0.34" />
-                <stop offset="48%" stop-color="#f0d484" stop-opacity="0.34" />
-                <stop offset="53%" stop-color="#7ec6e8" stop-opacity="0.3" />
-                <stop offset="100%" stop-color="#7ec6e8" stop-opacity="0.3" />
-              </linearGradient>
-              <linearGradient id="waveActiveGrad" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="340" y2="0">
-                <stop offset="0%" stop-color="#5ee0a8" />
-                <stop offset="31%" stop-color="#6ae8b0" />
-                <stop offset="36%" stop-color="#f2d685" />
-                <stop offset="48%" stop-color="#f2d685" />
-                <stop offset="54%" stop-color="#7ec6e8" />
-                <stop offset="100%" stop-color="#68b6df" />
-              </linearGradient>
-              <linearGradient id="waveAreaFadeY" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42" />
-                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-              </linearGradient>
-              <mask id="waveAreaMask">
-                <rect x="0" y="18" width="360" height="76" fill="url(#waveAreaFadeY)" />
-              </mask>
-            </defs>
-            <!-- 三段节点参考微垂线（4s / 6s 拐点） -->
-            <line x1="126.7" y1="20" x2="126.7" y2="88" stroke="rgba(240,212,132,0.22)" stroke-dasharray="3 4" />
-            <line x1="180" y1="20" x2="180" y2="88" stroke="rgba(126,198,232,0.22)" stroke-dasharray="3 4" />
-            <!-- 完整 4-2-6 三色底轨（一眼区分吸-屏-呼三段） -->
-            <path class="wave-track" id="wave-track" d="" fill="none" stroke="url(#waveTrackGrad)" stroke-width="2.8" stroke-linecap="round" />
-            <!-- 已走过的三色渐变光幕面积 -->
-            <path class="wave-area" id="wave-area" d="" fill="url(#waveActiveGrad)" mask="url(#waveAreaMask)" />
-            <!-- 实时点亮的三色高亮呼吸轨迹 -->
-            <path class="wave-main" id="wave-main" d="" fill="none" stroke="url(#waveActiveGrad)" stroke-width="3.8" stroke-linecap="round" />
-            <!-- 垂落引导微线 -->
-            <line class="wave-drop" id="wave-drop" x1="20" y1="86" x2="20" y2="88" stroke="#5ee0a8" stroke-opacity="0.45" stroke-width="1.5" />
-            <!-- 随呼吸爬升/平停/缓降的三色光珠 -->
-            <circle class="wave-orb-halo" id="wave-orb-halo" cx="20" cy="86" r="14" />
-            <circle class="wave-orb" id="wave-orb" cx="20" cy="86" r="5.5" />
-          </svg>
-          <div class="breath-tempo" id="breath-tempo" aria-hidden="true">
-            <span class="tempo-seg" data-seg="inhale"><i class="seg-dot"></i>吸气 4s</span>
-            <span class="tempo-seg" data-seg="hold"><i class="seg-dot"></i>屏息 2s</span>
-            <span class="tempo-seg" data-seg="exhale"><i class="seg-dot"></i>呼气 6s</span>
+        <!-- 专属微引导（闭眼养神：4-2-6 三色同步呼吸训练波形图 / 看远处：20 秒护眼倒数） -->
+        <div class="micro-guide" id="micro-guide" hidden>
+          <span class="micro-guide-label" id="micro-guide-label" data-seg="inhale">慢慢吸气 · 4 秒</span>
+          <div class="breath-wave-wrap" id="breath-wave-wrap" hidden>
+            <svg class="breath-wave-svg" viewBox="0 0 360 108" aria-hidden="true">
+              <defs>
+                <!-- 坐标锁定的三段呼吸色阶（0-4s 薄荷青 / 4-6s 暖琥珀 / 6-12s 宁静湖蓝） -->
+                <linearGradient id="waveTrackGrad" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="340" y2="0">
+                  <stop offset="0%" stop-color="#5ee0a8" stop-opacity="0.3" />
+                  <stop offset="31%" stop-color="#5ee0a8" stop-opacity="0.3" />
+                  <stop offset="35%" stop-color="#f0d484" stop-opacity="0.34" />
+                  <stop offset="48%" stop-color="#f0d484" stop-opacity="0.34" />
+                  <stop offset="53%" stop-color="#7ec6e8" stop-opacity="0.3" />
+                  <stop offset="100%" stop-color="#7ec6e8" stop-opacity="0.3" />
+                </linearGradient>
+                <linearGradient id="waveActiveGrad" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="340" y2="0">
+                  <stop offset="0%" stop-color="#5ee0a8" />
+                  <stop offset="31%" stop-color="#6ae8b0" />
+                  <stop offset="36%" stop-color="#f2d685" />
+                  <stop offset="48%" stop-color="#f2d685" />
+                  <stop offset="54%" stop-color="#7ec6e8" />
+                  <stop offset="100%" stop-color="#68b6df" />
+                </linearGradient>
+                <linearGradient id="waveAreaFadeY" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </linearGradient>
+                <mask id="waveAreaMask">
+                  <rect x="0" y="18" width="360" height="76" fill="url(#waveAreaFadeY)" />
+                </mask>
+              </defs>
+              <!-- 三段节点参考微垂线（4s / 6s 拐点） -->
+              <line x1="126.7" y1="20" x2="126.7" y2="88" stroke="rgba(240,212,132,0.22)" stroke-dasharray="3 4" />
+              <line x1="180" y1="20" x2="180" y2="88" stroke="rgba(126,198,232,0.22)" stroke-dasharray="3 4" />
+              <!-- 完整 4-2-6 三色底轨（一眼区分吸-屏-呼三段） -->
+              <path class="wave-track" id="wave-track" d="" fill="none" stroke="url(#waveTrackGrad)" stroke-width="2.8" stroke-linecap="round" />
+              <!-- 已走过的三色渐变光幕面积 -->
+              <path class="wave-area" id="wave-area" d="" fill="url(#waveActiveGrad)" mask="url(#waveAreaMask)" />
+              <!-- 实时点亮的三色高亮呼吸轨迹 -->
+              <path class="wave-main" id="wave-main" d="" fill="none" stroke="url(#waveActiveGrad)" stroke-width="3.8" stroke-linecap="round" />
+              <!-- 垂落引导微线 -->
+              <line class="wave-drop" id="wave-drop" x1="20" y1="86" x2="20" y2="88" stroke="#5ee0a8" stroke-opacity="0.45" stroke-width="1.5" />
+              <!-- 随呼吸爬升/平停/缓降的三色光珠 -->
+              <circle class="wave-orb-halo" id="wave-orb-halo" cx="20" cy="86" r="14" />
+              <circle class="wave-orb" id="wave-orb" cx="20" cy="86" r="5.5" />
+            </svg>
+            <div class="breath-tempo" id="breath-tempo" aria-hidden="true">
+              <span class="tempo-seg" data-seg="inhale"><i class="seg-dot"></i>吸气 4s</span>
+              <span class="tempo-seg" data-seg="hold"><i class="seg-dot"></i>屏息 2s</span>
+              <span class="tempo-seg" data-seg="exhale"><i class="seg-dot"></i>呼气 6s</span>
+            </div>
+          </div>
+          <div class="micro-track" id="micro-track" hidden>
+            <div class="micro-fill" id="micro-fill"></div>
           </div>
         </div>
-        <div class="micro-track" id="micro-track" hidden>
-          <div class="micro-fill" id="micro-fill"></div>
-        </div>
       </div>
 
-      <p class="sanctuary-clock" id="sanctuary-clock">05:00</p>
+      <div class="sanctuary-dock">
+        <p class="sanctuary-clock" id="sanctuary-clock">05:00</p>
 
-      <div class="sanctuary-actions">
-        <button class="btn primary" id="sanctuary-done" type="button">歇好了，继续工作</button>
-        <button class="btn ghost" id="sanctuary-min" type="button">收起画面</button>
+        <div class="sanctuary-actions">
+          <button class="btn primary" id="sanctuary-done" type="button">歇好了，继续工作</button>
+          <button class="btn ghost" id="sanctuary-min" type="button">收起画面</button>
+        </div>
       </div>
     </div>
 
     <!-- 休息结束庆祝画面 -->
     <div class="sanctuary-complete" id="sanctuary-complete" hidden>
       <div class="celebrate-leaves" id="celebrate-leaves" aria-hidden="true"></div>
-      <div class="complete-stage">
-        <div class="complete-halo" aria-hidden="true"></div>
-        <div id="complete-pine-mount"></div>
+      <div class="sanctuary-hero">
+        <div class="complete-stage">
+          <div class="complete-halo" aria-hidden="true"></div>
+          <div id="complete-pine-mount"></div>
+        </div>
+        <p class="complete-kicker" id="complete-kicker">充电完成</p>
+        <h2 class="complete-title" id="complete-title">精神回来啦 🌲</h2>
+        <p class="complete-sub" id="complete-sub">背脊舒展开了，肩膀和眼睛谢谢你</p>
+        <div class="complete-cones" id="complete-cones" aria-label="今日松果"></div>
       </div>
-      <p class="complete-kicker" id="complete-kicker">充电完成</p>
-      <h2 class="complete-title" id="complete-title">精神回来啦 🌲</h2>
-      <p class="complete-sub" id="complete-sub">背脊舒展开了，肩膀和眼睛谢谢你</p>
-      <div class="complete-cones" id="complete-cones" aria-label="今日松果"></div>
-      <p class="complete-auto-note" id="complete-auto-note">6 秒后自动开启下一轮 25 分钟守护</p>
-      <div class="sanctuary-actions">
-        <button class="btn primary" id="complete-next" type="button">立刻开启下一轮</button>
-        <button class="btn ghost" id="complete-pause" type="button">先歇会儿</button>
+      <div class="sanctuary-dock">
+        <p class="complete-auto-note" id="complete-auto-note">6 秒后自动开启下一轮 25 分钟守护</p>
+        <div class="sanctuary-actions">
+          <button class="btn primary" id="complete-next" type="button">立刻开启下一轮</button>
+          <button class="btn ghost" id="complete-pause" type="button">先歇会儿</button>
+        </div>
       </div>
     </div>
   </section>
@@ -356,6 +367,7 @@
             <input id="set-ambient-vol" type="range" min="10" max="100" step="5" value="60" />
           </label>
         </div>
+        <p class="ios-audio-tip">提示：iPhone 请关闭侧边静音键，切到后台时浏览器可能暂停背景音。</p>
       </div>
 
       <!-- 节奏 -->
@@ -419,7 +431,7 @@
           <label class="toggle-row">
             <span class="toggle-copy">
               <span class="toggle-title">打开页面自动开启守护</span>
-              <span class="toggle-sub">每天打开浏览器直接开始 25 分钟循环</span>
+              <span class="toggle-sub" id="autostart-sub">每天打开浏览器直接开始 25 分钟循环</span>
             </span>
             <span class="toggle-right">
               <input class="switch-input" id="set-autostart" type="checkbox" />
@@ -445,7 +457,7 @@
   <!-- 角落署名 -->
   <div class="author-corner" aria-label="作者署名">作者：熊杰</div>
 
-  <script src="./app-v2.js?v=8"></script>
+  <script src="./app.js?v=16"></script>
 </body>
 
 </html>

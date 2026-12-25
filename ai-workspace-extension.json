@@ -1,9 +1,9 @@
 {
   "name": "fangqingsong",
   "displayName": "放青松",
-  "version": "1.0.0",
-  "description": "一个安静的桌面专注与休息提醒：每 25 分钟提醒你休息一下，开会可以暂停到指定时间，按天记录专注与休息时段，数据只存在本机。",
-  "author": "AIWorkspace",
+  "version": "2.0.0",
+  "description": "一款为职场人设计的桌面休息守护应用，每隔 25 分钟温柔提醒你起身放松，开会时可一键静音暂停。",
+  "author": "熊杰",
   "apiVersion": "^1.6.0",
   "permissions": {
     "storage": true
