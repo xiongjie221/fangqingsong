@@ -27,9 +27,15 @@
     <image class="svg-layer pine-foot-l" src="{{svgs.footL}}" />
     <image class="svg-layer pine-foot-r" src="{{svgs.footR}}" />
 
-    <!-- 常规小树枝手臂 -->
-    <image class="svg-layer pine-arm pine-arm-l" src="{{svgs.armL}}" />
-    <image class="svg-layer pine-arm pine-arm-r" src="{{svgs.armR}}" />
+    <!-- 常规小树枝手臂（含独立手腕关节，支持走两步灵动甩手腕） -->
+    <view class="svg-layer pine-arm pine-arm-l">
+      <image class="svg-layer" src="{{svgs.armForeL}}" />
+      <image class="svg-layer pine-wrist-l" src="{{svgs.armWristL}}" />
+    </view>
+    <view class="svg-layer pine-arm pine-arm-r">
+      <image class="svg-layer" src="{{svgs.armForeR}}" />
+      <image class="svg-layer pine-wrist-r" src="{{svgs.armWristR}}" />
+    </view>
 
     <!-- 伸懒腰专属弯曲握拳手臂 -->
     <image class="svg-layer pine-stretch-arm pine-stretch-l" src="{{svgs.stretchArmL}}" />

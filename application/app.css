@@ -961,15 +961,23 @@ body.is-mini .mini-capsule {
 }
 
 .pine-arm-l {
-  transform-origin: 54px 104px;
+  transform-origin: 52px 100px;
   opacity: 0;
   transition: opacity 0.25s ease;
 }
 
 .pine-arm-r {
-  transform-origin: 146px 104px;
+  transform-origin: 140px 100px;
   opacity: 0;
   transition: opacity 0.25s ease;
+}
+
+.pine-wrist-l {
+  transform-origin: 20px 72px;
+}
+
+.pine-wrist-r {
+  transform-origin: 172px 72px;
 }
 
 .pine-arm-stretch-l {
@@ -1091,8 +1099,8 @@ body.is-mini .mini-capsule {
 }
 
 @keyframes babyTapBlink {
-  0%, 34%, 72%, 100% { transform: scaleY(1); }
-  16%, 54% { transform: scaleY(0.12); }
+  0%, 16%, 56%, 100% { transform: scaleY(1); }
+  34% { transform: scaleY(0.12); }
 }
 
 .pine-emoji[data-state="working"] .pine-crown {
@@ -1202,81 +1210,83 @@ body.is-mini .mini-capsule {
   transform: translateX(12px) scale(0.85);
 }
 
-/* 5a. 伸个懒腰（无眉毛：眯眼上举 -> 伸到最高张大嘴睁开黑豆眼 -> 舒坦放下露出满足微笑） */
+/* 5a. 伸个懒腰（7.2s 节奏：眯眼上举 -> 最高点张大嘴睁黑豆眼 -> 微笑停顿 3 秒再循环） */
 .pine-emoji[data-state="rest-stretch"] .pine-eyes-open {
   opacity: 0;
   transform-origin: 96px 56.5px;
-  animation: restStretchEyesBean 5.4s ease-in-out infinite;
+  animation: restStretchEyesBean 7.2s ease-in-out infinite;
 }
 .pine-emoji[data-state="rest-stretch"] .pine-eyes-yawn {
   opacity: 1;
   transform-origin: 96px 56px;
-  animation: restStretchEyesSquint 5.4s ease-in-out infinite;
+  animation: restStretchEyesSquint 7.2s ease-in-out infinite;
 }
 .pine-emoji[data-state="rest-stretch"] .pine-mouth-smile {
   opacity: 0;
   transform-origin: 96px 66px;
-  animation: restStretchSmile 5.4s ease-in-out infinite;
+  animation: restStretchSmile 7.2s ease-in-out infinite;
 }
 .pine-emoji[data-state="rest-stretch"] .pine-mouth-yawn {
   opacity: 1;
   transform-origin: 96px 74px;
-  animation: restYawnMouth 5.4s ease-in-out infinite;
+  animation: restYawnMouth 7.2s ease-in-out infinite;
 }
 .pine-emoji[data-state="rest-stretch"] .pine-arm-stretch-l,
 .pine-emoji[data-state="rest-stretch"] .pine-arm-stretch-r { opacity: 1; }
 .pine-emoji[data-state="rest-stretch"] .pine-whole {
-  animation: restStretchBody 5.4s ease-in-out infinite;
+  animation: restStretchBody 7.2s ease-in-out infinite;
 }
 .pine-emoji[data-state="rest-stretch"] .pine-arm-stretch-l {
-  animation: restStretchArmL 5.4s ease-in-out infinite;
+  animation: restStretchArmL 7.2s ease-in-out infinite;
 }
 .pine-emoji[data-state="rest-stretch"] .pine-arm-stretch-r {
-  animation: restStretchArmR 5.4s ease-in-out infinite;
+  animation: restStretchArmR 7.2s ease-in-out infinite;
 }
 
 @keyframes restStretchBody {
-  0%, 100% { transform: scale(1.02, 0.98) translateY(1px); }
-  16% { transform: scale(0.98, 1.03) translateY(-1px); }
-  32%, 50% { transform: scale(0.92, 1.1) translateY(-6px); }
-  64% { transform: scale(1.04, 0.96) translateY(1.5px); }
-  72%, 92% { transform: scale(1, 1) translateY(0); }
+  0% { transform: scale(1.01, 0.99) translateY(0.5px); }
+  12% { transform: scale(0.98, 1.03) translateY(-1px); }
+  23%, 38% { transform: scale(0.92, 1.1) translateY(-6px); }
+  48% { transform: scale(1.03, 0.97) translateY(1px); }
+  53%, 95% { transform: scale(1, 1) translateY(0); }
+  100% { transform: scale(1.01, 0.99) translateY(0.5px); }
 }
 @keyframes restStretchArmL {
-  0%, 100% { transform: rotate(-18deg) translateY(3px); }
-  32%, 50% { transform: rotate(28deg) translateY(-4px); }
-  64%, 92% { transform: rotate(-22deg) translateY(4px); }
+  0% { transform: rotate(-18deg) translateY(3px); }
+  23%, 38% { transform: rotate(28deg) translateY(-4px); }
+  50%, 95% { transform: rotate(-22deg) translateY(4px); }
+  100% { transform: rotate(-18deg) translateY(3px); }
 }
 @keyframes restStretchArmR {
-  0%, 100% { transform: rotate(18deg) translateY(3px); }
-  32%, 50% { transform: rotate(-28deg) translateY(-4px); }
-  64%, 92% { transform: rotate(22deg) translateY(4px); }
+  0% { transform: rotate(18deg) translateY(3px); }
+  23%, 38% { transform: rotate(-28deg) translateY(-4px); }
+  50%, 95% { transform: rotate(22deg) translateY(4px); }
+  100% { transform: rotate(18deg) translateY(3px); }
 }
 @keyframes restYawnMouth {
-  0%, 8% { opacity: 1; transform: scale(0.38, 0.2); }
-  28% { opacity: 1; transform: scale(1, 1.05); }
-  42% { opacity: 1; transform: scale(1.08, 1.16); }
-  52% { opacity: 1; transform: scale(0.96, 1.02); }
-  60% { opacity: 1; transform: scale(0.36, 0.16); }
-  63%, 93% { opacity: 0; transform: scale(0.3, 0.12); }
-  97%, 100% { opacity: 1; transform: scale(0.38, 0.2); }
+  0%, 6% { opacity: 1; transform: scale(0.38, 0.2); }
+  21% { opacity: 1; transform: scale(1, 1.05); }
+  31% { opacity: 1; transform: scale(1.08, 1.16); }
+  39% { opacity: 1; transform: scale(0.96, 1.02); }
+  46% { opacity: 1; transform: scale(0.36, 0.16); }
+  49%, 95% { opacity: 0; transform: scale(0.3, 0.12); }
+  98%, 100% { opacity: 1; transform: scale(0.38, 0.2); }
 }
+/* 50% ~ 95%（约 3.24 秒）保持安静满足的微笑表情停顿 */
 @keyframes restStretchSmile {
-  0%, 60% { opacity: 0; transform: scale(0.86); }
-  64%, 91% { opacity: 1; transform: scale(1.04); }
-  96%, 100% { opacity: 0; transform: scale(0.86); }
+  0%, 46% { opacity: 0; transform: scale(0.86); }
+  50%, 94% { opacity: 1; transform: scale(1.03); }
+  98%, 100% { opacity: 0; transform: scale(0.86); }
 }
 @keyframes restStretchEyesSquint {
-  0%, 23% { opacity: 1; }
-  28%, 91% { opacity: 0; }
-  96%, 100% { opacity: 1; }
+  0%, 17% { opacity: 1; }
+  22%, 94% { opacity: 0; }
+  98%, 100% { opacity: 1; }
 }
 @keyframes restStretchEyesBean {
-  0%, 24% { opacity: 0; transform: scale(0.9, 0.35); }
-  29%, 73% { opacity: 1; transform: scale(1, 1); }
-  76% { opacity: 1; transform: scale(1, 0.14); }
-  79%, 90% { opacity: 1; transform: scale(1, 1); }
-  95%, 100% { opacity: 0; transform: scale(0.9, 0.35); }
+  0%, 18% { opacity: 0; transform: scale(0.9, 0.35); }
+  23%, 94% { opacity: 1; transform: scale(1, 1); }
+  98%, 100% { opacity: 0; transform: scale(0.9, 0.35); }
 }
 
 /* 5b. 喝口水（下雨啦，无树枝手，松松开心大笑微微跳跃，落地时溅起晶莹小水花） */
@@ -1493,8 +1503,22 @@ body.is-mini .mini-capsule {
 .pine-emoji[data-state="rest-eye"] .pine-eyes-open { opacity: 0; }
 .pine-emoji[data-state="rest-eye"] .pine-eyes-sleep { opacity: 1; }
 
-/* 5f. 走两步（无树枝手、单树干、统一黑豆豆眼，克制轻盈：微微跳两下 -> 安静停顿） */
+/* 5f. 走两步（单树干、黑豆豆眼 + 左右树枝手配合微跳两下节奏灵动甩手腕 -> 安静停顿） */
 .pine-emoji[data-state="rest-walk"] .pine-eyes-open { opacity: 1; }
+.pine-emoji[data-state="rest-walk"] .pine-arm-l,
+.pine-emoji[data-state="rest-walk"] .pine-arm-r { opacity: 1; }
+.pine-emoji[data-state="rest-walk"] .pine-arm-l {
+  animation: luxoWalkArmL 5.2s ease-in-out infinite;
+}
+.pine-emoji[data-state="rest-walk"] .pine-arm-r {
+  animation: luxoWalkArmR 5.2s ease-in-out infinite;
+}
+.pine-emoji[data-state="rest-walk"] .pine-wrist-l {
+  animation: luxoWalkWristL 5.2s ease-in-out infinite;
+}
+.pine-emoji[data-state="rest-walk"] .pine-wrist-r {
+  animation: luxoWalkWristR 5.2s ease-in-out infinite;
+}
 .pine-emoji[data-state="rest-walk"] .pine-whole {
   transform-origin: 97px 168px;
   animation: luxoHopBody 5.2s ease-in-out infinite;
@@ -1554,6 +1578,32 @@ body.is-mini .mini-capsule {
   68% { transform: translateX(-1.5px) scale(0.88); opacity: 0.76; }
   72% { transform: translateX(-3px) scale(1.05); opacity: 1; }
   75%, 100% { transform: translateX(-3px) scale(1); opacity: 1; }
+}
+
+/* 走两步树枝手臂与独立手腕关节同频“甩手腕”动画 */
+@keyframes luxoWalkArmL {
+  0%, 26%, 50%, 76%, 100% { transform: rotate(-22deg); }
+  3%, 14%, 53%, 64% { transform: rotate(-28deg); }
+  7%, 18%, 57%, 68% { transform: rotate(-12deg); }
+  11%, 22%, 61%, 72% { transform: rotate(-26deg); }
+}
+@keyframes luxoWalkArmR {
+  0%, 26%, 50%, 76%, 100% { transform: rotate(22deg); }
+  3%, 14%, 53%, 64% { transform: rotate(28deg); }
+  7%, 18%, 57%, 68% { transform: rotate(12deg); }
+  11%, 22%, 61%, 72% { transform: rotate(26deg); }
+}
+@keyframes luxoWalkWristL {
+  0%, 27%, 50%, 77%, 100% { transform: rotate(0deg); }
+  4%, 15%, 54%, 65% { transform: rotate(-24deg); }
+  8%, 19%, 58%, 69% { transform: rotate(26deg); }
+  12%, 23%, 62%, 73% { transform: rotate(-18deg); }
+}
+@keyframes luxoWalkWristR {
+  0%, 27%, 50%, 77%, 100% { transform: rotate(0deg); }
+  4%, 15%, 54%, 65% { transform: rotate(24deg); }
+  8%, 19%, 58%, 69% { transform: rotate(-26deg); }
+  12%, 23%, 62%, 73% { transform: rotate(18deg); }
 }
 
 /* 5g. 做几个深蹲（与喝口水同款黑豆眼 + 同款 #77d2fc 一滴汗落下消失循环） */

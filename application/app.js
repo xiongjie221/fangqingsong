@@ -166,14 +166,18 @@
             <rect x="103" y="144" width="16" height="25" rx="7" fill="var(--pine-trunk-dark)" />
           </g>
 
-          <!-- 左右小树枝手臂 -->
+          <!-- 左右小树枝手臂（手腕独立分组，走两步时配合微跳节奏灵动甩手腕） -->
           <g class="pine-arm-l">
             <path d="M52 100 C37 94 27 84 20 72" stroke="var(--pine-trunk)" stroke-width="5.5" stroke-linecap="round" fill="none" />
-            <path d="M20 72 L13 68 M20 72 L18 63 M20 72 L26 66" stroke="var(--pine-trunk)" stroke-width="3.6" stroke-linecap="round" />
+            <g class="pine-wrist-l">
+              <path d="M20 72 L13 68 M20 72 L18 63 M20 72 L26 66" stroke="var(--pine-trunk)" stroke-width="3.6" stroke-linecap="round" />
+            </g>
           </g>
           <g class="pine-arm-r">
             <path d="M140 100 C155 94 165 84 172 72" stroke="var(--pine-trunk)" stroke-width="5.5" stroke-linecap="round" fill="none" />
-            <path d="M172 72 L179 68 M172 72 L174 63 M172 72 L166 66" stroke="var(--pine-trunk)" stroke-width="3.6" stroke-linecap="round" />
+            <g class="pine-wrist-r">
+              <path d="M172 72 L179 68 M172 72 L174 63 M172 72 L166 66" stroke="var(--pine-trunk)" stroke-width="3.6" stroke-linecap="round" />
+            </g>
           </g>
 
           <!-- 左右伸懒腰小拳头手臂（伸个懒腰专属） -->
