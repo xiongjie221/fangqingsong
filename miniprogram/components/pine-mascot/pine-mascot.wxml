@@ -18,9 +18,9 @@
 
   <!-- 主角松松（全部共享 200x200 网页原版 SVG 坐标系，100% 像素级一致） -->
   <view class="svg-layer pine-whole">
-    <!-- 默认单树干（除走两步外所有状态显示） -->
+    <!-- 全状态统一单树干 -->
     <image class="svg-layer pine-trunk-single" src="{{svgs.trunkSingle}}" />
-    <!-- 双腿（仅走两步 rest-walk 显示） -->
+    <!-- 预留双脚层（默认隐藏） -->
     <image class="svg-layer pine-foot-l" src="{{svgs.footL}}" />
     <image class="svg-layer pine-foot-r" src="{{svgs.footR}}" />
 
@@ -40,10 +40,11 @@
       <view class="svg-layer pine-face-group">
         <image class="svg-layer" src="{{svgs.blush}}" />
 
-        <!-- 4 套眼睛表情 -->
+        <!-- 5 套眼睛表情 -->
         <image class="svg-layer pine-eyes-open" src="{{svgs.eyesOpen}}" />
         <image class="svg-layer pine-eyes-happy" src="{{svgs.eyesHappy}}" />
         <image class="svg-layer pine-eyes-sleep" src="{{svgs.eyesSleep}}" />
+        <image class="svg-layer pine-eyes-squat" src="{{svgs.eyesSquat}}" />
         <view class="svg-layer pine-eyes-yawn">
           <image class="svg-layer yawn-brows" src="{{svgs.yawnBrows}}" />
           <image class="svg-layer" src="{{svgs.yawnLids}}" />
@@ -55,8 +56,9 @@
         <image class="svg-layer pine-mouth-yawn" src="{{svgs.mouthYawn}}" />
       </view>
 
-      <!-- 头顶嫩芽 & 微溅水花星点 -->
+      <!-- 头顶嫩芽、深蹲额头汗滴 & 微溅水花星点 -->
       <image class="svg-layer pine-prop-sprout" src="{{svgs.sprout}}" />
+      <image class="svg-layer pine-prop-sweat" src="{{svgs.sweatDrop}}" />
       <image class="svg-layer crown-sparks" src="{{svgs.sparks}}" />
     </view>
   </view>

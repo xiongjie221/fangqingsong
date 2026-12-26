@@ -72,8 +72,9 @@
 .pine-mouth-yawn { transform-origin: 48% 37%; }
 .yawn-brows { transform-origin: 48% 22.5%; }
 .pine-prop-sprout { transform-origin: 48% 12.5%; }
+.pine-prop-sweat { transform-origin: 60% 21%; }
 
-/* 默认隐藏层（双腿默认隐藏，单树干默认显示！） */
+/* 默认隐藏层（全状态默认显示单树干） */
 .pine-foot-l,
 .pine-foot-r,
 .pine-arm,
@@ -81,9 +82,11 @@
 .pine-eyes-happy,
 .pine-eyes-sleep,
 .pine-eyes-yawn,
+.pine-eyes-squat,
 .pine-mouth-laugh,
 .pine-mouth-yawn,
 .pine-prop-sprout,
+.pine-prop-sweat,
 .crown-sparks,
 .pine-prop-rain,
 .rain-ground-splash,
@@ -494,34 +497,79 @@
   to { transform: scale(0.96); }
 }
 
-/* 5f. 走两步（唯一隐藏单树干、露出双腿交替迈步的状态） */
-.state-rest-walk .pine-trunk-single { opacity: 0; }
-.state-rest-walk .pine-foot-l,
-.state-rest-walk .pine-foot-r { opacity: 1; }
+/* 5f. 走两步（无树枝手、保持单棵树干，像皮克斯片头小台灯一样蓄力向前蹦蹦跳跳） */
 .state-rest-walk .pine-eyes-open { opacity: 0; }
 .state-rest-walk .pine-eyes-happy { opacity: 1; }
-.state-rest-walk .pine-arm { opacity: 1; }
-.state-rest-walk .pine-whole { animation: walkBob 0.9s ease-in-out infinite; }
-.state-rest-walk .pine-foot-l { animation: walkFootL 0.9s ease-in-out infinite; }
-.state-rest-walk .pine-foot-r { animation: walkFootR 0.9s ease-in-out infinite; }
-.state-rest-walk .pine-arm-l { animation: armWaveL 0.9s ease-in-out infinite; }
-.state-rest-walk .pine-arm-r { animation: armWaveR 0.9s ease-in-out infinite; }
-@keyframes walkBob {
-  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
-  50% { transform: translateY(-2.5%) rotate(1.5deg); }
+.state-rest-walk .pine-whole {
+  transform-origin: 48.5% 84%;
+  animation: luxoHopBody 3.2s ease-in-out infinite;
 }
-@keyframes walkFootL {
-  0%, 100% { transform: rotate(12deg) translateY(0); }
-  50% { transform: rotate(-14deg) translateY(-2%); }
+.state-rest-walk .pine-crown {
+  animation: luxoHopCrown 3.2s ease-in-out infinite;
 }
-@keyframes walkFootR {
-  0%, 100% { transform: rotate(-14deg) translateY(-2%); }
-  50% { transform: rotate(12deg) translateY(0); }
+.state-rest-walk .pine-face-group {
+  animation: luxoHopFace 3.2s ease-in-out infinite;
+}
+.state-rest-walk .pine-shadow {
+  animation: luxoHopShadow 3.2s ease-in-out infinite;
+}
+@keyframes luxoHopBody {
+  0% { transform: translate(-11%, 0) scale(1, 1) rotate(0deg); }
+  7% { transform: translate(-11%, 1%) scale(1.13, 0.82) rotate(7deg); }
+  16% { transform: translate(-5.5%, -7%) scale(0.92, 1.09) rotate(11deg); }
+  24% { transform: translate(0%, 1%) scale(1.15, 0.8) rotate(-4deg); }
+  31% { transform: translate(0%, 0.5%) scale(1.1, 0.86) rotate(7deg); }
+  39% { transform: translate(5.5%, -7%) scale(0.92, 1.09) rotate(11deg); }
+  47% { transform: translate(11%, 1%) scale(1.15, 0.8) rotate(-5deg); }
+  50% { transform: translate(11%, 0) scale(0.98, 1.03) rotate(0deg); }
+  57% { transform: translate(11%, 1%) scale(1.13, 0.82) rotate(-7deg); }
+  66% { transform: translate(5.5%, -7%) scale(0.92, 1.09) rotate(-11deg); }
+  74% { transform: translate(0%, 1%) scale(1.15, 0.8) rotate(4deg); }
+  81% { transform: translate(0%, 0.5%) scale(1.1, 0.86) rotate(-7deg); }
+  89% { transform: translate(-5.5%, -7%) scale(0.92, 1.09) rotate(-11deg); }
+  97% { transform: translate(-11%, 1%) scale(1.15, 0.8) rotate(5deg); }
+  100% { transform: translate(-11%, 0) scale(1, 1) rotate(0deg); }
+}
+@keyframes luxoHopCrown {
+  0%, 50%, 100% { transform: translateY(0) rotate(0deg); }
+  7%, 31% { transform: translateY(1%) rotate(-3deg); }
+  16%, 39% { transform: translateY(-0.5%) rotate(3deg); }
+  24%, 47% { transform: translateY(1.8%) rotate(6deg); }
+  57%, 81% { transform: translateY(1%) rotate(3deg); }
+  66%, 89% { transform: translateY(-0.5%) rotate(-3deg); }
+  74%, 97% { transform: translateY(1.8%) rotate(-6deg); }
+}
+@keyframes luxoHopFace {
+  0%, 50%, 100% { transform: translateX(0); }
+  6%, 46% { transform: translateX(3%); }
+  56%, 96% { transform: translateX(-3%); }
+}
+/* .pine-shadow 自身宽度为 54%，故 ±20.4% 位移精确等于容器的 ±11% */
+@keyframes luxoHopShadow {
+  0% { transform: translateX(-20.4%) scale(1); opacity: 1; }
+  7% { transform: translateX(-20.4%) scale(1.12); opacity: 1; }
+  16% { transform: translateX(-10.2%) scale(0.72); opacity: 0.56; }
+  24% { transform: translateX(0%) scale(1.15); opacity: 1; }
+  31% { transform: translateX(0%) scale(1.08); opacity: 1; }
+  39% { transform: translateX(10.2%) scale(0.72); opacity: 0.56; }
+  47% { transform: translateX(20.4%) scale(1.15); opacity: 1; }
+  50% { transform: translateX(20.4%) scale(1); opacity: 1; }
+  57% { transform: translateX(20.4%) scale(1.12); opacity: 1; }
+  66% { transform: translateX(10.2%) scale(0.72); opacity: 0.56; }
+  74% { transform: translateX(0%) scale(1.15); opacity: 1; }
+  81% { transform: translateX(0%) scale(1.08); opacity: 1; }
+  89% { transform: translateX(-10.2%) scale(0.72); opacity: 0.56; }
+  97% { transform: translateX(-20.4%) scale(1.15); opacity: 1; }
+  100% { transform: translateX(-20.4%) scale(1); opacity: 1; }
 }
 
-/* 5g. 做几个深蹲（无树枝手，高松树稳稳蹲缩成圆墩墩矮松树再站起） */
+/* 5g. 做几个深蹲（无树枝手，紧凑纯黑圆豆眼 + 额头流汗，高松树蹲缩成矮松树） */
 .state-rest-squat .pine-eyes-open { opacity: 0; }
-.state-rest-squat .pine-eyes-happy { opacity: 1; }
+.state-rest-squat .pine-eyes-squat { opacity: 1; }
+.state-rest-squat .pine-prop-sweat {
+  opacity: 1;
+  animation: pineSquatSweat 2.6s ease-in-out infinite;
+}
 .state-rest-squat .pine-whole {
   transform-origin: 48.5% 84%;
   animation: pineSquatBody 2.6s ease-in-out infinite;
@@ -534,14 +582,20 @@
 }
 @keyframes pineSquatBody {
   0%, 100% { transform: scale(0.95, 1.07); }
-  38%, 52% { transform: scale(1.16, 0.7); }
+  38%, 54% { transform: scale(1.16, 0.7); }
   82% { transform: scale(0.94, 1.08); }
 }
 @keyframes pineSquatCrown {
   0%, 100% { transform: translateY(-1%); }
-  38%, 52% { transform: translateY(3.5%); }
+  38%, 54% { transform: translateY(3.5%); }
 }
 @keyframes pineSquatShadow {
   0%, 100% { transform: scale(0.94); }
-  38%, 52% { transform: scale(1.18); }
+  38%, 54% { transform: scale(1.18); }
+}
+@keyframes pineSquatSweat {
+  0%, 100% { transform: translateY(-1%) scale(0.86); opacity: 0.78; }
+  34% { transform: translateY(1.2%) scale(1.05); opacity: 1; }
+  56% { transform: translateY(2.2%) scale(1.08); opacity: 1; }
+  84% { transform: translateY(-0.5%) scale(0.9); opacity: 0.85; }
 }

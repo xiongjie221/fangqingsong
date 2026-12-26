@@ -1009,12 +1009,14 @@ body.is-mini .mini-capsule {
 .pine-eyes-happy,
 .pine-eyes-sleep,
 .pine-eyes-yawn,
+.pine-eyes-squat,
 .pine-mouth-laugh,
 .pine-mouth-yawn,
 .pine-crown-water,
 .rain-ground-splash,
 .pine-prop-zzz,
 .pine-prop-sprout,
+.pine-prop-sweat,
 .pine-prop-rain,
 .pine-prop-cloud,
 .pine-prop-mute {
@@ -1418,46 +1420,83 @@ body.is-mini .mini-capsule {
 .pine-emoji[data-state="rest-eye"] .pine-eyes-open { opacity: 0; }
 .pine-emoji[data-state="rest-eye"] .pine-eyes-sleep { opacity: 1; }
 
-/* 5f. 走两步（唯一隐藏单树干、露出双腿交替迈步的状态） */
-.pine-emoji[data-state="rest-walk"] .pine-trunk-single { opacity: 0; }
-.pine-emoji[data-state="rest-walk"] .pine-foot-l,
-.pine-emoji[data-state="rest-walk"] .pine-foot-r { opacity: 1; }
+/* 5f. 走两步（无树枝手、保持单棵树干，像皮克斯片头小台灯一样蓄力向前蹦蹦跳跳） */
 .pine-emoji[data-state="rest-walk"] .pine-eyes-open { opacity: 0; }
 .pine-emoji[data-state="rest-walk"] .pine-eyes-happy { opacity: 1; }
-.pine-emoji[data-state="rest-walk"] .pine-arm-l,
-.pine-emoji[data-state="rest-walk"] .pine-arm-r { opacity: 1; }
 .pine-emoji[data-state="rest-walk"] .pine-whole {
-  animation: walkBob 0.9s ease-in-out infinite;
+  transform-origin: 97px 168px;
+  animation: luxoHopBody 3.2s ease-in-out infinite;
 }
-.pine-emoji[data-state="rest-walk"] .pine-foot-l {
-  animation: walkFootL 0.9s ease-in-out infinite;
+.pine-emoji[data-state="rest-walk"] .pine-crown {
+  animation: luxoHopCrown 3.2s ease-in-out infinite;
 }
-.pine-emoji[data-state="rest-walk"] .pine-foot-r {
-  animation: walkFootR 0.9s ease-in-out infinite;
+.pine-emoji[data-state="rest-walk"] .pine-face-group {
+  animation: luxoHopFace 3.2s ease-in-out infinite;
 }
-.pine-emoji[data-state="rest-walk"] .pine-arm-l {
-  animation: armWaveL 0.9s ease-in-out infinite;
-}
-.pine-emoji[data-state="rest-walk"] .pine-arm-r {
-  animation: armWaveR 0.9s ease-in-out infinite;
+.pine-emoji[data-state="rest-walk"] .pine-shadow {
+  animation: luxoHopShadow 3.2s ease-in-out infinite;
 }
 
-@keyframes walkBob {
-  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
-  50% { transform: translateY(-5px) rotate(1.5deg); }
-}
-@keyframes walkFootL {
-  0%, 100% { transform: rotate(12deg) translateY(0); }
-  50% { transform: rotate(-14deg) translateY(-4px); }
-}
-@keyframes walkFootR {
-  0%, 100% { transform: rotate(-14deg) translateY(-4px); }
-  50% { transform: rotate(12deg) translateY(0); }
+@keyframes luxoHopBody {
+  0% { transform: translate(-22px, 0) scale(1, 1) rotate(0deg); }
+  7% { transform: translate(-22px, 2px) scale(1.13, 0.82) rotate(7deg); }
+  16% { transform: translate(-11px, -14px) scale(0.92, 1.09) rotate(11deg); }
+  24% { transform: translate(0px, 2px) scale(1.15, 0.8) rotate(-4deg); }
+  31% { transform: translate(0px, 1px) scale(1.1, 0.86) rotate(7deg); }
+  39% { transform: translate(11px, -14px) scale(0.92, 1.09) rotate(11deg); }
+  47% { transform: translate(22px, 2px) scale(1.15, 0.8) rotate(-5deg); }
+  50% { transform: translate(22px, 0) scale(0.98, 1.03) rotate(0deg); }
+  57% { transform: translate(22px, 2px) scale(1.13, 0.82) rotate(-7deg); }
+  66% { transform: translate(11px, -14px) scale(0.92, 1.09) rotate(-11deg); }
+  74% { transform: translate(0px, 2px) scale(1.15, 0.8) rotate(4deg); }
+  81% { transform: translate(0px, 1px) scale(1.1, 0.86) rotate(-7deg); }
+  89% { transform: translate(-11px, -14px) scale(0.92, 1.09) rotate(-11deg); }
+  97% { transform: translate(-22px, 2px) scale(1.15, 0.8) rotate(5deg); }
+  100% { transform: translate(-22px, 0) scale(1, 1) rotate(0deg); }
 }
 
-/* 5g. 做几个深蹲（无树枝手，高松树稳稳蹲缩成圆墩墩矮松树再站起） */
+@keyframes luxoHopCrown {
+  0%, 50%, 100% { transform: translateY(0) rotate(0deg); }
+  7%, 31% { transform: translateY(2px) rotate(-3deg); }
+  16%, 39% { transform: translateY(-1px) rotate(3deg); }
+  24%, 47% { transform: translateY(3.5px) rotate(6deg); }
+  57%, 81% { transform: translateY(2px) rotate(3deg); }
+  66%, 89% { transform: translateY(-1px) rotate(-3deg); }
+  74%, 97% { transform: translateY(3.5px) rotate(-6deg); }
+}
+
+@keyframes luxoHopFace {
+  0%, 50%, 100% { transform: translateX(0); }
+  6%, 46% { transform: translateX(6px); }
+  56%, 96% { transform: translateX(-6px); }
+}
+
+@keyframes luxoHopShadow {
+  0% { transform: translateX(-22px) scale(1); opacity: 1; }
+  7% { transform: translateX(-22px) scale(1.12); opacity: 1; }
+  16% { transform: translateX(-11px) scale(0.72); opacity: 0.56; }
+  24% { transform: translateX(0px) scale(1.15); opacity: 1; }
+  31% { transform: translateX(0px) scale(1.08); opacity: 1; }
+  39% { transform: translateX(11px) scale(0.72); opacity: 0.56; }
+  47% { transform: translateX(22px) scale(1.15); opacity: 1; }
+  50% { transform: translateX(22px) scale(1); opacity: 1; }
+  57% { transform: translateX(22px) scale(1.12); opacity: 1; }
+  66% { transform: translateX(11px) scale(0.72); opacity: 0.56; }
+  74% { transform: translateX(0px) scale(1.15); opacity: 1; }
+  81% { transform: translateX(0px) scale(1.08); opacity: 1; }
+  89% { transform: translateX(-11px) scale(0.72); opacity: 0.56; }
+  97% { transform: translateX(-22px) scale(1.15); opacity: 1; }
+  100% { transform: translateX(-22px) scale(1); opacity: 1; }
+}
+
+/* 5g. 做几个深蹲（无树枝手，紧凑纯黑圆豆眼 + 额头流汗，高松树蹲缩成矮松树） */
 .pine-emoji[data-state="rest-squat"] .pine-eyes-open { opacity: 0; }
-.pine-emoji[data-state="rest-squat"] .pine-eyes-happy { opacity: 1; }
+.pine-emoji[data-state="rest-squat"] .pine-eyes-squat { opacity: 1; }
+.pine-emoji[data-state="rest-squat"] .pine-prop-sweat {
+  opacity: 1;
+  transform-origin: 120px 42px;
+  animation: pineSquatSweat 2.6s ease-in-out infinite;
+}
 .pine-emoji[data-state="rest-squat"] .pine-whole {
   transform-origin: 97px 168px;
   animation: pineSquatBody 2.6s ease-in-out infinite;
@@ -1471,16 +1510,22 @@ body.is-mini .mini-capsule {
 
 @keyframes pineSquatBody {
   0%, 100% { transform: scale(0.95, 1.07); }
-  38%, 52% { transform: scale(1.16, 0.7); }
+  38%, 54% { transform: scale(1.16, 0.7); }
   82% { transform: scale(0.94, 1.08); }
 }
 @keyframes pineSquatCrown {
   0%, 100% { transform: translateY(-2px); }
-  38%, 52% { transform: translateY(7px); }
+  38%, 54% { transform: translateY(7px); }
 }
 @keyframes pineSquatShadow {
   0%, 100% { transform: scale(0.94); }
-  38%, 52% { transform: scale(1.18); }
+  38%, 54% { transform: scale(1.18); }
+}
+@keyframes pineSquatSweat {
+  0%, 100% { transform: translateY(-2px) scale(0.86); opacity: 0.78; }
+  34% { transform: translateY(2.5px) scale(1.05); opacity: 1; }
+  56% { transform: translateY(4.5px) scale(1.08); opacity: 1; }
+  84% { transform: translateY(-1px) scale(0.9); opacity: 0.85; }
 }
 
 /* 戳一戳果冻弹跳 */

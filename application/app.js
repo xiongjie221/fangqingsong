@@ -111,7 +111,7 @@
     rain: { label: '松林细雨', icon: '🌧️', src: './assets/audio/rain.mp3?v=14' },
   };
 
-  // ---------- 可编程分层动态「松松 Emoji」SVG 工厂（单树干原画形象，仅走两步切换双脚） ----------
+  // ---------- 可编程分层动态「松松 Emoji」SVG 工厂（全状态统一单树干原画形象） ----------
   function createPineSVG(sizeClass = '') {
     return `
       <svg class="pine-emoji ${sizeClass}" viewBox="0 0 200 200" aria-hidden="true">
@@ -247,6 +247,12 @@
                 <path d="M101 54.5 L115 57.5" stroke="var(--pine-face)" stroke-width="3.1" stroke-linecap="round" fill="none" />
               </g>
 
+              <!-- 表情 E：深蹲认真呆萌纯黑圆豆眼（参考手绘原图紧凑黑豆眼，无高光） -->
+              <g class="pine-eyes-squat" filter="url(#crayon-soft)">
+                <ellipse cx="89.2" cy="54.8" rx="3.9" ry="4.7" fill="#141e18" />
+                <ellipse cx="102.8" cy="54.8" rx="3.9" ry="4.7" fill="#141e18" />
+              </g>
+
               <!-- 温柔小微笑（原画同款精致 U 型弧线） -->
               <path class="pine-mouth-smile" d="M90.5 63.5 Q96 70.5 101.5 64" stroke="var(--pine-face)" stroke-width="2.9" stroke-linecap="round" fill="none" />
 
@@ -271,6 +277,12 @@
                 <line x1="48" y1="68" x2="42" y2="65" />
                 <line x1="142" y1="68" x2="148" y2="65" />
               </g>
+            </g>
+
+            <!-- 道具：深蹲额头流汗水滴 -->
+            <g class="pine-prop-sweat">
+              <path d="M120 33 C121.6 38.2 125.2 42 125.2 45.4 C125.2 48.5 122.9 50.8 120 50.8 C117.1 50.8 114.8 48.5 114.8 45.4 C114.8 42 118.4 38.2 120 33 Z" fill="#8ce2ff" stroke="#1f3a2b" stroke-width="1.4" stroke-linejoin="round" />
+              <path d="M117.4 44.4 C117.4 46.4 118.3 47.8 119.6 48.3" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.92" />
             </g>
 
             <!-- 道具：临近休息的小嫩芽 -->
