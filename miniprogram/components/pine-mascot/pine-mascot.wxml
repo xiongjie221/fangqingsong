@@ -22,9 +22,9 @@
 
   <!-- 主角松松（全部共享 200x200 网页原版 SVG 坐标系，100% 像素级一致） -->
   <view class="svg-layer pine-whole">
-    <!-- 全状态统一单树干 -->
+    <!-- 默认单树干（除走两步外显示） -->
     <image class="svg-layer pine-trunk-single" src="{{svgs.trunkSingle}}" />
-    <!-- 预留双脚层（默认隐藏） -->
+    <!-- 走两步专属左右树枝脚 -->
     <image class="svg-layer pine-foot-l" src="{{svgs.footL}}" />
     <image class="svg-layer pine-foot-r" src="{{svgs.footR}}" />
 
@@ -84,6 +84,14 @@
     <image class="rain-drop rd-7" src="{{svgs.teardrop}}" mode="aspectFit" />
     <image class="rain-drop rd-8" src="{{svgs.teardrop}}" mode="aspectFit" />
     <image class="rain-drop rd-9" src="{{svgs.teardrop}}" mode="aspectFit" />
+  </view>
+
+  <!-- 道具：走两步陪散步的手绘灰色小兔 -->
+  <view class="svg-layer pine-prop-bunny">
+    <image class="svg-layer" src="{{svgs.bunnyShadow}}" />
+    <image class="svg-layer bunny-leg-b" src="{{svgs.bunnyLegB}}" />
+    <image class="svg-layer bunny-main" src="{{svgs.bunnyMain}}" />
+    <image class="svg-layer bunny-leg-f" src="{{svgs.bunnyLegF}}" />
   </view>
 
   <!-- 道具：看远处小白云 -->

@@ -993,15 +993,27 @@ body.is-mini .mini-capsule {
 }
 
 .pine-foot-l {
-  transform-origin: 85px 146px;
+  transform-origin: 84px 146px;
   opacity: 0;
   transition: opacity 0.2s ease;
 }
 
 .pine-foot-r {
-  transform-origin: 111px 146px;
+  transform-origin: 108px 146px;
   opacity: 0;
   transition: opacity 0.2s ease;
+}
+
+.bunny-main {
+  transform-origin: 162px 154px;
+}
+
+.bunny-leg-f {
+  transform-origin: 155px 156px;
+}
+
+.bunny-leg-b {
+  transform-origin: 171px 156px;
 }
 
 .pine-trunk-single {
@@ -1031,6 +1043,7 @@ body.is-mini .mini-capsule {
 .pine-prop-sprout,
 .pine-prop-sweat,
 .pine-prop-rain,
+.pine-prop-bunny,
 .pine-prop-cloud,
 .pine-prop-mute {
   opacity: 0;
@@ -1569,107 +1582,96 @@ body.is-mini .mini-capsule {
 .pine-emoji[data-state="rest-eye"] .pine-eyes-open { opacity: 0; }
 .pine-emoji[data-state="rest-eye"] .pine-eyes-sleep { opacity: 1; }
 
-/* 5f. 走两步（单树干、黑豆豆眼 + 左右树枝手配合微跳两下节奏灵动甩手腕 -> 安静停顿） */
+/* 5f. 走两步（树干变两只树枝脚微微散步 + 旁边手绘灰色小兔跟着散步） */
+.pine-emoji[data-state="rest-walk"] .pine-trunk-single { opacity: 0; }
+.pine-emoji[data-state="rest-walk"] .pine-foot-l,
+.pine-emoji[data-state="rest-walk"] .pine-foot-r { opacity: 1; }
 .pine-emoji[data-state="rest-walk"] .pine-eyes-open { opacity: 1; }
 .pine-emoji[data-state="rest-walk"] .pine-arm-l,
 .pine-emoji[data-state="rest-walk"] .pine-arm-r { opacity: 1; }
+.pine-emoji[data-state="rest-walk"] .pine-prop-bunny { opacity: 1; }
+.pine-emoji[data-state="rest-walk"] .pine-whole {
+  transform-origin: 96px 168px;
+  animation: walkStrollBody 1.5s ease-in-out infinite;
+}
+.pine-emoji[data-state="rest-walk"] .pine-foot-l {
+  animation: walkTwigFootL 1.5s ease-in-out infinite;
+}
+.pine-emoji[data-state="rest-walk"] .pine-foot-r {
+  animation: walkTwigFootR 1.5s ease-in-out infinite;
+}
 .pine-emoji[data-state="rest-walk"] .pine-arm-l {
-  animation: luxoWalkArmL 5.2s ease-in-out infinite;
+  animation: walkStrollArmL 1.5s ease-in-out infinite;
 }
 .pine-emoji[data-state="rest-walk"] .pine-arm-r {
-  animation: luxoWalkArmR 5.2s ease-in-out infinite;
+  animation: walkStrollArmR 1.5s ease-in-out infinite;
 }
 .pine-emoji[data-state="rest-walk"] .pine-wrist-l {
-  animation: luxoWalkWristL 5.2s ease-in-out infinite;
+  animation: walkStrollWristL 1.5s ease-in-out infinite;
 }
 .pine-emoji[data-state="rest-walk"] .pine-wrist-r {
-  animation: luxoWalkWristR 5.2s ease-in-out infinite;
-}
-.pine-emoji[data-state="rest-walk"] .pine-whole {
-  transform-origin: 97px 168px;
-  animation: luxoHopBody 5.2s ease-in-out infinite;
-}
-.pine-emoji[data-state="rest-walk"] .pine-crown {
-  animation: luxoHopCrown 5.2s ease-in-out infinite;
-}
-.pine-emoji[data-state="rest-walk"] .pine-face-group {
-  animation: luxoHopFace 5.2s ease-in-out infinite;
+  animation: walkStrollWristR 1.5s ease-in-out infinite;
 }
 .pine-emoji[data-state="rest-walk"] .pine-shadow {
-  animation: luxoHopShadow 5.2s ease-in-out infinite;
+  animation: walkStrollShadow 1.5s ease-in-out infinite;
+}
+.pine-emoji[data-state="rest-walk"] .bunny-main {
+  animation: bunnyStrollBody 1.5s ease-in-out 0.12s infinite;
+}
+.pine-emoji[data-state="rest-walk"] .bunny-leg-f {
+  animation: bunnyStrollLegF 1.5s ease-in-out 0.12s infinite;
+}
+.pine-emoji[data-state="rest-walk"] .bunny-leg-b {
+  animation: bunnyStrollLegB 1.5s ease-in-out 0.12s infinite;
 }
 
-@keyframes luxoHopBody {
-  /* 第一组：微微跳两下（-3px -> 0px -> +3px，抬高仅 5.5px），随后安静停顿 */
-  0% { transform: translate(-3px, 0) scale(1, 1) rotate(0deg); }
-  3% { transform: translate(-3px, 0.8px) scale(1.035, 0.955) rotate(1.6deg); }
-  7% { transform: translate(-1.5px, -5.5px) scale(0.975, 1.035) rotate(2.4deg); }
-  11% { transform: translate(0px, 0.8px) scale(1.04, 0.95) rotate(-0.8deg); }
-  14% { transform: translate(0px, 0.5px) scale(1.025, 0.965) rotate(1.6deg); }
-  18% { transform: translate(1.5px, -5.5px) scale(0.975, 1.035) rotate(2.4deg); }
-  22% { transform: translate(3px, 0.8px) scale(1.04, 0.95) rotate(-1deg); }
-  25%, 50% { transform: translate(3px, 0) scale(1, 1) rotate(0deg); }
-
-  /* 第二组：微微跳两下（+3px -> 0px -> -3px），随后安静停顿 */
-  53% { transform: translate(3px, 0.8px) scale(1.035, 0.955) rotate(-1.6deg); }
-  57% { transform: translate(1.5px, -5.5px) scale(0.975, 1.035) rotate(-2.4deg); }
-  61% { transform: translate(0px, 0.8px) scale(1.04, 0.95) rotate(0.8deg); }
-  64% { transform: translate(0px, 0.5px) scale(1.025, 0.965) rotate(-1.6deg); }
-  68% { transform: translate(-1.5px, -5.5px) scale(0.975, 1.035) rotate(-2.4deg); }
-  72% { transform: translate(-3px, 0.8px) scale(1.04, 0.95) rotate(1deg); }
-  75%, 100% { transform: translate(-3px, 0) scale(1, 1) rotate(0deg); }
+@keyframes walkStrollBody {
+  0%, 100% { transform: translate(-8px, 0) rotate(-0.8deg); }
+  25% { transform: translate(-8px, -2.5px) rotate(0deg); }
+  50% { transform: translate(-8px, 0) rotate(0.8deg); }
+  75% { transform: translate(-8px, -2.5px) rotate(0deg); }
 }
-
-@keyframes luxoHopCrown {
-  0%, 25%, 50%, 75%, 100% { transform: translateY(0) rotate(0deg); }
-  11%, 22% { transform: translateY(1.2px) rotate(1.6deg); }
-  61%, 72% { transform: translateY(1.2px) rotate(-1.6deg); }
+@keyframes walkTwigFootL {
+  0%, 100% { transform: rotate(11deg) translateY(-1px); }
+  50% { transform: rotate(-11deg) translateY(0); }
 }
-
-@keyframes luxoHopFace {
-  0%, 26%, 50%, 76%, 100% { transform: translateX(0); }
-  4%, 22% { transform: translateX(2px); }
-  54%, 72% { transform: translateX(-2px); }
+@keyframes walkTwigFootR {
+  0%, 100% { transform: rotate(-11deg) translateY(0); }
+  50% { transform: rotate(11deg) translateY(-1px); }
 }
-
-@keyframes luxoHopShadow {
-  0% { transform: translateX(-3px) scale(1); opacity: 1; }
-  7% { transform: translateX(-1.5px) scale(0.88); opacity: 0.76; }
-  11% { transform: translateX(0px) scale(1.05); opacity: 1; }
-  18% { transform: translateX(1.5px) scale(0.88); opacity: 0.76; }
-  22% { transform: translateX(3px) scale(1.05); opacity: 1; }
-  25%, 50% { transform: translateX(3px) scale(1); opacity: 1; }
-  57% { transform: translateX(1.5px) scale(0.88); opacity: 0.76; }
-  61% { transform: translateX(0px) scale(1.05); opacity: 1; }
-  68% { transform: translateX(-1.5px) scale(0.88); opacity: 0.76; }
-  72% { transform: translateX(-3px) scale(1.05); opacity: 1; }
-  75%, 100% { transform: translateX(-3px) scale(1); opacity: 1; }
+@keyframes walkStrollArmL {
+  0%, 100% { transform: rotate(-42deg); }
+  50% { transform: rotate(-30deg); }
 }
-
-/* 走两步树枝手臂与独立手腕关节同频“甩手腕”动画 */
-@keyframes luxoWalkArmL {
-  0%, 26%, 50%, 76%, 100% { transform: rotate(-22deg); }
-  3%, 14%, 53%, 64% { transform: rotate(-28deg); }
-  7%, 18%, 57%, 68% { transform: rotate(-12deg); }
-  11%, 22%, 61%, 72% { transform: rotate(-26deg); }
+@keyframes walkStrollArmR {
+  0%, 100% { transform: rotate(30deg); }
+  50% { transform: rotate(42deg); }
 }
-@keyframes luxoWalkArmR {
-  0%, 26%, 50%, 76%, 100% { transform: rotate(22deg); }
-  3%, 14%, 53%, 64% { transform: rotate(28deg); }
-  7%, 18%, 57%, 68% { transform: rotate(12deg); }
-  11%, 22%, 61%, 72% { transform: rotate(26deg); }
+@keyframes walkStrollWristL {
+  0%, 100% { transform: rotate(-15deg); }
+  50% { transform: rotate(18deg); }
 }
-@keyframes luxoWalkWristL {
-  0%, 27%, 50%, 77%, 100% { transform: rotate(0deg); }
-  4%, 15%, 54%, 65% { transform: rotate(-24deg); }
-  8%, 19%, 58%, 69% { transform: rotate(26deg); }
-  12%, 23%, 62%, 73% { transform: rotate(-18deg); }
+@keyframes walkStrollWristR {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(15deg); }
 }
-@keyframes luxoWalkWristR {
-  0%, 27%, 50%, 77%, 100% { transform: rotate(0deg); }
-  4%, 15%, 54%, 65% { transform: rotate(24deg); }
-  8%, 19%, 58%, 69% { transform: rotate(-26deg); }
-  12%, 23%, 62%, 73% { transform: rotate(18deg); }
+@keyframes walkStrollShadow {
+  0%, 50%, 100% { transform: translateX(-10px) scale(0.88); opacity: 0.95; }
+  25%, 75% { transform: translateX(-10px) scale(0.82); opacity: 0.8; }
+}
+@keyframes bunnyStrollBody {
+  0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+  25% { transform: translateY(-2.4px) rotate(0.5deg); }
+  50% { transform: translateY(0) rotate(1.2deg); }
+  75% { transform: translateY(-2.4px) rotate(-0.4deg); }
+}
+@keyframes bunnyStrollLegF {
+  0%, 100% { transform: rotate(13deg); }
+  50% { transform: rotate(-11deg) translateY(-1px); }
+}
+@keyframes bunnyStrollLegB {
+  0%, 100% { transform: rotate(-12deg) translateY(-1px); }
+  50% { transform: rotate(12deg); }
 }
 
 /* 5g. 做几个深蹲（与喝口水同款黑豆眼 + 同款 #77d2fc 一滴汗落下消失循环） */

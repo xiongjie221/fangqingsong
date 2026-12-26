@@ -162,12 +162,14 @@
             <path d="M81.5 146 V168 M92 146 V168 M102.5 146 V168 M113 146 V168" stroke="var(--pine-trunk-dark)" stroke-width="1.6" stroke-opacity="0.52" stroke-linecap="round" />
           </g>
 
-          <!-- 左右小脚（仅在“走两步” rest-walk 时切换显示并交替迈步） -->
-          <g class="pine-foot-l" filter="url(#crayon-soft)">
-            <rect x="77" y="144" width="16" height="25" rx="7" fill="var(--pine-trunk)" />
+          <!-- 左右树枝脚（仅在“走两步” rest-walk 时切换显示并轻盈交替散步） -->
+          <g class="pine-foot-l" stroke="var(--pine-trunk)" stroke-linecap="round" fill="none">
+            <path d="M84 145 C83.5 153 83 160 82.5 166.5" stroke-width="5.2" />
+            <path d="M82.5 166.5 L74.5 169 M82.5 166.5 L81.5 171 M82.5 166.5 L88.5 169" stroke-width="3.5" />
           </g>
-          <g class="pine-foot-r" filter="url(#crayon-soft)">
-            <rect x="103" y="144" width="16" height="25" rx="7" fill="var(--pine-trunk-dark)" />
+          <g class="pine-foot-r" stroke="var(--pine-trunk-dark)" stroke-linecap="round" fill="none">
+            <path d="M108 145 C108.5 153 109 160 109.5 166.5" stroke-width="5.2" />
+            <path d="M109.5 166.5 L103.5 169 M109.5 166.5 L110.5 171 M109.5 166.5 L117.5 169" stroke-width="3.5" />
           </g>
 
           <!-- 左右小树枝手臂（手腕独立分组，走两步时配合微跳节奏灵动甩手腕） -->
@@ -315,6 +317,29 @@
             <path class="rain-drop rd-7" d="M97 17 Q98.8 24 94.5 27.5 Q91.8 24 97 17 Z" />
             <path class="rain-drop rd-8" d="M25 44 Q27 52 22.2 56 Q19.2 52 25 44 Z" />
             <path class="rain-drop rd-9" d="M172 42 Q174 50 169.2 54 Q166.2 50 172 42 Z" />
+          </g>
+        </g>
+
+        <!-- 道具：走两步陪散步的手绘灰色小兔（还原参考图圆长耳、粉球鼻、弯嘴笑、圆尾与黑爪印） -->
+        <g class="pine-prop-bunny" filter="url(#crayon-soft)">
+          <ellipse class="bunny-shadow" cx="164" cy="171.5" rx="21" ry="4" fill="var(--pine-ground)" />
+          <g class="bunny-leg-b">
+            <path d="M170 154 C174 157 179 161 180.5 165.5 C181.5 168.5 177.5 170 174.5 167.8 C171.5 165.5 168.5 161 167 157 Z" fill="#99a2ac" />
+            <path d="M176.2 165.8 C176.5 168.2 178.8 168.8 180.4 167.2" stroke="#162019" stroke-width="1.9" stroke-linecap="round" fill="none" />
+          </g>
+          <g class="bunny-main">
+            <path d="M150.5 141 C152.5 125.5 157.8 115.2 162.6 116 C167 116.8 165 128 158.2 142 Z" fill="#9ba4ae" />
+            <path d="M143.2 141 C143.5 125 147.5 114.6 152.4 115.3 C156.8 116 155.2 127.5 150.2 142 Z" fill="#b0b8c2" />
+            <circle cx="179" cy="140.5" r="5.6" fill="#b0b8c2" />
+            <path d="M138.2 148.8 C137.8 142.2 143.2 137.2 150.2 138.4 C153.4 139 155.8 140.4 157.8 142.2 C163.5 138.2 173 138.5 178.5 143.8 C182.8 147.8 181.8 155.2 175.8 158.2 C169.5 161.4 159.5 161 152.5 157.8 C148.8 159.6 143.8 159.4 140.6 156.2 C138.5 154.2 138 151.4 138.2 148.8 Z" fill="#b0b8c2" />
+            <circle cx="143.2" cy="144.6" r="1.4" fill="#162019" />
+            <circle cx="146.8" cy="143.5" r="1.4" fill="#162019" />
+            <path d="M142.6 153.2 C145.6 155.4 149.4 153.8 149.6 150" stroke="#162019" stroke-width="2.1" stroke-linecap="round" fill="none" />
+            <circle cx="137.8" cy="150.4" r="3.2" fill="#ff338a" />
+          </g>
+          <g class="bunny-leg-f">
+            <path d="M153 155 C151 159.5 148.5 163.5 148.5 166.8 C148.5 169.6 152.8 170 154.6 167.2 C156.5 164.2 157.5 159.5 158 156 Z" fill="#b0b8c2" />
+            <path d="M148.8 165.8 C148.6 168.2 150.8 169 152.6 167.6" stroke="#162019" stroke-width="1.9" stroke-linecap="round" fill="none" />
           </g>
         </g>
 
