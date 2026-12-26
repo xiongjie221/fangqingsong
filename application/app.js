@@ -1622,7 +1622,7 @@
     toast(`跳过这次，已自动进入下一轮 ${settings.work} 分钟守护`);
   }
 
-  function swapTheme(showToast = false) {
+  function swapTheme(previewOnStage = false) {
     themeIndex = (themeIndex + 1) % THEMES.length;
     const t = currentTheme();
     syncThemeUI();
@@ -1630,8 +1630,8 @@
       sanctuaryStartedAt = Date.now();
       eyeChimePlayed = false;
       updateSanctuaryGuide();
-    } else if (showToast) {
-      // 主页面点击「换一个」时给出清晰即时的双反馈：标签弹跳高亮 + 松松短时演绎新动作 1.6s
+    } else if (previewOnStage) {
+      // 主页面点击「换一个」无痕切换：仅保留标签轻弹与松松动作预览，不弹任何 Toast 打扰
       el.nextCueName.classList.remove('is-pop');
       void el.nextCueName.offsetWidth;
       el.nextCueName.classList.add('is-pop');
@@ -1649,7 +1649,6 @@
       }, 1600);
     }
     save();
-    if (showToast) toast(`下一站已换为：${t.name}`);
   }
 
   // ---------- 弹层与剧场控制 ----------
@@ -2169,13 +2168,11 @@
       el.leafBurst.appendChild(pine);
     }
 
-    // 休息态收起剧场回到首页时，点松松直接切换休息动作，与气泡提示一致
+    // 休息态收起剧场回到首页时，点松松直接无痕切换休息动作
     if (phase === 'resting') {
       swapTheme(false);
-      el.pokeBubble.textContent = `已为你换成：${currentTheme().name} 🌲`;
-      el.pokeBubble.classList.add('is-show');
-      clearTimeout(pokeTimer);
-      pokeTimer = setTimeout(() => el.pokeBubble.classList.remove('is-show'), 2300);
+      el.pokeBubble.classList.remove('is-show');
+      render();
       return;
     }
 

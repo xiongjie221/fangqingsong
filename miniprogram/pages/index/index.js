@@ -535,16 +535,15 @@ Page({
 
   onPoke() {
     const eng = guard.engine;
-    // 休息中（如收起画面回到首页时）点松松直接切换休息动作并弹气泡反馈，言出必行
+    // 休息中（如收起画面回到首页时）点松松直接无痕切换休息动作
     if (eng.phase === 'resting') {
       guard.swapTheme();
-      const t = guard.currentTheme();
-      this.setData({ pokeLine: `已为你换成：${t.name} 🌲`, isPoked: false }, () => {
+      this.setData({ pokeLine: '', isPoked: false }, () => {
         this.setData({ isPoked: true });
         this.render();
       });
       if (this.pokeTimer) clearTimeout(this.pokeTimer);
-      this.pokeTimer = setTimeout(() => this.setData({ pokeLine: '', isPoked: false }), 2300);
+      this.pokeTimer = setTimeout(() => this.setData({ isPoked: false }), 900);
       return;
     }
     const nudging = eng.phase === 'working' && eng.remaining <= 30000;
@@ -578,7 +577,6 @@ Page({
       this.render();
       this.syncBreathLoop();
     }
-    wx.showToast({ title: `下一站已换为：${t.name}`, icon: 'none', duration: 1400 });
   },
 
   onMeetingChip(event) {
