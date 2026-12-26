@@ -71,6 +71,7 @@
 .pine-baby-eyes { transform-origin: 76.1% 61.6%; }
 .pine-eyes-open { transform-origin: 48% 28.5%; }
 .pine-eyes-yawn { transform-origin: 48% 28%; }
+.pine-mouth-smile { transform-origin: 48% 33%; }
 .pine-mouth-yawn { transform-origin: 48% 37%; }
 .pine-prop-sprout { transform-origin: 48% 12.5%; }
 .pine-prop-sweat { transform-origin: 59% 22.5%; }
@@ -324,57 +325,70 @@
   transform: translateX(6%) scale(0.85);
 }
 
-/* 5a. 伸个懒腰（无眉毛；双拳伸到最高、嘴张到最大时，眯眼切换为松松标志性黑豆豆眼） */
+/* 5a. 伸个懒腰（无眉毛：眯眼上举 -> 伸到最高张大嘴睁开黑豆眼 -> 舒坦放下露出满足微笑） */
 .state-rest-stretch .pine-eyes-open {
   opacity: 0;
-  animation: restStretchEyesBean 4.2s ease-in-out infinite;
+  animation: restStretchEyesBean 5.4s ease-in-out infinite;
 }
 .state-rest-stretch .pine-eyes-yawn {
   opacity: 1;
-  animation: restStretchEyesSquint 4.2s ease-in-out infinite;
+  animation: restStretchEyesSquint 5.4s ease-in-out infinite;
 }
-.state-rest-stretch .pine-mouth-smile { opacity: 0; }
+.state-rest-stretch .pine-mouth-smile {
+  opacity: 0;
+  animation: restStretchSmile 5.4s ease-in-out infinite;
+}
 .state-rest-stretch .pine-mouth-yawn {
   opacity: 1;
-  animation: restYawnMouth 4.2s ease-in-out infinite;
+  animation: restYawnMouth 5.4s ease-in-out infinite;
 }
 .state-rest-stretch .pine-stretch-arm { opacity: 1; }
-.state-rest-stretch .pine-whole { animation: restStretchBody 4.2s ease-in-out infinite; }
-.state-rest-stretch .pine-stretch-l { animation: restStretchArmL 4.2s ease-in-out infinite; }
-.state-rest-stretch .pine-stretch-r { animation: restStretchArmR 4.2s ease-in-out infinite; }
+.state-rest-stretch .pine-whole { animation: restStretchBody 5.4s ease-in-out infinite; }
+.state-rest-stretch .pine-stretch-l { animation: restStretchArmL 5.4s ease-in-out infinite; }
+.state-rest-stretch .pine-stretch-r { animation: restStretchArmR 5.4s ease-in-out infinite; }
 
 @keyframes restStretchBody {
   0%, 100% { transform: scale(1.02, 0.98) translateY(0.5%); }
-  18% { transform: scale(0.98, 1.03) translateY(-0.5%); }
-  42%, 58% { transform: scale(0.92, 1.1) translateY(-3%); }
-  80% { transform: scale(1.03, 0.97) translateY(0.5%); }
+  16% { transform: scale(0.98, 1.03) translateY(-0.5%); }
+  32%, 50% { transform: scale(0.92, 1.1) translateY(-3%); }
+  64% { transform: scale(1.04, 0.96) translateY(0.8%); }
+  72%, 92% { transform: scale(1, 1) translateY(0); }
 }
 @keyframes restStretchArmL {
   0%, 100% { transform: rotate(-18deg) translateY(1.5%); }
-  42%, 58% { transform: rotate(28deg) translateY(-2%); }
-  78% { transform: rotate(-10deg) translateY(0.5%); }
+  32%, 50% { transform: rotate(28deg) translateY(-2%); }
+  64%, 92% { transform: rotate(-22deg) translateY(2%); }
 }
 @keyframes restStretchArmR {
   0%, 100% { transform: rotate(18deg) translateY(1.5%); }
-  42%, 58% { transform: rotate(-28deg) translateY(-2%); }
-  78% { transform: rotate(10deg) translateY(0.5%); }
+  32%, 50% { transform: rotate(-28deg) translateY(-2%); }
+  64%, 92% { transform: rotate(22deg) translateY(2%); }
 }
 @keyframes restYawnMouth {
-  0%, 10%, 92%, 100% { transform: scale(0.36, 0.18); }
-  34% { transform: scale(0.98, 1.04); }
-  48% { transform: scale(1.08, 1.16); }
-  60% { transform: scale(1.02, 1.1); }
-  78% { transform: scale(0.48, 0.3); }
+  0%, 8% { opacity: 1; transform: scale(0.38, 0.2); }
+  28% { opacity: 1; transform: scale(1, 1.05); }
+  42% { opacity: 1; transform: scale(1.08, 1.16); }
+  52% { opacity: 1; transform: scale(0.96, 1.02); }
+  60% { opacity: 1; transform: scale(0.36, 0.16); }
+  63%, 93% { opacity: 0; transform: scale(0.3, 0.12); }
+  97%, 100% { opacity: 1; transform: scale(0.38, 0.2); }
+}
+@keyframes restStretchSmile {
+  0%, 60% { opacity: 0; transform: scale(0.86); }
+  64%, 91% { opacity: 1; transform: scale(1.04); }
+  96%, 100% { opacity: 0; transform: scale(0.86); }
 }
 @keyframes restStretchEyesSquint {
-  0%, 28% { opacity: 1; }
-  33%, 63% { opacity: 0; }
-  69%, 100% { opacity: 1; }
+  0%, 23% { opacity: 1; }
+  28%, 91% { opacity: 0; }
+  96%, 100% { opacity: 1; }
 }
 @keyframes restStretchEyesBean {
-  0%, 29% { opacity: 0; transform: scale(0.9, 0.35); }
-  35%, 61% { opacity: 1; transform: scale(1, 1); }
-  67%, 100% { opacity: 0; transform: scale(0.9, 0.35); }
+  0%, 24% { opacity: 0; transform: scale(0.9, 0.35); }
+  29%, 73% { opacity: 1; transform: scale(1, 1); }
+  76% { opacity: 1; transform: scale(1, 0.14); }
+  79%, 90% { opacity: 1; transform: scale(1, 1); }
+  95%, 100% { opacity: 0; transform: scale(0.9, 0.35); }
 }
 
 /* 5b. 喝口水（下雨啦，无树枝手，松松大笑微微跳跃 + 52% 落地同频溅起小水花） */
