@@ -115,6 +115,7 @@ Page({
     completeLine: '',
     todayCount: 0,
     pokeLine: '',
+    isBabyTap: false,
     settings: { work: 25, rest: 5 },
     showExactSeconds: false,
     restMinimized: false,
@@ -519,6 +520,17 @@ Page({
     if (guard.engine.phase !== 'working') return;
     this.setData({ showExactSeconds: !this.data.showExactSeconds });
     this.render();
+  },
+
+  onScreenTap() {
+    if (this.data.showRest || this.data.showAlert || guard.engine.phase === 'resting') return;
+    if (this.babyTapTimer) clearTimeout(this.babyTapTimer);
+    this.setData({ isBabyTap: false }, () => {
+      this.setData({ isBabyTap: true });
+    });
+    this.babyTapTimer = setTimeout(() => {
+      this.setData({ isBabyTap: false });
+    }, 780);
   },
 
   onPoke() {

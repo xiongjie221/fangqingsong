@@ -18,6 +18,10 @@ Component({
       type: Boolean,
       value: false,
     },
+    babyTap: {
+      type: Boolean,
+      value: false,
+    },
     dark: {
       type: Boolean,
       value: false,

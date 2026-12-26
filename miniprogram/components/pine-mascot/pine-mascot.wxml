@@ -1,4 +1,4 @@
-<view class="pine-box size-{{size}} state-{{state}} {{breathSeg ? 'seg-' + breathSeg : ''}} {{poked ? 'is-poked' : ''}} {{dark ? 'is-dark' : ''}}">
+<view class="pine-box size-{{size}} state-{{state}} {{breathSeg ? 'seg-' + breathSeg : ''}} {{poked ? 'is-poked' : ''}} {{babyTap ? 'is-baby-tap' : ''}} {{dark ? 'is-dark' : ''}}">
   <!-- 地面柔影（与网页版 ellipse cx=102 cy=172 rx=48 ry=9 严格一致） -->
   <view class="pine-shadow"></view>
 
@@ -13,8 +13,11 @@
     <view class="splash-dot splash-r3"></view>
   </view>
 
-  <!-- 小红帽小树伙伴（100% 网页原版 SVG 矢量） -->
-  <image class="svg-layer pine-baby" src="{{svgs.baby}}" />
+  <!-- 小红帽小树伙伴（100% 网页原版 SVG 矢量，支持常驻轻晃与点击屏幕摇摆眨眨眼） -->
+  <view class="svg-layer pine-baby">
+    <image class="svg-layer" src="{{svgs.babyBody}}" />
+    <image class="svg-layer pine-baby-eyes" src="{{svgs.babyEyes}}" />
+  </view>
 
   <!-- 主角松松（全部共享 200x200 网页原版 SVG 坐标系，100% 像素级一致） -->
   <view class="svg-layer pine-whole">
@@ -40,25 +43,23 @@
       <view class="svg-layer pine-face-group">
         <image class="svg-layer" src="{{svgs.blush}}" />
 
-        <!-- 5 套眼睛表情 -->
+        <!-- 4 套统一风格眼睛表情（无眉毛） -->
         <image class="svg-layer pine-eyes-open" src="{{svgs.eyesOpen}}" />
         <image class="svg-layer pine-eyes-happy" src="{{svgs.eyesHappy}}" />
         <image class="svg-layer pine-eyes-sleep" src="{{svgs.eyesSleep}}" />
-        <image class="svg-layer pine-eyes-squat" src="{{svgs.eyesSquat}}" />
-        <view class="svg-layer pine-eyes-yawn">
-          <image class="svg-layer yawn-brows" src="{{svgs.yawnBrows}}" />
-          <image class="svg-layer" src="{{svgs.yawnLids}}" />
-        </view>
+        <image class="svg-layer pine-eyes-yawn" src="{{svgs.yawnLids}}" />
 
         <!-- 3 套嘴巴表情 -->
         <image class="svg-layer pine-mouth-smile" src="{{svgs.mouthSmile}}" />
         <image class="svg-layer pine-mouth-laugh" src="{{svgs.mouthLaugh}}" />
         <image class="svg-layer pine-mouth-yawn" src="{{svgs.mouthYawn}}" />
+
+        <!-- 深蹲额头汗滴（与喝口水雨滴同款 #77d2fc 样式，随五官反向补偿比例不压扁） -->
+        <image class="svg-layer pine-prop-sweat" src="{{svgs.sweatDrop}}" />
       </view>
 
-      <!-- 头顶嫩芽、深蹲额头汗滴 & 微溅水花星点 -->
+      <!-- 头顶嫩芽 & 微溅水花星点 -->
       <image class="svg-layer pine-prop-sprout" src="{{svgs.sprout}}" />
-      <image class="svg-layer pine-prop-sweat" src="{{svgs.sweatDrop}}" />
       <image class="svg-layer crown-sparks" src="{{svgs.sparks}}" />
     </view>
   </view>

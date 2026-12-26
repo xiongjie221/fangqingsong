@@ -140,8 +140,10 @@
             <!-- 针织小红帽（戴在右上方，与原画一致） -->
             <path d="M157 90 C164 88 172 93 172 101 C167 103 157 101 152 97 C151 93 153 91 157 90 Z" fill="var(--pine-hat)" />
             <ellipse cx="166" cy="90" rx="4.2" ry="3.2" fill="#b9382c" transform="rotate(18 166 90)" />
-            <circle cx="150" cy="116" r="2" fill="var(--pine-face)" />
-            <circle cx="160" cy="117" r="2" fill="var(--pine-face)" />
+            <g class="pine-baby-eyes">
+              <circle cx="150" cy="116" r="2" fill="var(--pine-face)" />
+              <circle cx="160" cy="117" r="2" fill="var(--pine-face)" />
+            </g>
             <circle cx="146" cy="120" r="3" fill="var(--pine-blush)" opacity="0.68" />
             <circle cx="163" cy="121" r="3" fill="var(--pine-blush)" opacity="0.68" />
             <path d="M152.5 121.5 Q155 125 157.5 121.5" stroke="var(--pine-face)" stroke-width="1.8" fill="none" stroke-linecap="round" />
@@ -237,20 +239,10 @@
                 <path d="M101 58 Q107 63.5 113 58" stroke="var(--pine-face)" stroke-width="3" stroke-linecap="round" fill="none" />
               </g>
 
-              <!-- 表情 D：伸懒腰打呵欠眯眼+挑眉 -->
+              <!-- 表情 D：伸懒腰眯眼（无眉毛，伸到最高嘴张最大时切换为圆黑豆眼） -->
               <g class="pine-eyes-yawn">
-                <g class="yawn-brows">
-                  <path d="M77 46 Q84 39 91 45" stroke="var(--pine-face)" stroke-width="3.5" stroke-linecap="round" fill="none" />
-                  <path d="M101 45 Q108 39 115 46" stroke="var(--pine-face)" stroke-width="3.5" stroke-linecap="round" fill="none" />
-                </g>
-                <path d="M77 57.5 L91 54.5" stroke="var(--pine-face)" stroke-width="3.1" stroke-linecap="round" fill="none" />
-                <path d="M101 54.5 L115 57.5" stroke="var(--pine-face)" stroke-width="3.1" stroke-linecap="round" fill="none" />
-              </g>
-
-              <!-- 表情 E：深蹲认真呆萌纯黑圆豆眼（参考手绘原图紧凑黑豆眼，无高光） -->
-              <g class="pine-eyes-squat" filter="url(#crayon-soft)">
-                <ellipse cx="89.2" cy="54.8" rx="3.9" ry="4.7" fill="#141e18" />
-                <ellipse cx="102.8" cy="54.8" rx="3.9" ry="4.7" fill="#141e18" />
+                <path d="M78 57.2 L91 54.8" stroke="var(--pine-face)" stroke-width="3" stroke-linecap="round" fill="none" />
+                <path d="M101 54.8 L114 57.2" stroke="var(--pine-face)" stroke-width="3" stroke-linecap="round" fill="none" />
               </g>
 
               <!-- 温柔小微笑（原画同款精致 U 型弧线） -->
@@ -267,6 +259,11 @@
                 <ellipse cx="96" cy="74" rx="10.5" ry="14" fill="#9e3434" />
                 <path d="M87.2 79.5 Q96 72 104.8 79.5 C103.5 85.5 100.2 88 96 88 C91.8 88 88.5 85.5 87.2 79.5 Z" fill="#ec7070" />
               </g>
+
+              <!-- 道具：深蹲额头汗滴（与喝口水雨滴同款 #77d2fc 水滴样式，落下消失循环） -->
+              <g class="pine-prop-sweat">
+                <path d="M118 39 Q122 46.8 118 50.8 Q114 46.8 118 39 Z" fill="#77d2fc" />
+              </g>
             </g>
 
             <!-- 头顶微溅水花星点（随松松一起跳跃） -->
@@ -277,12 +274,6 @@
                 <line x1="48" y1="68" x2="42" y2="65" />
                 <line x1="142" y1="68" x2="148" y2="65" />
               </g>
-            </g>
-
-            <!-- 道具：深蹲额头流汗水滴 -->
-            <g class="pine-prop-sweat">
-              <path d="M120 33 C121.6 38.2 125.2 42 125.2 45.4 C125.2 48.5 122.9 50.8 120 50.8 C117.1 50.8 114.8 48.5 114.8 45.4 C114.8 42 118.4 38.2 120 33 Z" fill="#8ce2ff" stroke="#1f3a2b" stroke-width="1.4" stroke-linejoin="round" />
-              <path d="M117.4 44.4 C117.4 46.4 118.3 47.8 119.6 48.3" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.92" />
             </g>
 
             <!-- 道具：临近休息的小嫩芽 -->
@@ -2226,6 +2217,24 @@
   el.dialStage.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') pokePine();
   });
+
+  // 首页任意位置点击屏幕时，小红帽小松树轻微摇摆、眨眨眼回应
+  let babyTapTimer = 0;
+  function triggerBabyTap() {
+    if (!el.sanctuary.hidden || !el.overlayAlert.hidden || !el.overlaySettings.hidden) return;
+    if (phase === 'resting') return;
+    clearTimeout(babyTapTimer);
+    [pines.main, pines.mini].forEach((svg) => {
+      if (!svg) return;
+      svg.classList.remove('is-baby-tap');
+      void svg.getBoundingClientRect();
+      svg.classList.add('is-baby-tap');
+    });
+    babyTapTimer = setTimeout(() => {
+      [pines.main, pines.mini].forEach((svg) => svg && svg.classList.remove('is-baby-tap'));
+    }, 780);
+  }
+  document.addEventListener('pointerdown', triggerBabyTap);
 
   el.btnSwapCue.addEventListener('click', () => swapTheme(true));
 

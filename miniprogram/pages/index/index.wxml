@@ -1,11 +1,11 @@
 <!-- 网页版同款晨雾松林氛围背景 -->
-<view class="ambient-bg">
+<view class="ambient-bg" bindtap="onScreenTap">
   <view class="orb orb-1"></view>
   <view class="orb orb-2"></view>
   <image class="horizon-img" src="{{uiSvgs.horizon}}" mode="scaleToFill" />
 </view>
 
-<view class="page-shell">
+<view class="page-shell" bindtap="onScreenTap">
   <!-- 顶部工具栏（与网页版 .topbar 一致） -->
   <view class="topbar">
     <view class="brand">
@@ -28,7 +28,7 @@
     <view class="dial-stage" bindtap="onPoke">
       <view class="poke-bubble {{pokeLine ? 'is-show' : ''}}">{{pokeLine}}</view>
       <image class="dial-svg-img" src="{{dialSvg}}" />
-      <pine-mascot state="{{mainPineState}}" size="normal" poked="{{isPoked}}" />
+      <pine-mascot state="{{mainPineState}}" size="normal" poked="{{isPoked}}" baby-tap="{{isBabyTap}}" />
     </view>
 
     <!-- 时间显示（弱化秒数，点击可切换精确秒数） -->
