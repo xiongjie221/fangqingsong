@@ -17,6 +17,7 @@
   <view class="svg-layer pine-baby">
     <image class="svg-layer" src="{{svgs.babyBody}}" />
     <image class="svg-layer pine-baby-eyes" src="{{svgs.babyEyes}}" />
+    <image class="svg-layer pine-baby-wink" src="{{svgs.babyWink}}" />
   </view>
 
   <!-- 主角松松（全部共享 200x200 网页原版 SVG 坐标系，100% 像素级一致） -->
@@ -49,11 +50,12 @@
       <view class="svg-layer pine-face-group">
         <image class="svg-layer" src="{{svgs.blush}}" />
 
-        <!-- 4 套统一风格眼睛表情（无眉毛） -->
+        <!-- 5 套统一风格眼睛表情（无眉毛） -->
         <image class="svg-layer pine-eyes-open" src="{{svgs.eyesOpen}}" />
         <image class="svg-layer pine-eyes-happy" src="{{svgs.eyesHappy}}" />
         <image class="svg-layer pine-eyes-sleep" src="{{svgs.eyesSleep}}" />
         <image class="svg-layer pine-eyes-yawn" src="{{svgs.yawnLids}}" />
+        <image class="svg-layer pine-eyes-wink" src="{{svgs.eyesWink}}" />
 
         <!-- 3 套嘴巴表情 -->
         <image class="svg-layer pine-mouth-smile" src="{{svgs.mouthSmile}}" />

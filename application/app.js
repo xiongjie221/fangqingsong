@@ -144,6 +144,10 @@
               <circle cx="150" cy="116" r="2" fill="var(--pine-face)" />
               <circle cx="160" cy="117" r="2" fill="var(--pine-face)" />
             </g>
+            <g class="pine-baby-wink">
+              <circle cx="150" cy="116" r="2" fill="var(--pine-face)" />
+              <path d="M157.5 117.6 Q160.2 114.4 162.8 117.6" stroke="var(--pine-face)" stroke-width="1.9" stroke-linecap="round" fill="none" />
+            </g>
             <circle cx="146" cy="120" r="3" fill="var(--pine-blush)" opacity="0.68" />
             <circle cx="163" cy="121" r="3" fill="var(--pine-blush)" opacity="0.68" />
             <path d="M152.5 121.5 Q155 125 157.5 121.5" stroke="var(--pine-face)" stroke-width="1.8" fill="none" stroke-linecap="round" />
@@ -247,6 +251,13 @@
               <g class="pine-eyes-yawn">
                 <path d="M78 57.2 L91 54.8" stroke="var(--pine-face)" stroke-width="3" stroke-linecap="round" fill="none" />
                 <path d="M101 54.8 L114 57.2" stroke="var(--pine-face)" stroke-width="3" stroke-linecap="round" fill="none" />
+              </g>
+
+              <!-- 表情 E：歇好了俏皮单眼 Wink（左眼圆黑豆眼 + 右眼弯弯笑眼） -->
+              <g class="pine-eyes-wink">
+                <circle cx="85" cy="56" r="3.2" fill="var(--pine-face)" />
+                <circle cx="84" cy="54.8" r="1" fill="#ffffff" opacity="0.82" />
+                <path d="M101.5 58 Q107 52.2 112.5 58" stroke="var(--pine-face)" stroke-width="3.1" stroke-linecap="round" fill="none" />
               </g>
 
               <!-- 温柔小微笑（原画同款精致 U 型弧线） -->
@@ -446,7 +457,7 @@
     sanctuary: el.sanctuaryPineMount.querySelector('.pine-emoji'),
     complete: el.completePineMount.querySelector('.pine-emoji'),
   };
-  pines.complete.dataset.state = 'alert';
+  pines.complete.dataset.state = 'complete';
 
   // ---------- 应用状态 ----------
   let settings = { ...DEFAULT_SETTINGS };
@@ -1485,6 +1496,11 @@
     el.sanctuaryActive.hidden = true;
     el.sanctuaryComplete.hidden = false;
     el.sanctuarySwap.hidden = true;
+
+    // 每次进入“歇好了”画面都重新触发一次性的俏皮 Wink 动画
+    pines.complete.dataset.state = '';
+    void pines.complete.getBoundingClientRect();
+    pines.complete.dataset.state = 'complete';
 
     el.completeKicker.textContent = isPreview ? '休息结束画面 · 预览' : '充电完成';
     el.completeTitle.textContent = isPreview
