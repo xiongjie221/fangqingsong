@@ -1,8 +1,8 @@
 {
   "name": "fangqingsong",
   "displayName": "放青松",
-  "version": "2.0.2",
-  "description": "一款为职场人设计的桌面休息守护应用，每隔 25 分钟温柔提醒你起身放松，开会时可一键静音暂停。",
+  "version": "2.2.0",
+  "description": "一款为职场人设计的桌面休息守护应用，每隔 25 分钟温柔提醒你起身放松，开会时可一键静音暂停；好好休息会种出一片松林，换设备可用离线备份码搬走小记。",
   "author": "熊杰",
   "apiVersion": "^1.6.0",
   "permissions": {
