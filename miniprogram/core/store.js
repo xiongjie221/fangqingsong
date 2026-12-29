@@ -53,4 +53,10 @@ function normalizeSettings(raw) {
   return settings;
 }
 
-module.exports = { DEFAULT_SETTINGS, clampInt, pad, dateKey, todayKey, load, save, normalizeSettings };
+const groveCore = require('./grove-core');
+
+function normalizeThemeStats(raw) {
+  return groveCore.normalizeThemeStats(raw);
+}
+
+module.exports = { DEFAULT_SETTINGS, clampInt, pad, dateKey, todayKey, load, save, normalizeSettings, normalizeThemeStats };

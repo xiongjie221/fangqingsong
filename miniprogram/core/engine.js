@@ -1,12 +1,14 @@
 // 放青松 · 计时守护状态机（时间戳驱动，切后台恢复后自动补算）
 const store = require('./store');
 const { THEMES, smartInitialThemeIndex } = require('./themes');
+const groveCore = require('./grove-core');
 
 const listeners = new Set();
 
 const engine = {
   settings: store.normalizeSettings(null),
   restDays: {},
+  themeStats: {},
   themeIndex: smartInitialThemeIndex(),
   phase: 'idle', // idle | working | meeting | alert | resting | snoozed | complete
   remaining: 25 * 60000,
@@ -42,6 +44,7 @@ function save() {
   store.save({
     settings: engine.settings,
     restDays: engine.restDays,
+    themeStats: engine.themeStats,
     themeIndex: engine.themeIndex,
     runtime: {
       phase: engine.phase,
@@ -69,6 +72,7 @@ function load() {
   if (!data) return;
   engine.settings = store.normalizeSettings(data.settings);
   if (data.restDays && typeof data.restDays === 'object') engine.restDays = data.restDays;
+  engine.themeStats = store.normalizeThemeStats(data.themeStats);
   if (Number.isInteger(data.themeIndex) && data.themeIndex >= 0 && data.themeIndex < THEMES.length) {
     engine.themeIndex = data.themeIndex;
   }
@@ -230,9 +234,11 @@ function skipBreak() {
 }
 
 function completeRest(silent) {
+  const done = currentTheme();
   const key = store.todayKey();
   engine.restDays[key] = (engine.restDays[key] || 0) + 1;
-  engine.lastThemeDone = currentTheme();
+  engine.themeStats[done.id] = (engine.themeStats[done.id] || 0) + 1;
+  engine.lastThemeDone = done;
 
   if (silent) {
     swapTheme();
@@ -315,8 +321,25 @@ function applySettings(patch) {
 
 function clearRecords() {
   engine.restDays = {};
+  engine.themeStats = {};
   save();
   emit('settings');
+}
+
+function replaceRecords(restDays, themeStats) {
+  engine.restDays = groveCore.normalizeRestDays(restDays);
+  engine.themeStats = store.normalizeThemeStats(themeStats);
+  save();
+  emit('settings');
+}
+
+function groveViewModel() {
+  return groveCore.computeGroveViewModel(engine.restDays, engine.themeStats, THEMES);
+}
+
+function grovePill() {
+  const vm = groveViewModel();
+  return { text: groveCore.grovePillText(vm), isNewTree: vm.justGrewTree };
 }
 
 function todayCount() {
@@ -355,6 +378,9 @@ module.exports = {
   completePause,
   applySettings,
   clearRecords,
+  replaceRecords,
   todayCount,
   weekTotal,
+  groveViewModel,
+  grovePill,
 };

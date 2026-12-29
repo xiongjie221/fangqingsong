@@ -197,3 +197,89 @@ button.btn.danger-btn:not([size='mini']) {
   font-size: 23rpx;
   color: var(--muted-soft);
 }
+
+/* ---------- 小记搬家（与网页 app.css 1:1 换算 rpx） ---------- */
+.backup-box {
+  background: var(--glass-soft);
+  border: 1rpx solid var(--hairline);
+  border-radius: 32rpx;
+  padding: 28rpx 26rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 22rpx;
+}
+
+.backup-hint {
+  font-size: 25rpx;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.backup-actions {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+}
+
+.backup-actions .btn {
+  flex: 1;
+  justify-content: center;
+}
+
+.backup-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+  padding-top: 22rpx;
+  border-top: 1rpx solid var(--hairline);
+}
+
+.backup-panel-title {
+  font-size: 25rpx;
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+.backup-code {
+  width: 100%;
+  box-sizing: border-box;
+  height: 150rpx;
+  padding: 20rpx 22rpx;
+  border-radius: 24rpx;
+  border: 1rpx solid var(--hairline);
+  background: var(--glass-strong);
+  color: var(--ink);
+  font-family: Menlo, monospace;
+  font-size: 22rpx;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.backup-note {
+  font-size: 23rpx;
+  color: var(--muted-soft);
+  line-height: 1.6;
+}
+
+.backup-note.is-error {
+  color: var(--danger);
+}
+
+.backup-note.is-ok {
+  color: var(--accent);
+}
+
+.backup-scroll-hint {
+  margin-top: -8rpx;
+}
+
+.backup-panel-foot {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+}
+
+.backup-panel-foot .btn {
+  flex: 1;
+  justify-content: center;
+}

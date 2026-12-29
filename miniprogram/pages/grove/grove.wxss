@@ -101,3 +101,278 @@
   font-size: 25rpx;
   color: var(--muted);
 }
+
+/* ---------- 卡片 1：成长松林主视图（网页 app.css 1:1 换算 rpx） ---------- */
+.grove-week-card,
+.grove-pref-card {
+  margin-top: 28rpx;
+}
+
+.forest-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  margin-bottom: 20rpx;
+}
+
+.forest-stage-badge {
+  padding: 8rpx 22rpx;
+  border-radius: 999rpx;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.forest-summary {
+  font-size: 25rpx;
+  color: var(--muted);
+}
+
+.forest-stage-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 2;
+  border-radius: 34rpx;
+  overflow: hidden;
+  border: 1rpx solid var(--hairline);
+  background: linear-gradient(180deg, var(--sky-top), var(--sky-bot));
+}
+
+.forest-canvas-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.forest-whisper {
+  position: absolute;
+  left: 50%;
+  top: 18rpx;
+  transform: translateX(-50%);
+  max-width: 88%;
+  padding: 12rpx 26rpx;
+  border-radius: 999rpx;
+  background: var(--glass-strong);
+  border: 1rpx solid var(--glass-border);
+  color: var(--ink-strong);
+  font-size: 24rpx;
+  text-align: center;
+}
+
+.forest-copy {
+  margin-top: 20rpx;
+  font-size: 27rpx;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.forest-progress-row {
+  margin-top: 16rpx;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.forest-cone-slots {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.forest-cone-slot {
+  width: 22rpx;
+  height: 22rpx;
+  border-radius: 50%;
+  background: var(--glass-strong);
+  border: 1rpx solid var(--hairline);
+}
+
+.forest-cone-slot.is-lit {
+  background: var(--pine-leaf-2);
+  border-color: transparent;
+}
+
+.forest-progress-text {
+  font-size: 25rpx;
+  color: var(--muted);
+}
+
+.milestone-grid {
+  margin-top: 26rpx;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12rpx;
+}
+
+.milestone-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+  padding: 20rpx 6rpx;
+  border-radius: 28rpx;
+  border: 1rpx solid var(--hairline);
+  background: var(--glass-soft);
+  color: var(--muted);
+  opacity: 0.62;
+}
+
+.milestone-card.is-unlocked {
+  background: var(--glass-strong);
+  border-color: var(--accent-ring);
+  color: var(--ink-strong);
+  opacity: 1;
+}
+
+.milestone-card.is-unlocked:active {
+  transform: scale(0.96);
+}
+
+.milestone-icon {
+  font-size: 34rpx;
+  line-height: 1.1;
+}
+
+.milestone-title {
+  font-size: 24rpx;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.milestone-state {
+  font-size: 20rpx;
+  color: var(--muted-soft);
+  white-space: nowrap;
+}
+
+.milestone-card.is-unlocked .milestone-state {
+  color: var(--accent);
+}
+
+/* ---------- 卡片 3：放松偏好 ---------- */
+.pref-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.pref-label {
+  margin-bottom: 0;
+}
+
+.pref-top-chip {
+  padding: 6rpx 20rpx;
+  border-radius: 999rpx;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 23rpx;
+  font-weight: 600;
+}
+
+.pref-insight-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 14rpx;
+  padding: 24rpx 26rpx;
+  border-radius: 30rpx;
+  background: var(--glass-soft);
+  border: 1rpx solid var(--hairline);
+}
+
+.pref-insight-icon {
+  font-size: 26rpx;
+  line-height: 1.6;
+}
+
+.pref-insight-text {
+  flex: 1;
+  font-size: 26rpx;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.pref-bar-list {
+  margin-top: 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.pref-bar-row {
+  display: grid;
+  grid-template-columns: 5.5em 1fr auto;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.pref-bar-name {
+  font-size: 25rpx;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.pref-bar-row.is-top .pref-bar-name {
+  color: var(--ink-strong);
+  font-weight: 600;
+}
+
+.pref-bar-track {
+  height: 22rpx;
+  border-radius: 999rpx;
+  background: var(--glass-strong);
+  border: 1rpx solid var(--hairline);
+  overflow: hidden;
+}
+
+.pref-bar-fill {
+  height: 100%;
+  border-radius: 999rpx;
+  background: var(--pine-leaf-3);
+  opacity: 0.72;
+}
+
+.pref-bar-fill.is-top {
+  background: linear-gradient(90deg, var(--pine-leaf-2), var(--pine-leaf-1));
+  opacity: 1;
+}
+
+.pref-bar-value {
+  font-size: 23rpx;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.pref-bar-value.is-zero {
+  color: var(--muted-soft);
+}
+
+.pref-empty-chips {
+  margin-top: 24rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+
+.pref-empty-chip {
+  padding: 10rpx 24rpx;
+  border-radius: 999rpx;
+  background: var(--glass-strong);
+  border: 1rpx solid var(--hairline);
+  font-size: 24rpx;
+  color: var(--muted-soft);
+}
+
+.pref-legacy-note {
+  margin-top: 20rpx;
+  font-size: 22rpx;
+  color: var(--muted-soft);
+}

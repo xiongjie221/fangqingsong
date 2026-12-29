@@ -213,6 +213,7 @@
     <view class="complete-cones">
       <text wx:for="{{coneList}}" wx:key="index" class="complete-cone {{index === coneList.length - 1 ? 'is-new' : ''}}">🌲</text>
     </view>
+    <view wx:if="{{grovePillText}}" class="complete-grove-pill {{grovePillNewTree ? 'is-new-tree' : ''}}">{{grovePillText}}</view>
   </view>
 
   <view class="sanctuary-dock">

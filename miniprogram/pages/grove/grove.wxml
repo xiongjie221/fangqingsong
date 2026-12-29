@@ -5,8 +5,39 @@
 </view>
 
 <view class="page-shell">
-  <!-- 本周松林小记（与网页版 7 日圆角徽章网格 1:1 对齐） -->
+  <!-- 卡片 1：成长松林主视图（与网页 #overlay-grove 1:1） -->
   <view class="glass-card grove-card">
+    <view class="forest-head">
+      <text class="forest-stage-badge">{{stageBadge}}</text>
+      <text class="forest-summary">{{summaryText}}</text>
+    </view>
+
+    <view class="forest-stage-box" bindtap="onTapForest">
+      <image class="forest-canvas-img" src="{{forestSvg}}" mode="aspectFit" />
+      <view wx:if="{{whisper}}" class="forest-whisper">{{whisper}}</view>
+    </view>
+
+    <view class="forest-copy">{{stageCopy}}</view>
+
+    <view class="forest-progress-row">
+      <view class="forest-cone-slots">
+        <view wx:for="{{coneSlots}}" wx:key="index" class="forest-cone-slot {{item ? 'is-lit' : ''}}"></view>
+      </view>
+      <text class="forest-progress-text">{{progressText}}</text>
+    </view>
+
+    <view class="milestone-grid">
+      <view wx:for="{{milestones}}" wx:key="id" data-index="{{index}}" bindtap="onTapMilestone"
+        class="milestone-card {{item.unlocked ? 'is-unlocked' : ''}}">
+        <text class="milestone-icon">{{item.icon}}</text>
+        <text class="milestone-title">{{item.title}}</text>
+        <text class="milestone-state">{{item.unlocked ? '已点亮' : item.targetText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 卡片 2：本周松林小记（与网页版 7 日圆角徽章网格 1:1 对齐） -->
+  <view class="glass-card grove-card grove-week-card">
     <view class="grove-kicker">本周松林小记（只记你好好休息的次数）</view>
 
     <view class="grove-summary-box">
@@ -26,9 +57,34 @@
     </view>
   </view>
 
-  <!-- 动态松松陪伴卡 -->
-  <view class="glass-card grove-hero">
-    <pine-mascot state="idle" size="compact" />
-    <view class="grove-hero-text">放松一下，让灵感溜出来放个风</view>
+  <!-- 卡片 3：你的放松偏好 -->
+  <view class="glass-card grove-card grove-pref-card">
+    <view class="pref-head">
+      <text class="grove-kicker pref-label">你的放松偏好</text>
+      <text wx:if="{{prefTopName}}" class="pref-top-chip">最爱 · {{prefTopName}}</text>
+    </view>
+
+    <view class="pref-insight-box">
+      <text class="pref-insight-icon">💬</text>
+      <text class="pref-insight-text">{{prefInsight}}</text>
+    </view>
+
+    <view wx:if="{{prefShowBars}}" class="pref-bar-list">
+      <view wx:for="{{prefItems}}" wx:key="id" class="pref-bar-row {{item.isTop ? 'is-top' : ''}}">
+        <text class="pref-bar-name">{{item.name}}</text>
+        <view class="pref-bar-track">
+          <view class="pref-bar-fill {{item.isTop ? 'is-top' : ''}}" style="width: {{item.barWidthPercent}}%;"></view>
+        </view>
+        <text class="pref-bar-value {{item.count > 0 ? '' : 'is-zero'}}">
+          {{item.count > 0 ? item.count + ' 次 · ' + item.sharePercent + '%' : '还没试过'}}
+        </text>
+      </view>
+    </view>
+
+    <view wx:else class="pref-empty-chips">
+      <text wx:for="{{prefChips}}" wx:key="*this" class="pref-empty-chip">{{item}}</text>
+    </view>
+
+    <view wx:if="{{prefLegacy}}" class="pref-legacy-note">动作偏好自 2.2 版本起统计</view>
   </view>
 </view>

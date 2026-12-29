@@ -96,9 +96,43 @@
     </view>
   </view>
 
+  <!-- 小记搬家（与网页版设置页 1:1，纯本地零上传） -->
+  <view class="glass-card set-card">
+    <view class="set-title">小记搬家（换设备时用，不上传云端）</view>
+    <view class="backup-box">
+      <view class="backup-hint">导出一段备份码，在另一台设备粘贴导入，松林与小记就搬过去了。</view>
+      <view class="backup-actions">
+        <button class="btn soft" bindtap="onExportBackup">导出备份码</button>
+        <button class="btn ghost" bindtap="onOpenImport">导入备份码</button>
+      </view>
+
+      <view wx:if="{{showExport}}" class="backup-panel">
+        <view class="backup-panel-title">{{exportSummary}}</view>
+        <textarea class="backup-code" style="height: {{exportCodeHeight}}px" value="{{exportCode}}"
+          disabled="{{true}}" auto-height="{{false}}" show-confirm-bar="{{false}}" maxlength="-1" />
+        <view wx:if="{{exportScrollHint}}" class="backup-note backup-scroll-hint">备份码较长，可在框内上下滑动看全；点「复制备份码」会一次复制完整内容。</view>
+        <view class="backup-panel-foot">
+          <button class="btn soft" bindtap="onCopyBackup">复制备份码</button>
+          <button class="btn ghost" bindtap="onCloseBackup">收起</button>
+        </view>
+      </view>
+
+      <view wx:if="{{showImport}}" class="backup-panel">
+        <view class="backup-panel-title">粘贴另一台设备导出的备份码</view>
+        <textarea class="backup-code" value="{{importCode}}" bindinput="onImportInput" auto-height="{{false}}"
+          show-confirm-bar="{{false}}" maxlength="-1" placeholder="FQS1-…" />
+        <view class="backup-note {{importNoteState}}">{{importNote}}</view>
+        <view class="backup-panel-foot">
+          <button class="btn primary" bindtap="onConfirmImport">合并导入</button>
+          <button class="btn ghost" bindtap="onCloseBackup">取消</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
   <view class="glass-card set-card about-card">
     <image class="about-icon" src="/assets/app-icon.png" mode="aspectFit" />
-    <view class="about-name">放青松 2.0</view>
+    <view class="about-name">放青松 2.2</view>
     <view class="about-slogan">专注的节奏，从学会停下来开始</view>
     <view class="author-line">数据仅保存在本机 · 作者：熊杰</view>
   </view>

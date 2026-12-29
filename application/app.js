@@ -3,6 +3,17 @@
 
   const STORAGE_KEY = 'fangqingsong.v2';
   const CIRCUMFERENCE = 2 * Math.PI * 92; // r=92 -> ~578.05
+  const grove = window.GroveCore;
+
+  const BACKUP_IMPORT_HINT = '同一天会保留次数较多的那份，你的松林只会更高，不会变矮。';
+  const BACKUP_ERRORS = {
+    empty: '先粘贴一段备份码吧',
+    format: '这看起来不是放青松的备份码，请确认完整复制了 FQS1- 开头的整段',
+    checksum: '备份码不完整或被改动过，请重新完整复制一次',
+    decode: '备份码无法识别，请重新完整复制一次',
+    version: '这份备份码来自更新的版本，请先升级放青松',
+    blank: '这份备份码里还没有小记内容',
+  };
 
   // 6 个零决策成本休息微动作（带专属微引导步骤与结束鼓励语）
   const THEMES = [
@@ -396,6 +407,7 @@
     coneDots: $('cone-dots'),
     btnAmbient: $('btn-ambient'),
     btnMini: $('btn-mini'),
+    btnGrove: $('btn-grove'),
     btnSettings: $('btn-settings'),
     miniTime: $('mini-time'),
     miniStatus: $('mini-status'),
@@ -448,6 +460,22 @@
     sanctuaryMin: $('sanctuary-min'),
     overlaySettings: $('overlay-settings'),
     settingsClose: $('settings-close'),
+    overlayGrove: $('overlay-grove'),
+    groveClose: $('grove-close'),
+    forestStageBadge: $('forest-stage-badge'),
+    forestSummary: $('forest-summary'),
+    forestStageBox: $('forest-stage-box'),
+    forestCanvas: $('forest-canvas'),
+    forestWhisper: $('forest-whisper'),
+    forestCopy: $('forest-copy'),
+    forestConeSlots: $('forest-cone-slots'),
+    forestProgressText: $('forest-progress-text'),
+    milestoneGrid: $('milestone-grid'),
+    prefTopChip: $('pref-top-chip'),
+    prefInsightText: $('pref-insight-text'),
+    prefBarList: $('pref-bar-list'),
+    prefEmptyChips: $('pref-empty-chips'),
+    prefLegacyNote: $('pref-legacy-note'),
     groveWeekTotal: $('grove-week-total'),
     groveWarmNote: $('grove-warm-note'),
     groveWeek: $('grove-week'),
@@ -465,6 +493,20 @@
     autostartSub: $('autostart-sub'),
     btnPreviewAlert: $('btn-preview-alert'),
     btnClearData: $('btn-clear-data'),
+    btnExportBackup: $('btn-export-backup'),
+    btnImportBackup: $('btn-import-backup'),
+    backupExportPanel: $('backup-export-panel'),
+    backupExportSummary: $('backup-export-summary'),
+    backupCodeOut: $('backup-code-out'),
+    backupScrollHint: $('backup-scroll-hint'),
+    btnCopyBackup: $('btn-copy-backup'),
+    btnCloseExport: $('btn-close-export'),
+    backupImportPanel: $('backup-import-panel'),
+    backupCodeIn: $('backup-code-in'),
+    backupImportNote: $('backup-import-note'),
+    btnConfirmImport: $('btn-confirm-import'),
+    btnCloseImport: $('btn-close-import'),
+    completeGrovePill: $('complete-grove-pill'),
     toast: $('toast'),
   };
 
@@ -487,6 +529,8 @@
   // ---------- 应用状态 ----------
   let settings = { ...DEFAULT_SETTINGS };
   let restDays = {}; // { 'YYYY-MM-DD': count }
+  let themeStats = {}; // { themeId: count }
+  let groveWhisperTimer = null;
   let phase = 'idle'; // 'idle' | 'working' | 'meeting' | 'alert' | 'resting' | 'snoozed'
   let remaining = settings.work * 60000;
   let endsAt = 0;
@@ -567,6 +611,7 @@
         JSON.stringify({
           settings,
           restDays,
+          themeStats,
           themeIndex,
           runtime: {
             phase,
@@ -598,6 +643,7 @@
         if (!SOUND_SCENES[settings.soundScene]) settings.soundScene = 'birds';
       }
       if (data.restDays && typeof data.restDays === 'object') restDays = data.restDays;
+      themeStats = grove.normalizeThemeStats(data.themeStats);
       if (Number.isInteger(data.themeIndex) && data.themeIndex >= 0 && data.themeIndex < THEMES.length) {
         themeIndex = data.themeIndex;
       }
@@ -1542,6 +1588,12 @@
       el.completeCones.appendChild(span);
     }
 
+    const groveVM = grove.computeGroveViewModel(restDays, themeStats, THEMES);
+    const pillText = isPreview ? '' : grove.grovePillText(groveVM);
+    el.completeGrovePill.textContent = pillText;
+    el.completeGrovePill.hidden = !pillText;
+    el.completeGrovePill.classList.toggle('is-new-tree', !isPreview && groveVM.justGrewTree);
+
     spawnCelebrateLeaves();
     playCompleteChime();
 
@@ -1580,8 +1632,10 @@
 
   function completeRest(silent = false) {
     // 只记善待自己好好休息的次数
+    const doneTheme = currentTheme();
     const key = todayKey();
     restDays[key] = (restDays[key] || 0) + 1;
+    themeStats[doneTheme.id] = (themeStats[doneTheme.id] || 0) + 1;
 
     if (silent) {
       swapTheme(false);
@@ -1654,7 +1708,7 @@
   // ---------- 弹层与剧场控制 ----------
   function syncModalBodyLock() {
     const anyOpen =
-      !el.overlayAlert.hidden || !el.overlaySettings.hidden || !el.sanctuary.hidden;
+      !el.overlayAlert.hidden || !el.overlaySettings.hidden || !el.overlayGrove.hidden || !el.sanctuary.hidden;
     document.body.classList.toggle('is-modal-open', anyOpen);
   }
 
@@ -1722,6 +1776,230 @@
   function closeSettings() {
     el.overlaySettings.hidden = true;
     resetClearButton();
+    closeBackupPanels();
+    syncModalBodyLock();
+  }
+
+  // ---------- 小记搬家（导出 / 导入备份码，纯本地零上传） ----------
+  function closeBackupPanels() {
+    el.backupExportPanel.hidden = true;
+    el.backupImportPanel.hidden = true;
+    el.backupScrollHint.hidden = true;
+    el.backupCodeOut.style.height = '';
+    el.backupCodeIn.value = '';
+    el.backupImportNote.textContent = BACKUP_IMPORT_HINT;
+    el.backupImportNote.classList.remove('is-error', 'is-ok');
+  }
+
+  // 短码整段展开不截半行，长码封顶后框内滚动并给出提示
+  function fitBackupCode() {
+    const ta = el.backupCodeOut;
+    if (el.backupExportPanel.hidden || !ta.value) return;
+    const cs = getComputedStyle(ta);
+    const lineHeight = parseFloat(cs.lineHeight) || 19;
+    const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) + 2;
+    const layout = grove.backupCodeLayout(ta.value, {
+      fontSize: parseFloat(cs.fontSize) || 12,
+      lineHeight,
+      innerWidth: ta.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0),
+      padY,
+      minHeight: parseFloat(cs.minHeight) || 68,
+      maxHeight: Math.min(lineHeight * 6 + padY, window.innerHeight * 0.22),
+    });
+    ta.style.height = `${layout.height}px`;
+    el.backupScrollHint.hidden = !layout.scrollable;
+  }
+
+  function openExportPanel() {
+    closeBackupPanels();
+    const summary = grove.backupSummary(restDays, themeStats);
+    if (summary.totalRests === 0 && summary.statsTotal === 0) {
+      toast('还没有小记可以导出，先歇一回吧 🌱');
+      return;
+    }
+    el.backupCodeOut.value = grove.exportBackupCode(restDays, themeStats);
+    el.backupExportSummary.textContent =
+      `这份备份含 ${summary.dayCount} 天小记 · 歇过 ${summary.totalRests} 次 · ${summary.treeCount} 棵松`;
+    el.backupExportPanel.hidden = false;
+    fitBackupCode();
+    el.backupCodeOut.focus();
+    el.backupCodeOut.select();
+  }
+
+  function openImportPanel() {
+    closeBackupPanels();
+    el.backupImportPanel.hidden = false;
+    el.backupCodeIn.focus();
+  }
+
+  async function copyBackupCode() {
+    const code = el.backupCodeOut.value;
+    if (!code) return;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(code);
+      } else {
+        el.backupCodeOut.focus();
+        el.backupCodeOut.select();
+        if (!document.execCommand('copy')) throw new Error('copy failed');
+      }
+      toast('备份码已复制，去另一台设备粘贴导入 🌲');
+    } catch {
+      el.backupCodeOut.focus();
+      el.backupCodeOut.select();
+      toast('请长按或按 ⌘C 手动复制这段备份码');
+    }
+  }
+
+  function confirmImportBackup() {
+    const parsed = grove.parseBackupCode(el.backupCodeIn.value);
+    if (!parsed.ok) {
+      el.backupImportNote.textContent = BACKUP_ERRORS[parsed.reason] || BACKUP_ERRORS.format;
+      el.backupImportNote.classList.add('is-error');
+      el.backupImportNote.classList.remove('is-ok');
+      return;
+    }
+    const merged = grove.mergeRecords(restDays, themeStats, parsed.restDays, parsed.themeStats);
+    restDays = merged.restDays;
+    themeStats = merged.themeStats;
+    save();
+    render();
+    renderSettingsPanel();
+    if (!el.overlayGrove.hidden) renderGroveModal();
+
+    const after = grove.backupSummary(restDays, themeStats);
+    const gained = merged.addedRests > 0
+      ? `补进 ${merged.addedRests} 次休息，现在共 ${after.totalRests} 次 · ${after.treeCount} 棵松`
+      : '这台设备的小记已是最新，松林没有变化';
+    el.backupImportNote.textContent = `${gained} 🌲`;
+    el.backupImportNote.classList.add('is-ok');
+    el.backupImportNote.classList.remove('is-error');
+    el.backupCodeIn.value = '';
+    toast(merged.addedRests > 0 ? '小记已合并，松林长高了 🌲' : '已导入，本机记录已是最新');
+  }
+
+  function groveViewModel() {
+    return grove.computeGroveViewModel(restDays, themeStats, THEMES);
+  }
+
+  function showGroveWhisper(text) {
+    clearTimeout(groveWhisperTimer);
+    el.forestWhisper.textContent = text;
+    el.forestWhisper.classList.add('is-show');
+    groveWhisperTimer = setTimeout(() => el.forestWhisper.classList.remove('is-show'), 2200);
+  }
+
+  function renderGroveModal() {
+    const vm = groveViewModel();
+    const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    el.forestStageBadge.textContent = `${vm.stage.badgeIcon} ${vm.stage.name}`;
+    el.forestSummary.textContent = vm.summaryText;
+    el.forestCanvas.innerHTML = grove.buildForestSvg(vm, {
+      gradId: 'groveGrad',
+      attrs: ' class="forest-svg" filter="url(#crayon-soft)"',
+      palette: isDark ? grove.PALETTE_DARK : null,
+    });
+    el.forestStageBox.dataset.stage = vm.stage.id;
+    el.forestCopy.textContent = vm.stage.copy;
+    el.forestProgressText.textContent = vm.progressText;
+
+    el.forestConeSlots.textContent = '';
+    for (let i = 0; i < grove.RESTS_PER_TREE; i++) {
+      const slot = document.createElement('span');
+      slot.className = 'forest-cone-slot' + (i < vm.sproutStep ? ' is-lit' : '');
+      el.forestConeSlots.appendChild(slot);
+    }
+
+    el.milestoneGrid.textContent = '';
+    vm.milestones.forEach((ms) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'milestone-card' + (ms.unlocked ? ' is-unlocked' : '');
+      card.title = ms.unlocked ? ms.unlockedText : ms.targetText;
+      const icon = document.createElement('span');
+      icon.className = 'milestone-icon';
+      icon.textContent = ms.icon;
+      const title = document.createElement('span');
+      title.className = 'milestone-title';
+      title.textContent = ms.title;
+      const state = document.createElement('span');
+      state.className = 'milestone-state';
+      state.textContent = ms.unlocked ? '已点亮' : ms.targetText;
+      card.append(icon, title, state);
+      if (ms.unlocked) {
+        card.addEventListener('click', () => {
+          card.classList.remove('is-bounce');
+          void card.offsetWidth;
+          card.classList.add('is-bounce');
+          showGroveWhisper(ms.unlockedText);
+        });
+      } else {
+        card.disabled = true;
+      }
+      el.milestoneGrid.appendChild(card);
+    });
+
+    renderGroveWeek();
+    renderPreference(vm);
+  }
+
+  function renderPreference(vm) {
+    const pref = vm.preference;
+    el.prefInsightText.textContent = pref.insightCopy;
+    el.prefTopChip.hidden = !pref.topTheme;
+    if (pref.topTheme) el.prefTopChip.textContent = `最爱 · ${pref.topTheme.name}`;
+    el.prefLegacyNote.hidden = !pref.hasLegacyGap;
+
+    const showBars = pref.mode === 'active';
+    el.prefBarList.hidden = !showBars;
+    el.prefEmptyChips.hidden = showBars;
+
+    el.prefBarList.textContent = '';
+    if (showBars) {
+      pref.items.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'pref-bar-row' + (item.isTop ? ' is-top' : '');
+        const name = document.createElement('span');
+        name.className = 'pref-bar-name';
+        name.textContent = item.name;
+        const track = document.createElement('span');
+        track.className = 'pref-bar-track';
+        const fill = document.createElement('span');
+        fill.className = 'pref-bar-fill' + (item.isTop ? ' is-top' : '');
+        fill.style.width = `${item.barWidthPercent}%`;
+        track.appendChild(fill);
+        const value = document.createElement('span');
+        value.className = 'pref-bar-value' + (item.count > 0 ? '' : ' is-zero');
+        value.textContent = item.count > 0 ? `${item.count} 次 · ${item.sharePercent}%` : '还没试过';
+        row.append(name, track, value);
+        el.prefBarList.appendChild(row);
+      });
+    } else {
+      THEMES.forEach((theme) => {
+        const chip = document.createElement('span');
+        chip.className = 'pref-empty-chip';
+        chip.textContent = theme.name;
+        el.prefEmptyChips.appendChild(chip);
+      });
+    }
+  }
+
+  function openGrove() {
+    renderGroveModal();
+    el.overlayGrove.hidden = false;
+    syncModalBodyLock();
+    const card = el.overlayGrove.querySelector('.grove-modal-card');
+    if (card) {
+      card.scrollTop = 0;
+      card.focus();
+    }
+  }
+
+  function closeGrove() {
+    el.overlayGrove.hidden = true;
+    clearTimeout(groveWhisperTimer);
+    el.forestWhisper.classList.remove('is-show');
     syncModalBodyLock();
   }
 
@@ -2089,8 +2367,12 @@
 
     // 底部极轻正向回馈（松果小点）
     const todayCount = restDays[todayKey()] || 0;
-    el.todayRestLabel.textContent =
-      todayCount > 0 ? `今天已放青松 ${todayCount} 次` : '今天还没歇过';
+    const groveVM = groveViewModel();
+    el.todayRestLabel.textContent = todayCount > 0
+      ? (groveVM.treeCount > 0
+        ? `今天已放青松 ${todayCount} 次 · 林间 ${groveVM.treeCount} 棵松`
+        : `今天已放青松 ${todayCount} 次`)
+      : '今天还没歇过';
     el.coneDots.textContent = '';
     const dotsToShow = Math.min(todayCount, 8);
     for (let i = 0; i < dotsToShow; i++) {
@@ -2119,8 +2401,10 @@
         Number(btn.dataset.rest) === settings.rest;
       btn.classList.toggle('is-on', match);
     });
+  }
 
-    // 本周松林小记（只记休息次数）
+  // 本周松林小记（只记休息次数）
+  function renderGroveWeek() {
     el.groveWeek.textContent = '';
     let weekSum = 0;
     const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
@@ -2263,7 +2547,7 @@
   // 首页任意位置点击屏幕时，小红帽小松树轻微摇摆、眨眨眼回应
   let babyTapTimer = 0;
   function triggerBabyTap() {
-    if (!el.sanctuary.hidden || !el.overlayAlert.hidden || !el.overlaySettings.hidden) return;
+    if (!el.sanctuary.hidden || !el.overlayAlert.hidden || !el.overlaySettings.hidden || !el.overlayGrove.hidden) return;
     if (phase === 'resting') return;
     clearTimeout(babyTapTimer);
     [pines.main, pines.mini].forEach((svg) => {
@@ -2304,7 +2588,29 @@
   el.miniExpand.addEventListener('click', () => document.body.classList.remove('is-mini'));
   el.miniAction.addEventListener('click', () => el.btnPrimary.click());
   el.btnSettings.addEventListener('click', openSettings);
-  el.btnOpenGrove.addEventListener('click', openSettings);
+  el.btnGrove.addEventListener('click', openGrove);
+  el.btnOpenGrove.addEventListener('click', openGrove);
+  el.groveClose.addEventListener('click', closeGrove);
+  el.overlayGrove.addEventListener('click', (e) => {
+    if (e.target === el.overlayGrove) closeGrove();
+  });
+  el.forestStageBox.addEventListener('click', () => {
+    const lines = groveViewModel().whispers;
+    showGroveWhisper(lines[Math.floor(Math.random() * lines.length)]);
+  });
+  el.forestStageBox.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    el.forestStageBox.click();
+  });
+  if (window.matchMedia) {
+    const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const onSchemeChange = () => {
+      if (!el.overlayGrove.hidden) renderGroveModal();
+    };
+    if (darkQuery.addEventListener) darkQuery.addEventListener('change', onSchemeChange);
+    else if (darkQuery.addListener) darkQuery.addListener(onSchemeChange);
+  }
 
   // 提醒弹层
   el.alertPineSwap.addEventListener('click', () => swapTheme(false));
@@ -2455,16 +2761,35 @@
       return;
     }
     restDays = {};
+    themeStats = {};
     resetClearButton();
     save();
     renderSettingsPanel();
     render();
-    toast('松林小记已清空');
+    if (!el.overlayGrove.hidden) renderGroveModal();
+    toast('松林与小记已清空');
+  });
+
+  // 小记搬家
+  el.btnExportBackup.addEventListener('click', openExportPanel);
+  el.btnImportBackup.addEventListener('click', openImportPanel);
+  el.btnCopyBackup.addEventListener('click', copyBackupCode);
+  el.btnCloseExport.addEventListener('click', closeBackupPanels);
+  el.btnCloseImport.addEventListener('click', closeBackupPanels);
+  el.btnConfirmImport.addEventListener('click', confirmImportBackup);
+  el.backupCodeIn.addEventListener('input', () => {
+    if (!el.backupImportNote.classList.contains('is-error')) return;
+    el.backupImportNote.textContent = BACKUP_IMPORT_HINT;
+    el.backupImportNote.classList.remove('is-error');
+  });
+  window.addEventListener('resize', () => {
+    if (!el.overlaySettings.hidden) fitBackupCode();
   });
 
   // 键盘快捷键：Esc 关闭弹层，Space 快速开会暂停 / 开启 / 恢复
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (!el.overlayGrove.hidden) { closeGrove(); return; }
       if (!el.overlaySettings.hidden) { closeSettings(); return; }
       if (!el.overlayAlert.hidden) {
         if (previewMode) hideAlert();
@@ -2478,7 +2803,7 @@
     if (e.code !== 'Space') return;
     const tag = (e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || tag === 'button') return;
-    if (!el.overlaySettings.hidden || !el.overlayAlert.hidden || !el.sanctuary.hidden) return;
+    if (!el.overlaySettings.hidden || !el.overlayGrove.hidden || !el.overlayAlert.hidden || !el.sanctuary.hidden) return;
     e.preventDefault();
     el.btnPrimary.click();
   });

@@ -113,6 +113,8 @@ Page({
     snoozeCount: 0,
     completeCountdown: 6,
     completeLine: '',
+    grovePillText: '',
+    grovePillNewTree: false,
     todayCount: 0,
     pokeLine: '',
     isBabyTap: false,
@@ -419,6 +421,10 @@ Page({
     const dotList = [];
     for (let i = 0; i < dotCount; i++) dotList.push(i);
 
+    const groveVM = guard.groveViewModel();
+    const grovePill = guard.grovePill();
+    const showGrovePill = !this.data.previewMode;
+
     const patch = {
       phase,
       visualPhase,
@@ -436,7 +442,13 @@ Page({
       resumeLabel,
       snoozeCount: eng.snoozeCount,
       todayCount: Math.max(1, todayCount),
-      todayLabel: todayCount > 0 ? `今天已放青松 ${todayCount} 次` : '今天还没歇过',
+      todayLabel: todayCount > 0
+        ? (groveVM.treeCount > 0
+          ? `今天已放青松 ${todayCount} 次 · 林间 ${groveVM.treeCount} 棵松`
+          : `今天已放青松 ${todayCount} 次`)
+        : '今天还没歇过',
+      grovePillText: showGrovePill ? grovePill.text : '',
+      grovePillNewTree: showGrovePill && grovePill.isNewTree,
       dotList,
       coneList: new Array(Math.min(8, Math.max(1, todayCount))).fill('🌲'),
       settings: { work: eng.settings.work, rest: eng.settings.rest },
